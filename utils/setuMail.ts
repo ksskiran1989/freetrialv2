@@ -1,0 +1,115 @@
+import { expect, type BrowserContext, type Page } from '@playwright/test';
+
+export interface SetuMailInbox {
+  page: Page;
+  email: string;
+}
+
+const inboxPollTimeout = 180_000;
+
+export async function generateFreshSetuMailInbox(context: BrowserContext): Promise<SetuMailInbox> {
+  const page = await context.newPage();
+  await page.goto('https://setumail.com/');
+  await page.getByRole('button', { name: 'Generate New Address' }).click();
+  await page.waitForURL(/https:\/\/setumail\.com\/inbox\?address=/);
+
+  const email = new URL(page.url()).searchParams.get('address');
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new Error('SetuMail did not return a valid generated email address.');
+  }
+  await expect(page.getByRole('button', { name: 'Refresh', exact: true })).toBeVisible();
+
+  return { page, email };
+}
+
+export async function readVerificationCode(page: Page, email: string): Promise<string> {
+  await returnToMessages(page);
+  await openMessage(page, /Verify your email/i);
+
+  await expect(page.getByRole('heading', { name: /Verify your email/i })).toBeVisible();
+  const messageBody = page.frameLocator('iframe').locator('body');
+  await expect(messageBody).toContainText(email);
+  const bodyText = await messageBody.innerText();
+  return parseVerificationCode(bodyText);
+}
+
+export async function activateFromSetuMail(
+  context: BrowserContext,
+  page: Page,
+  email: string,
+): Promise<void> {
+  await returnToMessages(page);
+  await openMessage(page, /Welcome to RPost!/i);
+
+  await expect(page.getByRole('heading', { name: 'User Activation', exact: true })).toBeVisible();
+  await expect(page.getByText(`Email: ${email}`, { exact: true })).toBeVisible();
+
+  const activationLink = page.frameLocator('iframe').getByRole('link', {
+    name: /Click Here to Accept Invitation/i,
+  });
+  await expect(activationLink).toBeVisible();
+  const href = await activationLink.getAttribute('href');
+  if (!href) {
+    throw new Error('The activation email did not contain a link.');
+  }
+
+  const activationUrl = new URL(href, page.url());
+  const allowedHost = process.env.ACTIVATION_ALLOWED_HOST ?? 'trial.qa.rpost.net';
+  if (activationUrl.protocol !== 'https:' || activationUrl.hostname !== allowedHost) {
+    throw new Error(`Unexpected activation link host. Expected HTTPS on ${allowedHost}.`);
+  }
+
+  if (await activationLink.getAttribute('target') === '_blank') {
+    const activationPagePromise = context.waitForEvent('page', { timeout: 180_000 });
+    await activationLink.click();
+    const activationPage = await activationPagePromise;
+    await expectActivationResult(activationPage);
+  } else {
+    await activationLink.click();
+    await expectActivationResult(page);
+  }
+}
+
+export function parseVerificationCode(messageBody: string): string {
+  const match = messageBody.match(/verify your email address:\s*(\d{4})\b/i);
+  if (!match) {
+    throw new Error('Could not find a 4-digit verification code in the SetuMail message.');
+  }
+  return match[1];
+}
+
+async function returnToMessages(page: Page): Promise<void> {
+  const backButton = page.getByRole('button', { name: 'Back to Messages', exact: true });
+  if (await backButton.count()) {
+    await backButton.click();
+  }
+}
+
+async function openMessage(page: Page, preview: RegExp): Promise<void> {
+  const messagePreview = page.getByText(preview).first();
+  const refreshButton = page.getByRole('button', { name: 'Refresh', exact: true });
+
+  await expect.poll(
+    async () => {
+      if (await messagePreview.isVisible()) {
+        return true;
+      }
+      await refreshButton.click();
+      return messagePreview.isVisible();
+    },
+    { timeout: inboxPollTimeout, intervals: [1_000, 3_000, 5_000] },
+  ).toBe(true);
+
+  await messagePreview.click();
+}
+
+async function expectActivationResult(page: Page): Promise<void> {
+  const successMessage = page.getByRole('heading', {
+    name: 'User activated successfully',
+    exact: true,
+  });
+  await expect.poll(
+    async () => (await successMessage.isVisible()) || /\/login(?:[/?#]|$)/i.test(page.url()),
+    { timeout: 180_000, intervals: [250, 500, 1_000] },
+  ).toBe(true);
+}

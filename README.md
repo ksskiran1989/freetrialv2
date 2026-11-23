@@ -1,0 +1,53 @@
+# RPost Free Trial V2 Playwright framework
+
+## Structure
+
+- `pages/` — page objects for the six workflow stages, the RPortal dashboard, and its subscription portal.
+- `fixtures/` — shared Playwright test fixture that creates the page objects.
+- `data/` — validation and workflow scenario data.
+- `utils/` — OTP validation, email deduplication normalization, and endpoint-agnostic integration request checks.
+- `tests/` — scenario-group specs tagged with TS identifiers, including a separate `dashboard.spec.ts`.
+
+## Setup and commands
+
+```powershell
+npm ci
+npx playwright install
+npm run typecheck
+npm test
+```
+
+The normal suite is safe by default: live signup and payment flows are skipped. To run the complete guided QA journey with one command, configure `.env.local` once and then run:
+
+```powershell
+npm run test:workflow
+```
+
+This opens headed Microsoft Edge through Playwright's Chromium project and runs `tests/full-lifecycle.spec.ts` from email capture through OTP verification, plan selection, billing, account creation, activation, sign-in, dashboard onboarding, and read-only Billing validation. It generates a fresh SetuMail address and reads the OTP and activation link from that inbox. At the payment step, enter the approved QA card in the browser and click **Add Card**; the test verifies that **Start Using** becomes enabled, then waits for you to click it. Card details are never read or stored. Dashboard personalization choices are selected randomly from the options presented by the application. Billing validation checks the trial status, selected plan, subscription/auto-renew statuses, verified payment method, and the absence of trial invoices.
+
+On Windows, the `chromium` project defaults to the installed Microsoft Edge channel because managed Chromium binaries may be blocked by Windows Application Control. Set `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome` only if Chrome is installed and approved by your organization's policy. Do not unblock or bypass a blocked browser DLL; request an IT-approved policy exception if you specifically need Playwright's bundled Chromium.
+
+The workflow script explicitly enables live QA mode and recurring-billing consent for this run. Use it only against the authorized QA environment with an approved test card. It may create an account and save a payment method. It does not click **Activate Now** or **Cancel**; those are mutually exclusive account mutations, and **Activate Now** may charge the saved card.
+
+Before the first run, create the ignored local configuration if needed and populate it with authorized test-only values:
+
+```powershell
+if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
+code .env.local
+```
+
+The complete workflow requires `E2E_PASSWORD`, `E2E_FIRST_NAME`, `E2E_LAST_NAME`, `E2E_PHONE`, `E2E_COMPANY_ADDRESS`, `E2E_COUNTRY`, `E2E_STATE`, `E2E_CITY`, and `E2E_POSTAL_CODE`. `IDENTITY_REQUEST_PATTERN` is optional: when configured, the test filters by that observed pattern and fails if `raw_email` is missing. Without it, the test observes submission requests and warns if none carry the exact `raw_email` value, then continues the UI run; this does not prove which request is the Identity API. `E2E_COMPANY_NAME`, `E2E_PRODUCT`, and `E2E_PLAN` are optional. `ACTIVATION_ALLOWED_HOST` defaults to the observed QA activation host, `trial.qa.rpost.net`; update it only when the authorized environment uses a different verified host. `.env.example` lists the available settings. Never commit `.env.local` or put OTPs, card numbers, CVVs, or activation links in source files.
+
+Existing-account routing tests use pre-provisioned state fixtures. Integration URLs are not guessed; any supplied request patterns must be verified by the authorized QA environment. `BASE_URL` should be set to the authorized test host's origin when it differs from `https://beta.registeredemail.com`.
+
+Never put OTPs, card numbers, CVVs, or activation links in source files or committed environment files.
+
+The separate dashboard tests require `RUN_LIVE_WORKFLOW=true`, `PORTAL_DASHBOARD_URL`, and `PORTAL_STORAGE_STATE` for an authenticated QA session. Keep storage-state files under the ignored `playwright/.auth/` directory; they contain session credentials. `PORTAL_EXPECTED_PLAN` defaults to the configured `E2E_PRODUCT` and `E2E_PLAN` (RMail Standard by default). The read-only tests verify dashboard cards/plans and separately assert subscription status and auto-renew status. The cancellation test requires `PORTAL_ALLOW_CANCELLATION=true` plus a separate active-trial account state; it checks for the `Cancellation` state and that neither status cell is `Inactive`. The paid-conversion test requires `QA_PAYMENT_TEST_MODE=true`, `PORTAL_ALLOW_PAID_CONVERSION=true`, and a separate trial account with no prior invoices; it verifies the `Purchased` state and a new invoice row. Activate Now may immediately charge the saved card, so do not enable this test without approval for the QA payment setup. Cancellation and paid-conversion tests are skipped by default and must not share the same account state.
+
+## Live inspection notes and limits
+
+The page objects use observed accessible names for email capture, OTP, products/plans, billing, card iframe, password creation, activation email, login, and the RPortal dashboard/subscription portal. SetuMail OTP and activation-email contents are read only to complete the current generated account; codes and activation tokens are not logged. The authenticated QA account showed a Free Trial Active status, remaining-day count, RMail Standard plan, and an Active subscription row. Dashboard tests require an explicitly configured authenticated storage state. Identity, Pardot, Salesforce/ACL, and Zuora request URLs were not inferred. Use `captureMatchingRequests` with endpoint patterns supplied by the authorized QA environment and `expectRawEmail` to check the exact submitted `raw_email`.
+
+The live email input was observed as `type="email"` and `required`, with no `maxlength` attribute. The validation matrix checks browser-side validity and input shape without submitting. It does not claim that disposable-domain blocking, application-side 254/255 enforcement, deduplication routing, or API-side behavior has been verified.
+
+The billing form's consent explicitly authorizes automatic recurring billing. The page object exposes consent as a separate explicit action; do not call it without authorization.
