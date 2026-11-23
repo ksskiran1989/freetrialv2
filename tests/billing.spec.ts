@@ -29,7 +29,7 @@ test.describe('Billing and payment', () => {
       await expect(pages.payment.cardholderName).toBeVisible();
     });
   });
-
+test
   test('TS013-TS018: declined card leaves a retryable payment form', async ({ page, pages }) => {
     const declineFixtureAvailable = [
       'TEST_PAYMENT_URL',
