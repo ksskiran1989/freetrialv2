@@ -8,7 +8,6 @@ const chromiumChannel = process.env.PLAYWRIGHT_CHROMIUM_CHANNEL
 if (chromiumChannel && chromiumChannel !== 'chrome' && chromiumChannel !== 'msedge') {
   throw new Error('PLAYWRIGHT_CHROMIUM_CHANNEL must be chrome or msedge.');
 }
-
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
