@@ -1,3 +1,4 @@
+import { randomInt } from 'node:crypto';
 import { test, expect } from '../fixtures/test';
 import type { CompanyBillingDetails } from '../pages/billingDetailsPage';
 import type { CardDetails } from '../pages/paymentPage';
@@ -7,17 +8,47 @@ import { activateFromSetuMail, generateFreshSetuMailInbox, readVerificationCode 
 
 test.use({ trace: 'off' });
 
-const requiredEnvironment = [
-  'E2E_PASSWORD',
-  'E2E_FIRST_NAME',
-  'E2E_LAST_NAME',
-  'E2E_PHONE',
-  'E2E_COMPANY_ADDRESS',
-  'E2E_COUNTRY',
-  'E2E_STATE',
-  'E2E_CITY',
-  'E2E_POSTAL_CODE',
-].every((key) => Boolean(process.env[key]));
+const requiredEnvironment = Boolean(process.env.E2E_PASSWORD);
+
+function choose<T>(values: readonly T[]): T {
+  if (values.length === 0) {
+    throw new Error('Cannot choose a random QA value from an empty list.');
+  }
+  return values[randomInt(values.length)];
+}
+
+function randomLetters(length: number): string {
+  return Array.from({ length }, () => String.fromCharCode(65 + randomInt(26))).join('');
+}
+
+function alphabeticTimestamp(value: number): string {
+  let remainder = value;
+  let result = '';
+  while (remainder > 0) {
+    result = String.fromCharCode(65 + (remainder % 26)) + result;
+    remainder = Math.floor(remainder / 26);
+  }
+  return result;
+}
+
+function randomBillingDetails(): CompanyBillingDetails {
+  const uniqueSuffix = `${alphabeticTimestamp(Date.now())}${randomLetters(3)}`;
+  const surnames = ['Bennett', 'Brooks', 'Carter', 'Collins', 'Hayes', 'Morgan', 'Parker', 'Reed', 'Rivera', 'Taylor'];
+  const companyNames = ['Northstar', 'Pinecrest', 'Silverline', 'Summit', 'Waypoint'];
+  const streets = ['Cedar', 'Lakeview', 'Maple', 'Oak', 'Pine', 'Willow'];
+  const streetTypes = ['Avenue', 'Lane', 'Road', 'Street'];
+  const cities = ['Austin', 'Boise', 'Denver', 'Madison', 'Raleigh', 'Salem', 'Tampa'];
+
+  return {
+    firstName: 'Kiran',
+    lastName: `${choose(surnames)}${uniqueSuffix}`,
+    phone: randomInt(2_000_000_000, 10_000_000_000).toString(),
+    companyName: `QA ${choose(companyNames)} ${uniqueSuffix}`,
+    companyAddress: `${randomInt(10, 10_000)} ${choose(streets)} ${choose(streetTypes)}`,
+    city: choose(cities),
+    postalCode: randomInt(10_000, 100_000).toString(),
+  };
+}
 
 function requiredValue(name: string): string {
   const value = process.env[name];
@@ -42,7 +73,7 @@ function configuredQaCard(): CardDetails | undefined {
     return undefined;
   }
   if (configuredCount !== keys.length) {
-    throw new Error(`Configure all QA card variables in .env.local: ${keys.join(', ')}.`);
+    throw new Error(`Configure all QA card variables in .env.qa.local: ${keys.join(', ')}.`);
   }
 
   const [cardNumber, expirationMonth, expirationYear, cvv, cardholderName] = values;
@@ -87,17 +118,7 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
   const identityPattern = process.env.IDENTITY_REQUEST_PATTERN
     ? new RegExp(process.env.IDENTITY_REQUEST_PATTERN)
     : /.*/;
-  const details: CompanyBillingDetails = {
-    firstName: requiredValue('E2E_FIRST_NAME'),
-    lastName: requiredValue('E2E_LAST_NAME'),
-    phone: requiredValue('E2E_PHONE'),
-    companyName: process.env.E2E_COMPANY_NAME,
-    companyAddress: requiredValue('E2E_COMPANY_ADDRESS'),
-    country: requiredValue('E2E_COUNTRY'),
-    state: requiredValue('E2E_STATE'),
-    city: requiredValue('E2E_CITY'),
-    postalCode: requiredValue('E2E_POSTAL_CODE'),
-  };
+  const details = randomBillingDetails();
   const product = selectedProduct();
   const plan = selectedPlan();
   const pardotPattern = process.env.PARDOT_REQUEST_PATTERN

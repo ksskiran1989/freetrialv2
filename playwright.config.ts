@@ -6,6 +6,7 @@ dotenv.config({ path: '.env.local' });
 
 const chromiumChannel = process.env.PLAYWRIGHT_CHROMIUM_CHANNEL
   || (process.platform === 'win32' ? 'msedge' : undefined);
+const maximizeBrowser = process.env.PLAYWRIGHT_MAXIMIZE === 'true';
 if (chromiumChannel && chromiumChannel !== 'chrome' && chromiumChannel !== 'msedge') {
   throw new Error('PLAYWRIGHT_CHROMIUM_CHANNEL must be chrome or msedge.');
 }
@@ -47,7 +48,9 @@ export default defineConfig({
     {
       name: 'chromium',
       use: {
-        ...devices['Desktop Chrome'],
+        ...(maximizeBrowser
+          ? { viewport: null, launchOptions: { args: ['--start-maximized'] } }
+          : devices['Desktop Chrome']),
         ...(chromiumChannel === 'chrome'
           ? { channel: 'chrome' }
           : chromiumChannel === 'msedge'
