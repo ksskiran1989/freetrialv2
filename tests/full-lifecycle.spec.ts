@@ -2,7 +2,8 @@ import { randomInt } from 'node:crypto';
 import { test, expect } from '../fixtures/test';
 import type { CompanyBillingDetails } from '../pages/billingDetailsPage';
 import type { CardDetails } from '../pages/paymentPage';
-import type { PlanTier, Product } from '../pages/productsAndPlansPage';
+import type { BillingPeriod, PlanTier, Product } from '../pages/productsAndPlansPage';
+import { planTiers, products } from '../data/workflowScenarios';
 import { captureMatchingRequests, expectMatchingRequest, expectNoMatchingRequest, expectRawEmail, hasRawEmail, type ObservedRequest } from '../utils/integrationVerification';
 import { activateFromSetuMail, generateFreshSetuMailInbox, readVerificationCode } from '../utils/setuMail';
 
@@ -86,18 +87,42 @@ function configuredQaCard(): CardDetails | undefined {
   };
 }
 
-function selectedProduct(): Product {
-  const value = process.env.E2E_PRODUCT ?? 'RMail';
-  if (value !== 'RMail' && value !== 'RSign' && value !== 'RDocs') {
-    throw new Error('E2E_PRODUCT must be RMail, RSign, or RDocs.');
-  }
-  return value;
+interface PlanSelection {
+  product: Product;
+  plan: PlanTier;
 }
 
-function selectedPlan(): PlanTier {
-  const value = process.env.E2E_PLAN ?? 'Standard';
-  if (value !== 'Personal' && value !== 'Standard' && value !== 'Business') {
-    throw new Error('E2E_PLAN must be Personal, Standard, or Business.');
+function isPlanSelection(value: unknown): value is PlanSelection {
+  if (typeof value !== 'object' || value === null || !('product' in value) || !('plan' in value)) {
+    return false;
+  }
+  return products.some((product) => product === value.product)
+    && planTiers.some((plan) => plan === value.plan);
+}
+
+function selectedPlanSelections(): PlanSelection[] {
+  const raw = requiredValue('E2E_SELECTED_PLAN_COMBINATIONS');
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    throw new Error('E2E_SELECTED_PLAN_COMBINATIONS must be a JSON array of product and plan selections.');
+  }
+  if (!Array.isArray(parsed) || parsed.length === 0 || !parsed.every(isPlanSelection)) {
+    throw new Error('E2E_SELECTED_PLAN_COMBINATIONS must contain at least one supported product and plan.');
+  }
+
+  const keys = parsed.map(({ product, plan }) => `${product}:${plan}`);
+  if (new Set(keys).size !== keys.length) {
+    throw new Error('E2E_SELECTED_PLAN_COMBINATIONS cannot contain duplicate selections.');
+  }
+  return parsed;
+}
+
+function selectedBillingPeriod(): BillingPeriod {
+  const value = requiredValue('E2E_BILLING_PERIOD');
+  if (value !== 'Monthly' && value !== 'Annually') {
+    throw new Error('E2E_BILLING_PERIOD must be Monthly or Annually.');
   }
   return value;
 }
@@ -112,6 +137,8 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
   );
   test.setTimeout(15 * 60 * 1000);
 
+  const planSelections = selectedPlanSelections();
+  const billingPeriod = selectedBillingPeriod();
   const mailbox = await generateFreshSetuMailInbox(page.context());
   const email = mailbox.email;
   console.info(`Fresh QA signup email: ${email}`);
@@ -119,8 +146,6 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
     ? new RegExp(process.env.IDENTITY_REQUEST_PATTERN)
     : /.*/;
   const details = randomBillingDetails();
-  const product = selectedProduct();
-  const plan = selectedPlan();
   const pardotPattern = process.env.PARDOT_REQUEST_PATTERN
     ? new RegExp(process.env.PARDOT_REQUEST_PATTERN)
     : undefined;
@@ -191,10 +216,13 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
     }
   });
 
-  await test.step('Select product and plan', async () => {
+  await test.step(`Select plans for ${billingPeriod} billing`, async () => {
     await pages.productsAndPlans.expectVisible();
-    await pages.productsAndPlans.selectProduct(product);
-    await pages.productsAndPlans.addPlan(plan);
+    for (const selection of planSelections) {
+      await pages.productsAndPlans.selectProduct(selection.product);
+      await pages.productsAndPlans.selectBillingPeriod(billingPeriod);
+      await pages.productsAndPlans.addPlan(selection.plan);
+    }
     await expect(pages.productsAndPlans.saveAndContinueButton).toBeEnabled();
     await pages.productsAndPlans.continue();
     await pages.billingDetails.expectVisible();
@@ -245,11 +273,13 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
   });
 
   await test.step('Verify Billing trial, subscription, auto-renew, and saved card', async () => {
-    const expectedPlan = `${product} ${plan}`;
     await pages.portalDashboard.openBilling();
     await pages.subscriptionPortal.expectVisible();
-    await pages.subscriptionPortal.expectFreeTrialSummary(expectedPlan);
-    await pages.subscriptionPortal.expectSubscriptionState(expectedPlan, 'Active', 'Active');
+    for (const selection of planSelections) {
+      const expectedPlan = `${selection.product} ${selection.plan}`;
+      await pages.subscriptionPortal.expectFreeTrialSummary(expectedPlan);
+      await pages.subscriptionPortal.expectSubscriptionState(expectedPlan, 'Active', 'Active');
+    }
     await pages.subscriptionPortal.expectVerifiedPaymentMethod();
     await pages.subscriptionPortal.expectNoInvoices();
   });

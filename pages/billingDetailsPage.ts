@@ -38,6 +38,10 @@ export class BillingDetailsPage {
       await this.page.getByPlaceholder('Company Name', { exact: true }).filter({ visible: true }).fill(details.companyName);
     }
     await this.page.getByPlaceholder('Company Address *', { exact: true }).filter({ visible: true }).fill(details.companyAddress);
+    await expect.poll(
+      async () => (await this.selectableOptions(this.countrySelect)).length > 0,
+      { timeout: 30_000 },
+    ).toBe(true);
     const countries = await this.selectableOptions(this.countrySelect);
     const country = details.country
       ? countries.find((option) => option.label === details.country)
