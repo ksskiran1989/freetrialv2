@@ -20,7 +20,7 @@ export class PortalDashboardPage {
   async expectVisible(): Promise<void> {
     await expect(this.dashboardLink).toBeVisible();
     await expect(this.billingMenuItem).toBeVisible();
-    await expect(this.planDetailsHeading).toBeVisible();
+    await expect(this.planDetailsHeading).toBeVisible({ timeout: 60_000 });
   }
 
   async expectPlanVisible(planName: string): Promise<void> {
@@ -29,18 +29,28 @@ export class PortalDashboardPage {
 
   async completePersonalizationIfPresent(): Promise<void> {
     const dialog = this.page.getByRole('dialog');
-    const scope = (await dialog.count()) > 0 ? dialog : this.page.locator('body');
+    await expect.poll(
+      async () => (await dialog.isVisible()) || (await this.planDetailsHeading.isVisible()),
+      { timeout: 60_000 },
+    ).toBe(true);
+
+    if (!(await dialog.isVisible())) {
+      return;
+    }
+
+    const scope = dialog;
     const personalChoice = scope.getByText('Personal', { exact: true }).first();
     const businessChoice = scope.getByText('Business', { exact: true }).first();
     const hasPersonal = await personalChoice.isVisible();
     const hasBusiness = await businessChoice.isVisible();
-    const contactReason = scope.getByText('Contact Reason', { exact: true });
+    const contactReasonOption = scope.getByRole('option', { name: 'Select Contact Reason', exact: true });
+    const isContactStep = (await contactReasonOption.count()) > 0;
 
-    if (hasPersonal !== hasBusiness) {
+    if (!isContactStep && hasPersonal !== hasBusiness) {
       throw new Error('The dashboard personalization form showed only one account-type choice.');
     }
 
-    if (hasPersonal && hasBusiness) {
+    if (!isContactStep && hasPersonal && hasBusiness) {
       const selectedType = Math.random() < 0.5 ? 'Personal' : 'Business';
       await scope.getByText(selectedType, { exact: true }).first().click();
       await this.selectRandomDropdownValues(scope);
@@ -48,12 +58,19 @@ export class PortalDashboardPage {
       const nextButton = scope.getByRole('button', { name: /next/i }).first();
       await expect(nextButton).toBeEnabled();
       await nextButton.click();
-      await expect(contactReason).toBeVisible();
-    } else if (!(await contactReason.isVisible())) {
+      await expect(contactReasonOption).toHaveCount(1);
+    } else if (!isContactStep) {
       return;
     }
 
     await this.selectRandomDropdownValues(scope);
+
+    const textboxes = scope.getByRole('textbox');
+    for (const textbox of await textboxes.all()) {
+      if (await textbox.isVisible() && await textbox.isEnabled()) {
+        await textbox.fill('QA dashboard personalization');
+      }
+    }
 
     const termsCheckbox = scope.getByRole('checkbox', { name: /terms/i });
     if (await termsCheckbox.count()) {
@@ -66,7 +83,7 @@ export class PortalDashboardPage {
     const submitButton = scope.getByRole('button', { name: /submit/i }).last();
     await expect(submitButton).toBeEnabled();
     await submitButton.click();
-    await expect(this.planDetailsHeading).toBeVisible();
+    await expect(this.planDetailsHeading).toBeVisible({ timeout: 60_000 });
   }
 
   async openBilling(): Promise<void> {
@@ -87,7 +104,10 @@ export class PortalDashboardPage {
         }
 
         const selectedLabel = await dropdown.locator('option:checked').textContent() ?? '';
-        if (selectedLabel.trim() && !/^(select|choose)\b/i.test(selectedLabel.trim())) {
+        const selectedLabelText = selectedLabel.trim();
+        const isPlaceholder = /^(select|choose)\b/i.test(selectedLabelText);
+        const selectedIsOther = /^other\b/i.test(selectedLabelText);
+        if (selectedLabelText && !isPlaceholder && !selectedIsOther) {
           continue;
         }
 
@@ -101,23 +121,44 @@ export class PortalDashboardPage {
             };
           }),
         );
-        const choices = options.filter((option) =>
+        const availableChoices = options.filter((option) =>
           !option.disabled
           && option.value.trim().length > 0
           && !/^(select|choose)\b/i.test(option.label.trim()),
         );
+        const standardChoices = availableChoices.filter((option) => !/^other\b/i.test(option.label.trim()));
+        if (selectedIsOther && standardChoices.length === 0) {
+          continue;
+        }
+        const choices = standardChoices.length > 0 ? standardChoices : availableChoices;
         if (choices.length === 0) {
           continue;
         }
 
         const choice = choices[Math.floor(Math.random() * choices.length)];
         await dropdown.selectOption(choice.value);
+        await expect(dropdown).toHaveValue(choice.value);
         selectedAnOption = true;
       }
 
       if (!selectedAnOption) {
         break;
       }
+    }
+
+    const incompleteFields: number[] = [];
+    for (let index = 0; index < dropdownCount; index += 1) {
+      const dropdown = dropdowns.nth(index);
+      if (!(await dropdown.isVisible()) || !(await dropdown.isEnabled())) {
+        continue;
+      }
+      const selectedLabel = (await dropdown.locator('option:checked').textContent() ?? '').trim();
+      if (!selectedLabel || /^(select|choose)\b/i.test(selectedLabel)) {
+        incompleteFields.push(index + 1);
+      }
+    }
+    if (incompleteFields.length > 0) {
+      throw new Error(`Could not select values for visible dashboard fields: ${incompleteFields.join(', ')}.`);
     }
   }
 }

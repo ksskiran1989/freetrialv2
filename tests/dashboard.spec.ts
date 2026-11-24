@@ -22,7 +22,7 @@ test.describe('RPortal dashboard', () => {
     await pages.portalDashboard.expectVisible();
   });
 
-  test('TS016-TS018: shows product cards and assigned plan details', async ({ pages }) => {
+  test('TS016-TS018 @dashboard-readonly: shows product cards and assigned plan details', async ({ pages }) => {
     await test.step('Verify the dashboard product cards', async () => {
       for (const productHeading of pages.portalDashboard.productHeadings) {
         await expect(productHeading).toBeVisible();
@@ -36,7 +36,7 @@ test.describe('RPortal dashboard', () => {
     });
   });
 
-  test('TS016-TS018: Billing shows free-trial status and active subscription', async ({ pages }) => {
+  test('TS016-TS018 @dashboard-readonly: Billing shows free-trial status and active subscription', async ({ pages }) => {
     await test.step('Open the subscription portal from the dashboard menu', async () => {
       await pages.portalDashboard.openBilling();
       await pages.subscriptionPortal.expectVisible();
@@ -58,12 +58,48 @@ test.describe('RPortal dashboard', () => {
   });
 });
 
+test.describe('RPortal existing account dashboard', () => {
+  test.use({
+    storageState: undefined,
+  });
+
+  test('TS016-TS018 @dashboard-login: login and verify dashboard and Billing', async ({ page, pages }) => {
+    const accountEmail = process.env.PORTAL_EXISTING_ACCOUNT_EMAIL;
+    const accountPassword = process.env.E2E_PASSWORD;
+    test.skip(
+      process.env.RUN_LIVE_WORKFLOW !== 'true' || !accountEmail || !accountPassword,
+      'Requires live workflow mode and existing QA account credentials.',
+    );
+    test.setTimeout(2 * 60 * 1000);
+
+    const baseUrl = process.env.BASE_URL ?? 'https://beta.registeredemail.com';
+    await pages.login.goto(baseUrl);
+    await pages.login.signIn(accountEmail!, accountPassword!);
+    await pages.portalDashboard.completePersonalizationIfPresent();
+    await pages.portalDashboard.expectVisible();
+
+    for (const productHeading of pages.portalDashboard.productHeadings) {
+      await expect(productHeading).toBeVisible();
+    }
+    await pages.portalDashboard.expectPlanVisible('RDocs Default');
+    await pages.portalDashboard.expectPlanVisible('RMail Free');
+    await pages.portalDashboard.expectPlanVisible('RSign Free');
+
+    await pages.portalDashboard.openBilling();
+    await pages.subscriptionPortal.expectVisible();
+    await pages.subscriptionPortal.expectFreeTrialSummary(expectedPlan);
+    await pages.subscriptionPortal.expectSubscriptionState(expectedPlan, 'Active', 'Active');
+    await pages.subscriptionPortal.expectVerifiedPaymentMethod();
+    await pages.subscriptionPortal.expectNoInvoices();
+  });
+});
+
 test.describe('RPortal trial cancellation', () => {
   test.use({
     storageState: cancellationStorageState || undefined,
   });
 
-  test('TS018: cancellation leaves subscription and auto-renew non-inactive', async ({ page, pages }) => {
+  test('TS018 @dashboard-cancel: cancellation leaves subscription and auto-renew non-inactive', async ({ page, pages }) => {
     test.skip(
       process.env.RUN_LIVE_WORKFLOW !== 'true'
         || process.env.PORTAL_ALLOW_CANCELLATION !== 'true'
@@ -76,6 +112,8 @@ test.describe('RPortal trial cancellation', () => {
     await pages.portalDashboard.expectVisible();
     await pages.portalDashboard.openBilling();
     await pages.subscriptionPortal.expectVisible();
+    await pages.subscriptionPortal.expectFreeTrialSummary(expectedPlan);
+    await pages.subscriptionPortal.expectActiveSubscription(expectedPlan);
     await pages.subscriptionPortal.cancelSubscriptionControl.click();
     await pages.subscriptionPortal.expectCancellationResult(expectedPlan);
   });
@@ -86,7 +124,7 @@ test.describe('RPortal paid conversion', () => {
     storageState: paidConversionStorageState || undefined,
   });
 
-  test('TS017: Activate Now purchases the plan and adds an invoice', async ({ page, pages }) => {
+  test('TS017 @dashboard-activate: Activate Now purchases the plan and adds an invoice', async ({ page, pages }) => {
     test.skip(
       process.env.RUN_LIVE_WORKFLOW !== 'true'
         || process.env.QA_PAYMENT_TEST_MODE !== 'true'
@@ -100,6 +138,8 @@ test.describe('RPortal paid conversion', () => {
     await pages.portalDashboard.expectVisible();
     await pages.portalDashboard.openBilling();
     await pages.subscriptionPortal.expectVisible();
+    await pages.subscriptionPortal.expectFreeTrialSummary(expectedPlan);
+    await pages.subscriptionPortal.expectActiveSubscription(expectedPlan);
     await pages.subscriptionPortal.expectNoInvoices();
     await pages.subscriptionPortal.activateNowButton.click();
     await pages.subscriptionPortal.expectPaidActivationResult(expectedPlan);

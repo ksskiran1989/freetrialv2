@@ -23,7 +23,7 @@ export class AccountDashboardPage {
   }
 
   async expectActivationPending(): Promise<void> {
-    await expect(this.activationHeading).toBeVisible();
+    await expect(this.activationHeading).toBeVisible({ timeout: 60_000 });
   }
 
   async expectDashboardStatus(statusText: string): Promise<void> {

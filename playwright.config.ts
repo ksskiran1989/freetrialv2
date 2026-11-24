@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 import dotenv from 'dotenv';
 
+dotenv.config({ path: '.env.qa.local' });
 dotenv.config({ path: '.env.local' });
 
 const chromiumChannel = process.env.PLAYWRIGHT_CHROMIUM_CHANNEL

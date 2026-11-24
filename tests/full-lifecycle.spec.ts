@@ -1,5 +1,6 @@
 import { test, expect } from '../fixtures/test';
 import type { CompanyBillingDetails } from '../pages/billingDetailsPage';
+import type { CardDetails } from '../pages/paymentPage';
 import type { PlanTier, Product } from '../pages/productsAndPlansPage';
 import { captureMatchingRequests, expectMatchingRequest, expectNoMatchingRequest, expectRawEmail, hasRawEmail, type ObservedRequest } from '../utils/integrationVerification';
 import { activateFromSetuMail, generateFreshSetuMailInbox, readVerificationCode } from '../utils/setuMail';
@@ -24,6 +25,34 @@ function requiredValue(name: string): string {
     throw new Error(`Missing required environment variable: ${name}`);
   }
   return value;
+}
+
+function configuredQaCard(): CardDetails | undefined {
+  const keys = [
+    'QA_CARD_NUMBER',
+    'QA_CARD_EXPIRATION_MONTH',
+    'QA_CARD_EXPIRATION_YEAR',
+    'QA_CARD_CVV',
+    'QA_CARDHOLDER_NAME',
+  ] as const;
+  const values = keys.map((key) => process.env[key]);
+  const configuredCount = values.filter(Boolean).length;
+
+  if (configuredCount === 0) {
+    return undefined;
+  }
+  if (configuredCount !== keys.length) {
+    throw new Error(`Configure all QA card variables in .env.local: ${keys.join(', ')}.`);
+  }
+
+  const [cardNumber, expirationMonth, expirationYear, cvv, cardholderName] = values;
+  return {
+    cardNumber: cardNumber!,
+    expirationMonth: expirationMonth!,
+    expirationYear: expirationYear!,
+    cvv: cvv!,
+    cardholderName: cardholderName!,
+  };
 }
 
 function selectedProduct(): Product {
@@ -157,11 +186,18 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
     await pages.payment.expectVisible();
   });
 
-  await test.step('Enter and add the approved QA card manually', async () => {
+  await test.step('Enter and add the approved QA card', async () => {
     await pages.payment.expectVisible();
-    console.info('Payment form ready. Enter the approved QA card in the browser and click Add Card.');
-    await expect(pages.payment.startUsingButton).toBeEnabled({ timeout: 12 * 60 * 1000 });
-    console.info('Add Card succeeded. Click Start Using to continue.');
+    const card = configuredQaCard();
+    if (card) {
+      await pages.payment.fillCard(card);
+      await pages.payment.submitCard();
+      await expect(pages.payment.startUsingButton).toBeEnabled({ timeout: 12 * 60 * 1000 });
+      await pages.payment.startUsing();
+    } else {
+      console.info('Payment form ready. Enter the approved QA card and click Add Card, then Start Using.');
+      await expect(page).toHaveURL(/\/free-trial\/password/, { timeout: 12 * 60 * 1000 });
+    }
     await expect(page).toHaveURL(/\/free-trial\/password/, { timeout: 12 * 60 * 1000 });
   });
 
