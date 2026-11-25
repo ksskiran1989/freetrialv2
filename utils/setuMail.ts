@@ -22,6 +22,26 @@ export async function generateFreshSetuMailInbox(context: BrowserContext): Promi
   return { page, email };
 }
 
+export async function openSetuMailInbox(context: BrowserContext, email: string): Promise<SetuMailInbox> {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new Error('E2E_SIGNUP_EMAIL must be a valid email address.');
+  }
+
+  const page = await context.newPage();
+  const inboxUrl = new URL('/inbox', 'https://setumail.com/');
+  inboxUrl.searchParams.set('address', email);
+  await page.goto(inboxUrl.toString());
+  await page.waitForURL(/https:\/\/setumail\.com\/inbox\?address=/);
+
+  const loadedEmail = new URL(page.url()).searchParams.get('address');
+  if (loadedEmail !== email) {
+    throw new Error('SetuMail did not open the requested existing inbox.');
+  }
+  await expect(page.getByRole('button', { name: 'Refresh', exact: true })).toBeVisible();
+
+  return { page, email };
+}
+
 export async function readVerificationCode(page: Page, email: string): Promise<string> {
   await returnToMessages(page);
   await openMessage(page, /Verify your email/i);

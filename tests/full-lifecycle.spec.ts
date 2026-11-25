@@ -5,7 +5,7 @@ import type { CardDetails } from '../pages/paymentPage';
 import type { BillingPeriod, PlanTier, Product } from '../pages/productsAndPlansPage';
 import { planTiers, products } from '../data/workflowScenarios';
 import { captureMatchingRequests, expectMatchingRequest, expectNoMatchingRequest, expectRawEmail, hasRawEmail, type ObservedRequest } from '../utils/integrationVerification';
-import { activateFromSetuMail, generateFreshSetuMailInbox, readVerificationCode } from '../utils/setuMail';
+import { activateFromSetuMail, generateFreshSetuMailInbox, openSetuMailInbox, readVerificationCode } from '../utils/setuMail';
 
 test.use({ trace: 'off' });
 
@@ -139,9 +139,12 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
 
   const planSelections = selectedPlanSelections();
   const billingPeriod = selectedBillingPeriod();
-  const mailbox = await generateFreshSetuMailInbox(page.context());
+  const configuredEmail = process.env.E2E_SIGNUP_EMAIL;
+  const mailbox = configuredEmail
+    ? await openSetuMailInbox(page.context(), configuredEmail)
+    : await generateFreshSetuMailInbox(page.context());
   const email = mailbox.email;
-  console.info(`Fresh QA signup email: ${email}`);
+  console.info(configuredEmail ? 'Using the configured QA signup email.' : 'Generated a fresh QA signup email.');
   const identityPattern = process.env.IDENTITY_REQUEST_PATTERN
     ? new RegExp(process.env.IDENTITY_REQUEST_PATTERN)
     : /.*/;
@@ -230,8 +233,12 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
 
   await test.step('Save company and billing details with explicit consent', async () => {
     await pages.billingDetails.fillCompanyDetails(details);
-    await pages.billingDetails.acceptRecurringBillingTerms();
-    await pages.billingDetails.proceedToPayment();
+    if (process.env.E2E_STOP_AFTER_ACTIVATION === 'true') {
+      console.info('Review and accept the recurring-billing terms, then proceed to payment manually.');
+    } else {
+      await pages.billingDetails.acceptRecurringBillingTerms();
+      await pages.billingDetails.proceedToPayment();
+    }
     await pages.payment.expectVisible();
   });
 
@@ -251,11 +258,20 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
   });
 
   await test.step('Create password and activate from the SetuMail message', async () => {
-    await pages.account.createPassword(requiredValue('E2E_PASSWORD'));
+    if (process.env.E2E_STOP_AFTER_ACTIVATION === 'true') {
+      console.info('Create the account password manually to continue activation.');
+    } else {
+      await pages.account.createPassword(requiredValue('E2E_PASSWORD'));
+    }
     await pages.account.expectActivationPending();
     await activateFromSetuMail(page.context(), mailbox.page, email);
     console.info('Account activation confirmed from SetuMail.');
   });
+
+  if (process.env.E2E_STOP_AFTER_ACTIVATION === 'true') {
+    console.info('Stopping after account activation as requested.');
+    return;
+  }
 
   await test.step('Sign in and complete dashboard personalization', async () => {
     const baseUrl = process.env.BASE_URL ?? 'https://beta.registeredemail.com';
