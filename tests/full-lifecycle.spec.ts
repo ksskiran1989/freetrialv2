@@ -143,6 +143,7 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
   const mailbox = configuredEmail
     ? await openSetuMailInbox(page.context(), configuredEmail)
     : await generateFreshSetuMailInbox(page.context());
+  await page.bringToFront();
   const email = mailbox.email;
   console.info(configuredEmail ? 'Using the configured QA signup email.' : 'Generated a fresh QA signup email.');
   const identityPattern = process.env.IDENTITY_REQUEST_PATTERN
@@ -193,7 +194,9 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
 
   await test.step('Verify OTP before any configured Pardot browser request', async () => {
     await pages.emailVerification.expectVisible();
+    await mailbox.page.bringToFront();
     const otp = await readVerificationCode(mailbox.page, email);
+    await page.bringToFront();
     await pages.emailVerification.enterCode(otp);
 
     if (pardotPattern) {
@@ -264,7 +267,9 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
       await pages.account.createPassword(requiredValue('E2E_PASSWORD'));
     }
     await pages.account.expectActivationPending();
+    await mailbox.page.bringToFront();
     await activateFromSetuMail(page.context(), mailbox.page, email);
+    await page.bringToFront();
     console.info('Account activation confirmed from SetuMail.');
   });
 

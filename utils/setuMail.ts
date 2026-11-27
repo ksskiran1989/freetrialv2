@@ -83,6 +83,7 @@ export async function activateFromSetuMail(
     const activationPagePromise = context.waitForEvent('page', { timeout: 180_000 });
     await activationLink.click();
     const activationPage = await activationPagePromise;
+    await activationPage.bringToFront();
     await expectActivationResult(activationPage);
   } else {
     await activationLink.click();
