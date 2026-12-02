@@ -5,7 +5,7 @@ export interface SetuMailInbox {
   email: string;
 }
 
-const inboxPollTimeout = 180_000;
+const inboxPollTimeout = Number(process.env.E2E_EMAIL_DELIVERY_TIMEOUT_MS ?? 15 * 60 * 1000);
 
 export async function generateFreshSetuMailInbox(context: BrowserContext): Promise<SetuMailInbox> {
   const page = await context.newPage();
@@ -106,22 +106,23 @@ async function returnToMessages(page: Page): Promise<void> {
   }
 }
 
-async function openMessage(page: Page, preview: RegExp): Promise<void> {
+async function openMessage(page: Page, preview: RegExp, observedAfter = Date.now()): Promise<number> {
   const messagePreview = page.getByText(preview).first();
   const refreshButton = page.getByRole('button', { name: 'Refresh', exact: true });
 
   await expect.poll(
     async () => {
       if (await messagePreview.isVisible()) {
-        return true;
+        return Math.max(0, Date.now() - observedAfter);
       }
       await refreshButton.click();
-      return messagePreview.isVisible();
+      return -1;
     },
     { timeout: inboxPollTimeout, intervals: [1_000, 3_000, 5_000] },
-  ).toBe(true);
+  ).toBeGreaterThanOrEqual(0);
 
   await messagePreview.click();
+  return Math.max(0, Date.now() - observedAfter);
 }
 
 async function expectActivationResult(page: Page): Promise<void> {

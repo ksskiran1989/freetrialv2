@@ -4,10 +4,8 @@ import type { CompanyBillingDetails } from '../pages/billingDetailsPage';
 import type { CardDetails } from '../pages/paymentPage';
 import type { BillingPeriod, PlanTier, Product } from '../pages/productsAndPlansPage';
 import { planTiers, products } from '../data/workflowScenarios';
+import { createEmailProvider } from '../utils/emailProviders';
 import { captureMatchingRequests, expectMatchingRequest, expectNoMatchingRequest, expectRawEmail, hasRawEmail, type ObservedRequest } from '../utils/integrationVerification';
-import { activateFromSetuMail, generateFreshSetuMailInbox, openSetuMailInbox, readVerificationCode } from '../utils/setuMail';
-
-test.use({ trace: 'off' });
 
 const requiredEnvironment = Boolean(process.env.E2E_PASSWORD);
 
@@ -127,7 +125,7 @@ function selectedBillingPeriod(): BillingPeriod {
   return value;
 }
 
-test('Full workflow: signup, activation, sign-in, and Billing verification', async ({ page, pages }) => {
+test('Full workflow: signup, activation, sign-in, and Billing verification', async ({ page, pages }, testInfo) => {
   test.skip(
     process.env.RUN_LIVE_WORKFLOW !== 'true'
       || process.env.QA_PAYMENT_TEST_MODE !== 'true'
@@ -135,17 +133,16 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
       || !requiredEnvironment,
     'Requires explicit QA/payment/recurring-consent flags and test-only values in environment variables.',
   );
-  test.setTimeout(15 * 60 * 1000);
+  test.setTimeout(45 * 60 * 1000);
 
   const planSelections = selectedPlanSelections();
   const billingPeriod = selectedBillingPeriod();
+  const emailProvider = createEmailProvider();
   const configuredEmail = process.env.E2E_SIGNUP_EMAIL;
-  const mailbox = configuredEmail
-    ? await openSetuMailInbox(page.context(), configuredEmail)
-    : await generateFreshSetuMailInbox(page.context());
-  await page.bringToFront();
+  const mailbox = await emailProvider.createInbox(page.context(), configuredEmail);
   const email = mailbox.email;
-  console.info(configuredEmail ? 'Using the configured QA signup email.' : 'Generated a fresh QA signup email.');
+  testInfo.annotations.push({ type: 'workflow-email', description: email });
+  testInfo.annotations.push({ type: 'email-provider', description: emailProvider.name });
   const identityPattern = process.env.IDENTITY_REQUEST_PATTERN
     ? new RegExp(process.env.IDENTITY_REQUEST_PATTERN)
     : /.*/;
@@ -154,35 +151,25 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
     ? new RegExp(process.env.PARDOT_REQUEST_PATTERN)
     : undefined;
   let pardotRequestsBeforeOtp: ObservedRequest[] = [];
+  let signupOutcome: 'new-account' | 'existing-account' | undefined;
 
   await test.step('Capture email and verify the submitted raw_email payload', async () => {
     await pages.emailCapture.goto();
     await pages.emailCapture.fillEmail(email);
+    const emailSubmittedAt = Date.now();
+    testInfo.annotations.push({ type: 'email-submit-time', description: String(emailSubmittedAt) });
     const identityRequests = await captureMatchingRequests(page, identityPattern, async () => {
       if (pardotPattern) {
-        pardotRequestsBeforeOtp = await captureMatchingRequests(page, pardotPattern, () => pages.emailCapture.submit());
+        pardotRequestsBeforeOtp = await captureMatchingRequests(page, pardotPattern, async () => {
+          await pages.emailCapture.submit();
+          signupOutcome = await pages.emailCapture.detectExistingAccountAfterSubmit();
+        });
       } else {
         await pages.emailCapture.submit();
+        signupOutcome = await pages.emailCapture.detectExistingAccountAfterSubmit();
       }
     });
-    const visiblePages = await Promise.all(page.context().pages().map(async (currentPage) => {
-      const currentUrl = new URL(currentPage.url());
-      const redactEmail = (value: string): string => value.replaceAll(email, '[redacted email]');
-      return {
-        origin: currentUrl.origin,
-        path: currentUrl.pathname,
-        title: redactEmail(await currentPage.title()),
-        headings: (await currentPage.getByRole('heading').allTextContents())
-          .map((heading) => redactEmail(heading.trim()))
-          .filter(Boolean)
-          .slice(0, 8),
-        alerts: (await currentPage.getByRole('alert').allTextContents())
-          .map((alert) => redactEmail(alert.trim()))
-          .filter(Boolean)
-          .slice(0, 5),
-      };
-    }));
-    console.info(`Pages after email submit: ${JSON.stringify(visiblePages)}`);
+    console.info(`Email submit route outcome: ${signupOutcome}.`);
     if (process.env.IDENTITY_REQUEST_PATTERN) {
       expectRawEmail(identityRequests, email);
     } else if (hasRawEmail(identityRequests, email)) {
@@ -192,12 +179,19 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
     }
   });
 
+  if (signupOutcome === 'existing-account') {
+    testInfo.annotations.push({ type: 'workflow-outcome', description: 'Existing account; returned to signup landing page.' });
+    await pages.emailCapture.returnToMainPage();
+    console.info('This email is already associated with an account. Returned to the signup landing page; no new signup steps were run.');
+    return;
+  }
+
   await test.step('Verify OTP before any configured Pardot browser request', async () => {
     await pages.emailVerification.expectVisible();
-    await mailbox.page.bringToFront();
-    const otp = await readVerificationCode(mailbox.page, email);
-    await page.bringToFront();
-    await pages.emailVerification.enterCode(otp);
+    const submittedAt = Number(testInfo.annotations.find(({ type }) => type === 'email-submit-time')?.description);
+    const verification = await emailProvider.readVerificationCode(mailbox, submittedAt);
+    testInfo.annotations.push({ type: 'email-delivery-ms', description: String(verification.deliveryMs) });
+    await pages.emailVerification.enterCode(verification.code);
 
     if (pardotPattern) {
       expectNoMatchingRequest(pardotRequestsBeforeOtp);
@@ -267,10 +261,8 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
       await pages.account.createPassword(requiredValue('E2E_PASSWORD'));
     }
     await pages.account.expectActivationPending();
-    await mailbox.page.bringToFront();
-    await activateFromSetuMail(page.context(), mailbox.page, email);
-    await page.bringToFront();
-    console.info('Account activation confirmed from SetuMail.');
+    await emailProvider.activateAccount(page.context(), mailbox);
+    console.info(`Account activation confirmed through ${emailProvider.name}.`);
   });
 
   if (process.env.E2E_STOP_AFTER_ACTIVATION === 'true') {

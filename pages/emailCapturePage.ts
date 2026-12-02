@@ -27,6 +27,43 @@ export class EmailCapturePage {
     await this.page.waitForLoadState('domcontentloaded');
   }
 
+  async detectExistingAccountAfterSubmit(): Promise<'new-account' | 'existing-account'> {
+    const existingAccountMessage = this.page.getByText(
+      /already (?:registered|exists)|account already exists|already have an account/i,
+    ).first();
+    const loginPasswordField = this.page.getByRole('textbox', { name: /password/i });
+    const verificationHeading = this.page.getByRole('heading', { name: /Verify your email/i });
+    let outcome: 'new-account' | 'existing-account' | undefined;
+
+    await expect.poll(
+      async () => {
+        if (
+          /\/login(?:[/?#]|$)/i.test(this.page.url())
+          || await existingAccountMessage.isVisible()
+          || await loginPasswordField.isVisible()
+        ) {
+          outcome = 'existing-account';
+          return true;
+        }
+        if (await verificationHeading.isVisible()) {
+          outcome = 'new-account';
+          return true;
+        }
+        return false;
+      },
+      { timeout: 90_000, intervals: [250, 500, 1_000] },
+    ).toBe(true);
+
+    if (!outcome) {
+      throw new Error('Email submission did not resolve to signup verification or an existing-account route.');
+    }
+    return outcome;
+  }
+
+  async returnToMainPage(): Promise<void> {
+    await this.goto();
+  }
+
   async nativeValidity(): Promise<{ valid: boolean; valueMissing: boolean; typeMismatch: boolean }> {
     return this.emailInput.evaluate((input: HTMLInputElement) => ({
       valid: input.validity.valid,

@@ -31,16 +31,19 @@ export default defineConfig({
   retries: process.env.CI && process.env.RUN_LIVE_WORKFLOW !== 'true' ? 2 : 0,
   /* Opt out of parallel tests on CI. */
   workers: 1,
-  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: process.env.CI ? 'list' : 'html',
+  reporter: [
+    ['list'],
+    ['html', { open: 'never' }],
+    ['./reporters/workflowSummaryReporter.ts'],
+  ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
     baseURL: process.env.BASE_URL ?? 'https://beta.registeredemail.com',
     headless: process.env.RUN_LIVE_WORKFLOW !== 'true',
+    screenshot: 'only-on-failure',
 
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    trace: process.env.RUN_LIVE_WORKFLOW === 'true' ? 'retain-on-failure' : 'on-first-retry',
   },
 
   /* Configure projects for major browsers */
