@@ -1,5 +1,14 @@
 import { expect, test } from '@playwright/test';
-import { parseVerificationCode } from '../utils/setuMail';
+import { expectSetuMailInboxAddress, parseVerificationCode } from '../utils/setuMail';
+
+test('accepts a SetuMail inbox only when its displayed address matches', async ({ page }) => {
+  await page.setContent('<div>Email: inbox@example.test</div>');
+
+  await expectSetuMailInboxAddress(page, 'inbox@example.test');
+  await expect(expectSetuMailInboxAddress(page, 'different@example.test')).rejects.toThrow(
+    'The displayed SetuMail inbox address does not match the requested email address.',
+  );
+});
 
 test('parses the four-digit code from the observed SetuMail verification message', () => {
   const message = 'Enter this code within the next 10 minutes to verify your email address:\n4827';

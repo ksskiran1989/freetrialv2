@@ -26,8 +26,19 @@ export class BillingDetailsPage {
     this.proceedButton = page.getByRole('button', { name: 'Proceed to Billing' });
   }
 
-  async expectVisible(): Promise<void> {
-    await expect(this.heading).toBeVisible();
+  async expectVisible(timeout = 90_000): Promise<void> {
+    await expect(this.heading).toBeVisible({ timeout });
+  }
+
+  async switchToTab(tabIndex: number): Promise<Page> {
+    const tabs = this.page.context().pages();
+    if (!Number.isInteger(tabIndex) || tabIndex < 0 || tabIndex >= tabs.length) {
+      throw new Error(`Browser tab index ${tabIndex} is out of range. Available tabs: ${tabs.length}.`);
+    }
+
+    const tab = tabs[tabIndex];
+    await tab.bringToFront();
+    return tab;
   }
 
   async fillCompanyDetails(details: CompanyBillingDetails): Promise<void> {

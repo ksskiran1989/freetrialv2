@@ -7,6 +7,15 @@ export interface SetuMailInbox {
 
 const inboxPollTimeout = Number(process.env.E2E_EMAIL_DELIVERY_TIMEOUT_MS ?? 15 * 60 * 1000);
 
+export async function expectSetuMailInboxAddress(page: Page, email: string): Promise<void> {
+  const addressLabel = page.getByText(/^Email:\s*/).first();
+  await expect(addressLabel).toBeVisible({ timeout: 30_000 });
+  const displayedAddress = (await addressLabel.innerText()).replace(/^Email:\s*/, '').trim();
+  if (displayedAddress !== email) {
+    throw new Error('The displayed SetuMail inbox address does not match the requested email address.');
+  }
+}
+
 export async function generateFreshSetuMailInbox(context: BrowserContext): Promise<SetuMailInbox> {
   const page = await context.newPage();
   await page.goto('https://setumail.com/');
@@ -17,6 +26,7 @@ export async function generateFreshSetuMailInbox(context: BrowserContext): Promi
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     throw new Error('SetuMail did not return a valid generated email address.');
   }
+  await expectSetuMailInboxAddress(page, email);
   await expect(page.getByRole('button', { name: 'Refresh', exact: true })).toBeVisible();
 
   return { page, email };
@@ -37,6 +47,7 @@ export async function openSetuMailInbox(context: BrowserContext, email: string):
   if (loadedEmail !== email) {
     throw new Error('SetuMail did not open the requested existing inbox.');
   }
+  await expectSetuMailInboxAddress(page, email);
   await expect(page.getByRole('button', { name: 'Refresh', exact: true })).toBeVisible();
 
   return { page, email };

@@ -1,6 +1,22 @@
 import { test, expect } from '../fixtures/test';
 
 test.describe('Billing and payment', () => {
+  test('switches to an open browser tab by index', async ({ page, pages }) => {
+    const secondTab = await page.context().newPage();
+    await secondTab.goto('about:blank');
+
+    const activeTab = await pages.billingDetails.switchToTab(1);
+
+    expect(activeTab).toBe(secondTab);
+    await expect(activeTab).toHaveURL('about:blank');
+  });
+
+  test('rejects an unavailable browser tab index', async ({ pages }) => {
+    await expect(pages.billingDetails.switchToTab(1)).rejects.toThrow(
+      'Browser tab index 1 is out of range. Available tabs: 1.',
+    );
+  });
+
   test('TS013-TS018: billing details require explicit consent', async ({ page, pages }) => {
     test.skip(
       process.env.RUN_LIVE_WORKFLOW !== 'true' || !process.env.TEST_BILLING_URL,

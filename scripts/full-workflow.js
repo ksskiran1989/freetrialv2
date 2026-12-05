@@ -34,7 +34,14 @@ function parseSelection(input) {
 }
 
 async function main() {
-  if (!process.stdin.isTTY || !process.stdout.isTTY) {
+  const args = new Set(process.argv.slice(2));
+  const selectAll = args.has('--all');
+  const confirmAll = args.has('--yes');
+
+  if (selectAll && !confirmAll) {
+    throw new Error('Use --all together with --yes to confirm the full workflow selection.');
+  }
+  if (!selectAll && (!process.stdin.isTTY || !process.stdout.isTTY)) {
     throw new Error('The full workflow requires an interactive terminal for plan selection.');
   }
   if (!process.env.E2E_PASSWORD) {
@@ -44,8 +51,11 @@ async function main() {
     throw new Error('Set E2E_BILLING_PERIOD to Monthly or Annually in .env.qa.local.');
   }
 
-  const prompt = readline.createInterface({ input: process.stdin, output: process.stdout });
   let selectedPlans;
+  if (selectAll) {
+    selectedPlans = selections.map((selection) => ({ ...selection }));
+  } else {
+  const prompt = readline.createInterface({ input: process.stdin, output: process.stdout });
   try {
     console.log('\nAvailable product and plan combinations:');
     selections.forEach(({ product, plan }, index) => {
@@ -79,6 +89,12 @@ async function main() {
     }
   } finally {
     prompt.close();
+  }
+  }
+
+  if (selectAll) {
+    console.log('\nSelected all product and plan combinations:');
+    selectedPlans.forEach(({ product, plan }) => console.log(`  ${product} - ${plan}`));
   }
 
   const playwrightCli = path.resolve(__dirname, '../node_modules/@playwright/test/cli.js');

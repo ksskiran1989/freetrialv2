@@ -156,6 +156,7 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
   await test.step('Capture email and verify the submitted raw_email payload', async () => {
     await pages.emailCapture.goto();
     await pages.emailCapture.fillEmail(email);
+    await expect(pages.emailCapture.emailInput).toHaveValue(email);
     const emailSubmittedAt = Date.now();
     testInfo.annotations.push({ type: 'email-submit-time', description: String(emailSubmittedAt) });
     const identityRequests = await captureMatchingRequests(page, identityPattern, async () => {

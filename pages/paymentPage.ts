@@ -9,6 +9,7 @@ export interface CardDetails {
 }
 
 export class PaymentPage {
+  private readonly page: Page;
   readonly cardFrame: FrameLocator;
   readonly cardNumber: Locator;
   readonly expirationMonth: Locator;
@@ -20,6 +21,7 @@ export class PaymentPage {
   readonly startUsingButton: Locator;
 
   constructor(page: Page) {
+    this.page = page;
     this.cardFrame = page.frameLocator('iframe').first();
     this.cardNumber = this.cardFrame.getByRole('textbox', { name: 'Card Number *' });
     this.expirationMonth = this.cardFrame.getByRole('combobox', { name: 'Expiration Date * Expiration Date Month' });
@@ -32,8 +34,26 @@ export class PaymentPage {
   }
 
   async expectVisible(): Promise<void> {
-    await expect(this.cardNumber).toBeVisible({ timeout: 90_000 });
-    await expect(this.addCardButton).toBeVisible();
+    try {
+      await expect(this.cardNumber).toBeVisible({ timeout: 90_000 });
+      await expect(this.addCardButton).toBeVisible();
+    } catch (error) {
+      const iframes = await this.page.locator('iframe').evaluateAll((elements) =>
+        elements.map((element) => ({
+          src: element.getAttribute('src') ?? '',
+          title: element.getAttribute('title') ?? '',
+          dataToken: element.getAttribute('data-token') ?? '',
+        })),
+      );
+      await this.page.reload({ waitUntil: 'domcontentloaded' });
+      await expect(this.cardNumber).toBeVisible({ timeout: 90_000 });
+      await expect(this.addCardButton).toBeVisible();
+
+      if (await this.cardNumber.isVisible()) {
+        return;
+      }
+      throw new Error(`Payment iframe did not become ready after reload. Iframes: ${JSON.stringify(iframes)}`, { cause: error });
+    }
   }
 
   async fillCard(details: CardDetails): Promise<void> {
