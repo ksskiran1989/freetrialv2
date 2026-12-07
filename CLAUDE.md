@@ -9,7 +9,7 @@
 
 ## Writing tests
 - Import `test`/`expect` from `../fixtures/test` so page objects are available as `pages.*` (register new page objects there). Import from `@playwright/test` only in specs that use no page objects.
-- Locator priority: `getByRole` -> `getByLabel` / `getByPlaceholder` -> `getByText` -> `getByTestId`. Avoid long CSS chains, XPath and nth-child.
+- Locator priority: `getByRole` -> `getByLabel` / `getByPlaceholder` -> `getByText` -> `getByTestId`. Avoid long CSS chains, XPath and nth-child. 
 - Use web-first assertions: `await expect(locator).toBeVisible()`, `toHaveText()`, `toHaveURL()`.
 - Assert exact expected values from the test case (e.g. `toHaveText('1')`, not a loose contains).
 - Wrap each test-case step in `test.step('<step>', async () => { ... })`.
