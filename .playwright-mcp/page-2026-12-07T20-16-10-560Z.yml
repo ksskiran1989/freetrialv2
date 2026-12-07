@@ -1,0 +1,709 @@
+- generic [ref=f2e2]:
+  - generic [ref=f2e3]:
+    - link "Skip to content" [ref=f2e4] [cursor=pointer]:
+      - /url: "#start-of-content"
+    - banner [ref=f2e9]:
+      - heading "Navigation Menu" [level=2] [ref=f2e10]
+      - generic [ref=f2e11]:
+        - link "Homepage" [ref=f2e14] [cursor=pointer]:
+          - /url: /
+        - generic [ref=f2e17]:
+          - navigation "Global" [ref=f2e18]:
+            - list [ref=f2e19]:
+              - listitem [ref=f2e20]:
+                - button "Products" [ref=f2e22] [cursor=pointer]
+              - listitem [ref=f2e25]:
+                - button "Developers" [ref=f2e27] [cursor=pointer]
+              - listitem [ref=f2e30]:
+                - button "Businesses" [ref=f2e32] [cursor=pointer]
+              - listitem [ref=f2e35]:
+                - button "Resources" [ref=f2e37] [cursor=pointer]
+              - listitem [ref=f2e40]:
+                - link "Pricing" [ref=f2e41] [cursor=pointer]:
+                  - /url: https://github.com/pricing
+          - generic [ref=f2e42]:
+            - button "Search or jump to, type / to search" [ref=f2e44] [cursor=pointer]
+            - generic [ref=f2e50]:
+              - link "Sign in" [ref=f2e52] [cursor=pointer]:
+                - /url: /login?return_to=https%3A%2F%2Fgithub.com%2Fmicrosoft%2Fplaywright
+              - link "Sign up" [ref=f2e55] [cursor=pointer]:
+                - /url: /signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F%3Cuser-name%3E%2F%3Crepo-name%3E&source=header-repo&source_repo=microsoft%2Fplaywright
+              - button "Appearance settings" [ref=f2e58] [cursor=pointer]
+  - main [ref=f2e65]:
+    - generic "Global navigation menu" [ref=f2e68]:
+      - navigation "Breadcrumbs" [ref=f2e71]:
+        - list [ref=f2e72]:
+          - listitem [ref=f2e73]:
+            - link "microsoft" [ref=f2e74] [cursor=pointer]:
+              - /url: /microsoft
+          - listitem [ref=f2e76]:
+            - link "playwright" [ref=f2e77] [cursor=pointer]:
+              - /url: /microsoft/playwright
+      - heading "Repository navigation" [level=2] [ref=f2e80]
+      - navigation "Repository" [ref=f2e81]:
+        - list [ref=f2e82]:
+          - listitem [ref=f2e83]:
+            - link "Code" [ref=f2e84] [cursor=pointer]:
+              - /url: /microsoft/playwright
+          - listitem [ref=f2e89]:
+            - link "Issues (27)" [active] [ref=f2e90] [cursor=pointer]:
+              - /url: /microsoft/playwright/issues
+              - generic [ref=f2e95]: Issues
+              - generic [ref=f2e96]:
+                - generic [aria-hidden] [ref=f2e97]: "27"
+                - generic [ref=f2e98]: (27)
+          - listitem [ref=f2e99]:
+            - link "Pull requests (16)" [ref=f2e100] [cursor=pointer]:
+              - /url: /microsoft/playwright/pulls
+              - generic [ref=f2e104]: Pull requests
+              - generic [ref=f2e105]:
+                - generic [aria-hidden] [ref=f2e106]: "16"
+                - generic [ref=f2e107]: (16)
+          - listitem [ref=f2e108]:
+            - link "Actions" [ref=f2e109] [cursor=pointer]:
+              - /url: /microsoft/playwright/actions
+          - listitem [ref=f2e114]:
+            - link "Security and quality" [ref=f2e115] [cursor=pointer]:
+              - /url: /microsoft/playwright/security
+          - listitem [ref=f2e120]:
+            - link "Insights" [ref=f2e121] [cursor=pointer]:
+              - /url: /microsoft/playwright/insights
+    - generic [ref=f2e1525]:
+      - complementary "Issues sidebar navigation" [ref=f2e1526]:
+        - generic [ref=f2e1529]:
+          - navigation "Issue filters" [ref=f2e1530]:
+            - list [ref=f2e1531]:
+              - listitem [ref=f2e1532]:
+                - link "Issues" [ref=f2e1533] [cursor=pointer]:
+                  - /url: /microsoft/playwright/issues?q=is%3Aissue+state%3Aopen
+                  - generic "Issues" [ref=f2e1536]
+              - listitem [ref=f2e1537] [cursor=pointer]:
+                - link "Assigned to me" [ref=f2e1538]:
+                  - /url: /microsoft/playwright/issues?q=is%3Aissue+state%3Aopen+assignee%3A%40me
+                  - generic "Assigned to me" [ref=f2e1541]
+              - listitem [ref=f2e1542]:
+                - link "Created by me" [ref=f2e1543] [cursor=pointer]:
+                  - /url: /microsoft/playwright/issues?q=is%3Aissue+state%3Aopen+author%3A%40me
+                  - generic "Created by me" [ref=f2e1546]
+              - listitem [ref=f2e1547]:
+                - link "Mentioned" [ref=f2e1548] [cursor=pointer]:
+                  - /url: /microsoft/playwright/issues?q=is%3Aissue+state%3Aopen+mentions%3A%40me
+                  - generic "Mentioned" [ref=f2e1551]
+              - listitem [ref=f2e1552]:
+                - link "Recent activity" [ref=f2e1553] [cursor=pointer]:
+                  - /url: /microsoft/playwright/issues?q=is%3Aissue+updated%3A%3E%40today-1w+sort%3Aupdated-desc
+                  - generic "Recent activity" [ref=f2e1556]
+          - separator [ref=f2e1557]
+          - navigation "Pages" [ref=f2e1558]:
+            - list [ref=f2e1559]:
+              - listitem [ref=f2e1560]:
+                - link "Views" [ref=f2e1561] [cursor=pointer]:
+                  - /url: /microsoft/playwright/issues/views
+              - listitem [ref=f2e1564]:
+                - link "Milestones" [ref=f2e1565] [cursor=pointer]:
+                  - /url: /microsoft/playwright/milestones
+              - listitem [ref=f2e1568]:
+                - link "Labels" [ref=f2e1569] [cursor=pointer]:
+                  - /url: /microsoft/playwright/labels
+        - list [ref=f2e1573]:
+          - listitem [ref=f2e1574]:
+            - button "Collapse sidebar" [expanded] [ref=f2e1575] [cursor=pointer]
+      - generic [ref=f2e1582]:
+        - generic [ref=f2e1583]:
+          - generic [ref=f2e1584]:
+            - heading "Issues" [level=1] [ref=f2e1587]
+            - link "New issue" [ref=f2e1590] [cursor=pointer]:
+              - /url: /login?return_to=https://github.com/microsoft/playwright/issues
+          - search "Issues" [ref=f2e1595]:
+            - form "Search issues" [ref=f2e1596]:
+              - generic [ref=f2e1599]:
+                - generic [ref=f2e1600]:
+                  - generic [ref=f2e1601]:
+                    - generic [aria-hidden] [ref=f2e1602]:
+                      - generic [ref=f2e1603]:
+                        - text: "is:"
+                        - generic [ref=f2e1604]: issue
+                      - generic [ref=f2e1606]:
+                        - text: "state:"
+                        - generic [ref=f2e1607]: open
+                    - combobox "Search issues" [ref=f2e1610]: is:issue state:open
+                  - button "Clear filter" [ref=f2e1611] [cursor=pointer]
+                - button "Search" [ref=f2e1614] [cursor=pointer]
+        - generic [ref=f2e1618]:
+          - generic [ref=f2e1620]:
+            - heading "Issues" [level=2] [ref=f2e1621]
+            - generic [ref=f2e1622]:
+              - list "Filter issues by state" [ref=f2e1624]:
+                - listitem [ref=f2e1625]:
+                  - link "Open (27)" [ref=f2e1626] [cursor=pointer]:
+                    - /url: /microsoft/playwright/issues?q=is%3Aissue+state%3Aopen
+                    - generic [ref=f2e1627]: Open
+                    - generic [aria-hidden] [ref=f2e1628]: "27"
+                    - generic [ref=f2e1629]: (27)
+                - listitem [ref=f2e1630]:
+                  - link "Active" [ref=f2e1631] [cursor=pointer]:
+                    - /url: /microsoft/playwright/issues?q=is%3Aissue+%28category%3Aplanned+OR+category%3Astarted%29
+                - listitem [ref=f2e1633]:
+                  - link "Closed" [ref=f2e1634] [cursor=pointer]:
+                    - /url: /microsoft/playwright/issues?q=is%3Aissue+state%3Aclosed
+              - list "Issues display density" [ref=f2e1637]:
+                - listitem [ref=f2e1638]:
+                  - button "Comfortable display density" [pressed] [ref=f2e1639] [cursor=pointer]
+                - listitem [ref=f2e1643]:
+                  - button "Compact display density" [ref=f2e1644] [cursor=pointer]
+            - list "Issues" [ref=f2e1648]:
+              - listitem "More information available below." [ref=f2e1649]:
+                - generic [ref=f2e1650]:
+                  - heading [level=3] [ref=f2e1651]:
+                    - 'link "[Feature]: launchServer returns 403 when the Host header is not localhost" [ref=f2e1652] [cursor=pointer]':
+                      - /url: https://github.com/microsoft/playwright/issues/44586
+                  - button "Filter by label agent-triage-done" [ref=f2e1656] [cursor=pointer]:
+                    - generic [ref=f2e1657]: agent-triage-done
+                - img "In progress" [ref=f2e1663]
+                - generic [ref=f2e1668]:
+                  - generic [ref=f2e1669]: microsoft/playwright#44586
+                  - generic [ref=f2e1670]:
+                    - text: ·
+                    - button "Filter by author DevHolako" [ref=f2e1671] [cursor=pointer]:
+                      - generic [ref=f2e1672]: Filter by author
+                      - text: DevHolako
+                    - text: opened on Dec 7, 2026
+                - generic [ref=f2e1675]:
+                  - img "2 comments" [ref=f2e1676]
+                  - text: "2"
+              - listitem "More information available below." [ref=f2e1680]:
+                - generic [ref=f2e1681]:
+                  - heading [level=3] [ref=f2e1682]:
+                    - 'link "[Bug]: [MCP] Non-navigating input tools (select_option, fill_form, type, hover, press_key) time out on modal dialogs instead of surfacing modal state" [ref=f2e1683] [cursor=pointer]':
+                      - /url: https://github.com/microsoft/playwright/issues/44585
+                  - button "Filter by label agent-triage-done" [ref=f2e1687] [cursor=pointer]:
+                    - generic [ref=f2e1688]: agent-triage-done
+                - img "In progress" [ref=f2e1694]
+                - generic [ref=f2e1699]:
+                  - generic [ref=f2e1700]: microsoft/playwright#44585
+                  - generic [ref=f2e1701]:
+                    - text: ·
+                    - button "Filter by author gengzongyuan" [ref=f2e1702] [cursor=pointer]:
+                      - generic [ref=f2e1703]: Filter by author
+                      - text: gengzongyuan
+                    - text: opened on Dec 7, 2026
+                - generic [ref=f2e1706]:
+                  - img "2 comments" [ref=f2e1707]
+                  - text: "2"
+              - listitem "More information available below." [ref=f2e1711]:
+                - generic [ref=f2e1712]:
+                  - heading [level=3] [ref=f2e1713]:
+                    - 'link "[Feature]: Update bundled Brotli in Debian 12 WebKit GTK and WPE builds" [ref=f2e1714] [cursor=pointer]':
+                      - /url: https://github.com/microsoft/playwright/issues/44582
+                  - button "Filter by label agent-triage-done" [ref=f2e1718] [cursor=pointer]:
+                    - generic [ref=f2e1719]: agent-triage-done
+                - img "Backlog" [ref=f2e1725]
+                - generic [ref=f2e1730]:
+                  - generic [ref=f2e1731]: microsoft/playwright#44582
+                  - generic [ref=f2e1732]:
+                    - text: ·
+                    - button "Filter by author yurenji" [ref=f2e1733] [cursor=pointer]:
+                      - generic [ref=f2e1734]: Filter by author
+                      - text: yurenji
+                    - text: opened on Dec 7, 2026
+                - generic [ref=f2e1737]:
+                  - img "2 comments" [ref=f2e1738]
+                  - text: "2"
+              - listitem "More information available below." [ref=f2e1742]:
+                - generic [ref=f2e1743]:
+                  - heading [level=3] [ref=f2e1744]:
+                    - 'link "[Bug]: WebKit on Windows returns certificate validity timestamps shifted by one hour for DST dates" [ref=f2e1745] [cursor=pointer]':
+                      - /url: https://github.com/microsoft/playwright/issues/44578
+                  - button "Filter by label agent-triage-done" [ref=f2e1749] [cursor=pointer]:
+                    - generic [ref=f2e1750]: agent-triage-done
+                - img "Backlog" [ref=f2e1756]
+                - generic [ref=f2e1761]:
+                  - generic [ref=f2e1762]: microsoft/playwright#44578
+                  - generic [ref=f2e1763]:
+                    - text: ·
+                    - button "Filter by author Addey34" [ref=f2e1764] [cursor=pointer]:
+                      - generic [ref=f2e1765]: Filter by author
+                      - text: Addey34
+                    - text: opened on Dec 6, 2026
+                - generic [ref=f2e1768]:
+                  - img "2 comments" [ref=f2e1769]
+                  - text: "2"
+              - listitem "More information available below." [ref=f2e1773]:
+                - generic [ref=f2e1774]:
+                  - heading [level=3] [ref=f2e1775]:
+                    - 'link "[Bug]: Firefox intermittently misses Blob downloads after one-shot route fulfillment" [ref=f2e1776] [cursor=pointer]':
+                      - /url: https://github.com/microsoft/playwright/issues/44577
+                  - button "Filter by label agent-triage-done" [ref=f2e1780] [cursor=pointer]:
+                    - generic [ref=f2e1781]: agent-triage-done
+                - img "Backlog" [ref=f2e1787]
+                - generic [ref=f2e1792]:
+                  - generic [ref=f2e1793]: microsoft/playwright#44577
+                  - generic [ref=f2e1794]:
+                    - text: ·
+                    - button "Filter by author resoltico" [ref=f2e1795] [cursor=pointer]:
+                      - generic [ref=f2e1796]: Filter by author
+                      - text: resoltico
+                    - text: opened on Dec 6, 2026
+                - generic [ref=f2e1799]:
+                  - img "2 comments" [ref=f2e1800]
+                  - text: "2"
+              - listitem "More information available below." [ref=f2e1804]:
+                - heading [level=3] [ref=f2e1806]:
+                  - link [ref=f2e1807] [cursor=pointer]:
+                    - /url: https://github.com/microsoft/playwright/issues/44574
+                    - generic [ref=f2e1809]:
+                      - text: Runner keeps every test file's parsed source map for the whole run (
+                      - code [ref=f2e1810]: sourceMapCache
+                      - text: ), so its heap grows with the number of test files
+                - img "Backlog" [ref=f2e1815]
+                - generic [ref=f2e1820]:
+                  - generic [ref=f2e1821]: microsoft/playwright#44574
+                  - generic [ref=f2e1822]:
+                    - text: ·
+                    - button "Filter by author vjeux" [ref=f2e1823] [cursor=pointer]:
+                      - generic [ref=f2e1824]: Filter by author
+                      - text: vjeux
+                    - text: opened on Dec 5, 2026
+                - generic [ref=f2e1827]:
+                  - img "2 comments" [ref=f2e1828]
+                  - text: "2"
+              - listitem "More information available below." [ref=f2e1832]:
+                - heading [level=3] [ref=f2e1834]:
+                  - link [ref=f2e1835] [cursor=pointer]:
+                    - /url: https://github.com/microsoft/playwright/issues/44570
+                    - generic [ref=f2e1837]:
+                      - text: "[Feature]: Expose declared test locks on"
+                      - code [ref=f2e1838]: testInfo.locks
+                - img "In review" [ref=f2e1843]
+                - generic [ref=f2e1848]:
+                  - generic [ref=f2e1849]: microsoft/playwright#44570
+                  - generic [ref=f2e1850]:
+                    - text: ·
+                    - button "Filter by author cpAdm" [ref=f2e1851] [cursor=pointer]:
+                      - generic [ref=f2e1852]: Filter by author
+                      - text: cpAdm
+                    - text: opened on Dec 5, 2026
+                - generic [ref=f2e1855]:
+                  - img "1 comments" [ref=f2e1856]
+                  - text: "1"
+              - listitem "More information available below." [ref=f2e1860]:
+                - generic [ref=f2e1861]:
+                  - heading [level=3] [ref=f2e1862]:
+                    - 'link "[Feature]: opt-in options to omit or shorten /url and [cursor=pointer] in ariaSnapshot({ mode: ''ai'' })" [ref=f2e1863] [cursor=pointer]':
+                      - /url: https://github.com/microsoft/playwright/issues/44563
+                  - button "Filter by label agent-implement-done" [ref=f2e1867] [cursor=pointer]:
+                    - generic [ref=f2e1868]: agent-implement-done
+                - img "Backlog" [ref=f2e1874]
+                - generic [ref=f2e1879]:
+                  - generic [ref=f2e1880]: microsoft/playwright#44563
+                  - generic [ref=f2e1881]:
+                    - text: ·
+                    - button "Filter by author Iceangel313" [ref=f2e1882] [cursor=pointer]:
+                      - generic [ref=f2e1883]: Filter by author
+                      - text: Iceangel313
+                    - text: opened on Dec 5, 2026
+                - generic [ref=f2e1886]:
+                  - img "3 comments" [ref=f2e1887]
+                  - text: "3"
+              - listitem "More information available below." [ref=f2e1891]:
+                - generic [ref=f2e1892]:
+                  - heading [level=3] [ref=f2e1893]:
+                    - 'link "[CLI]: Dashboard leaves keys pressed in the page when its screen loses focus, typing then produces no text" [ref=f2e1894] [cursor=pointer]':
+                      - /url: https://github.com/microsoft/playwright/issues/44545
+                  - button "Filter by label agent-triage-done" [ref=f2e1898] [cursor=pointer]:
+                    - generic [ref=f2e1899]: agent-triage-done
+                - img "In review" [ref=f2e1905]
+                - generic [ref=f2e1910]:
+                  - generic [ref=f2e1911]: microsoft/playwright#44545
+                  - generic [ref=f2e1912]:
+                    - text: ·
+                    - button "Filter by author durmazoguzhan" [ref=f2e1913] [cursor=pointer]:
+                      - generic [ref=f2e1914]: Filter by author
+                      - text: durmazoguzhan
+                    - text: opened on Dec 4, 2026
+                - generic [ref=f2e1917]:
+                  - img "2 comments" [ref=f2e1918]
+                  - text: "2"
+              - listitem "More information available below." [ref=f2e1922]:
+                - generic [ref=f2e1923]:
+                  - heading [level=3] [ref=f2e1924]:
+                    - 'link "[Feature]: Opt-in sequential project lifecycles in Playwright Test" [ref=f2e1925] [cursor=pointer]':
+                      - /url: https://github.com/microsoft/playwright/issues/44514
+                  - button "Filter by label milestone" [ref=f2e1929] [cursor=pointer]:
+                    - generic [ref=f2e1930]: milestone
+                - img "In progress" [ref=f2e1936]
+                - generic [ref=f2e1941]:
+                  - generic [ref=f2e1942]: microsoft/playwright#44514
+                  - generic [ref=f2e1943]:
+                    - text: ·
+                    - button "Filter by author ivangergo3" [ref=f2e1944] [cursor=pointer]:
+                      - generic [ref=f2e1945]: Filter by author
+                      - text: ivangergo3
+                    - text: opened on Dec 3, 2026
+                - generic [ref=f2e1946]:
+                  - generic [ref=f2e1948]:
+                    - img "8 comments" [ref=f2e1949]
+                    - text: "8"
+                  - button "Filter by assignee pavelfeldman" [ref=f2e1953] [cursor=pointer]
+              - listitem "More information available below." [ref=f2e1954]:
+                - generic [ref=f2e1955]:
+                  - heading [level=3] [ref=f2e1956]:
+                    - 'link "[Bug]: Closing the last page of a persistent context exits the browser, except in headless Chromium" [ref=f2e1957] [cursor=pointer]':
+                      - /url: https://github.com/microsoft/playwright/issues/44505
+                  - button "Filter by label milestone" [ref=f2e1961] [cursor=pointer]:
+                    - generic [ref=f2e1962]: milestone
+                - img "Backlog" [ref=f2e1968]
+                - generic [ref=f2e1973]:
+                  - generic [ref=f2e1974]: microsoft/playwright#44505
+                  - generic [ref=f2e1975]:
+                    - text: ·
+                    - button "Filter by author pavelfeldman" [ref=f2e1976] [cursor=pointer]:
+                      - generic [ref=f2e1977]: Filter by author
+                      - text: pavelfeldman
+                    - text: opened on Dec 3, 2026
+                - generic [ref=f2e1980]:
+                  - img "2 comments" [ref=f2e1981]
+                  - text: "2"
+              - listitem "More information available below." [ref=f2e1985]:
+                - generic [ref=f2e1986]:
+                  - heading [level=3] [ref=f2e1987]:
+                    - 'link "[Bug]: Firefox closes the page without a beforeunload dialog when page.close({ runBeforeUnload: true }) follows dialog.dismiss() at once" [ref=f2e1988] [cursor=pointer]':
+                      - /url: https://github.com/microsoft/playwright/issues/44487
+                  - generic [ref=f2e1991]:
+                    - button "Filter by label agent-triage-done" [ref=f2e1992] [cursor=pointer]:
+                      - generic [ref=f2e1993]: agent-triage-done
+                    - button "Filter by label browser-firefox" [ref=f2e1995] [cursor=pointer]:
+                      - generic [ref=f2e1996]: browser-firefox
+                - img "Backlog" [ref=f2e2002]
+                - generic [ref=f2e2007]:
+                  - generic [ref=f2e2008]: microsoft/playwright#44487
+                  - generic [ref=f2e2009]:
+                    - text: ·
+                    - button "Filter by author dgozman" [ref=f2e2010] [cursor=pointer]:
+                      - generic [ref=f2e2011]: Filter by author
+                      - text: dgozman
+                    - text: opened on Dec 2, 2026
+                - generic [ref=f2e2014]:
+                  - img "3 comments" [ref=f2e2015]
+                  - text: "3"
+              - listitem "More information available below." [ref=f2e2019]:
+                - generic [ref=f2e2020]:
+                  - heading [level=3] [ref=f2e2021]:
+                    - 'link "[Feature]: Let a reporter set the order tests start in from Reporter.preprocess" [ref=f2e2022] [cursor=pointer]':
+                      - /url: https://github.com/microsoft/playwright/issues/44477
+                  - button "Filter by label agent-triage-done" [ref=f2e2026] [cursor=pointer]:
+                    - generic [ref=f2e2027]: agent-triage-done
+                - img "Backlog" [ref=f2e2033]
+                - generic [ref=f2e2038]:
+                  - generic [ref=f2e2039]: microsoft/playwright#44477
+                  - generic [ref=f2e2040]:
+                    - text: ·
+                    - button "Filter by author twk3" [ref=f2e2041] [cursor=pointer]:
+                      - generic [ref=f2e2042]: Filter by author
+                      - text: twk3
+                    - text: opened on Dec 1, 2026
+                - generic [ref=f2e2045]:
+                  - img "7 comments" [ref=f2e2046]
+                  - text: "7"
+              - listitem "More information available below." [ref=f2e2050]:
+                - generic [ref=f2e2051]:
+                  - heading [level=3] [ref=f2e2052]:
+                    - 'link "[Bug]: [Extension] Tab drops out of the client session after a full-page navigation; browser_tabs lists only about:blank while the tab stays in the group" [ref=f2e2053] [cursor=pointer]':
+                      - /url: https://github.com/microsoft/playwright/issues/44399
+                  - button "Filter by label agent-triage-done" [ref=f2e2057] [cursor=pointer]:
+                    - generic [ref=f2e2058]: agent-triage-done
+                - img "In review" [ref=f2e2064]
+                - generic [ref=f2e2069]:
+                  - generic [ref=f2e2070]: microsoft/playwright#44399
+                  - generic [ref=f2e2071]:
+                    - text: ·
+                    - button "Filter by author jparradog" [ref=f2e2072] [cursor=pointer]:
+                      - generic [ref=f2e2073]: Filter by author
+                      - text: jparradog
+                    - text: opened on Nov 25, 2026
+                - generic [ref=f2e2076]:
+                  - img "2 comments" [ref=f2e2077]
+                  - text: "2"
+              - listitem "More information available below." [ref=f2e2081]:
+                - generic [ref=f2e2082]:
+                  - heading [level=3] [ref=f2e2083]:
+                    - 'link "[Feature]: Apply use.trace and use.video to Electron apps launched with _electron.launch()" [ref=f2e2084] [cursor=pointer]':
+                      - /url: https://github.com/microsoft/playwright/issues/44384
+                  - button "Filter by label milestone" [ref=f2e2088] [cursor=pointer]:
+                    - generic [ref=f2e2089]: milestone
+                - img "In progress" [ref=f2e2095]
+                - generic [ref=f2e2100]:
+                  - generic [ref=f2e2101]: microsoft/playwright#44384
+                  - generic [ref=f2e2102]:
+                    - text: ·
+                    - button "Filter by author sojanvarghese" [ref=f2e2103] [cursor=pointer]:
+                      - generic [ref=f2e2104]: Filter by author
+                      - text: sojanvarghese
+                    - text: opened on Nov 25, 2026
+                - generic [ref=f2e2105]:
+                  - generic [ref=f2e2107]:
+                    - img "2 comments" [ref=f2e2108]
+                    - text: "2"
+                  - button "Filter by assignee dgozman" [ref=f2e2112] [cursor=pointer]
+              - listitem "More information available below." [ref=f2e2113]:
+                - generic [ref=f2e2114]:
+                  - heading [level=3] [ref=f2e2115]:
+                    - 'link "[Feature]: Option to enable full Tab keyboard navigation in WebKit" [ref=f2e2116] [cursor=pointer]':
+                      - /url: https://github.com/microsoft/playwright/issues/44323
+                  - button "Filter by label milestone" [ref=f2e2120] [cursor=pointer]:
+                    - generic [ref=f2e2121]: milestone
+                - img "In review" [ref=f2e2127]
+                - generic [ref=f2e2132]:
+                  - generic [ref=f2e2133]: microsoft/playwright#44323
+                  - generic [ref=f2e2134]:
+                    - text: ·
+                    - button "Filter by author Chudesnov" [ref=f2e2135] [cursor=pointer]:
+                      - generic [ref=f2e2136]: Filter by author
+                      - text: Chudesnov
+                    - text: opened on Nov 23, 2026
+                - generic [ref=f2e2137]:
+                  - generic [ref=f2e2139]:
+                    - img "4 comments" [ref=f2e2140]
+                    - text: "4"
+                  - button "Filter by assignee dcrousso" [ref=f2e2144] [cursor=pointer]
+              - listitem "More information available below." [ref=f2e2145]:
+                - generic [ref=f2e2146]:
+                  - heading [level=3] [ref=f2e2147]:
+                    - 'link "[Feature]: Schedule projects by their own dependencies instead of global phases" [ref=f2e2148] [cursor=pointer]':
+                      - /url: https://github.com/microsoft/playwright/issues/44276
+                  - button "Filter by label agent-triage-done" [ref=f2e2152] [cursor=pointer]:
+                    - generic [ref=f2e2153]: agent-triage-done
+                - img "In progress" [ref=f2e2159]
+                - generic [ref=f2e2164]:
+                  - generic [ref=f2e2165]: microsoft/playwright#44276
+                  - generic [ref=f2e2166]:
+                    - text: ·
+                    - button "Filter by author SurajSinguluri" [ref=f2e2167] [cursor=pointer]:
+                      - generic [ref=f2e2168]: Filter by author
+                      - text: SurajSinguluri
+                    - text: opened on Nov 21, 2026
+                - generic [ref=f2e2171]:
+                  - img "2 comments" [ref=f2e2172]
+                  - text: "2"
+              - listitem "More information available below." [ref=f2e2176]:
+                - generic [ref=f2e2177]:
+                  - heading [level=3] [ref=f2e2178]:
+                    - 'link "[Bug]: Tracing marks every page as user-activated (navigator.userActivation.hasBeenActive is true with no gesture)" [ref=f2e2179] [cursor=pointer]':
+                      - /url: https://github.com/microsoft/playwright/issues/44119
+                  - button "Filter by label milestone" [ref=f2e2183] [cursor=pointer]:
+                    - generic [ref=f2e2184]: milestone
+                - img "Open" [ref=f2e2190]
+                - generic [ref=f2e2195]:
+                  - generic [ref=f2e2196]: microsoft/playwright#44119
+                  - generic [ref=f2e2197]:
+                    - text: ·
+                    - button "Filter by author ceolinwill" [ref=f2e2198] [cursor=pointer]:
+                      - generic [ref=f2e2199]: Filter by author
+                      - text: ceolinwill
+                    - text: opened on Nov 14, 2026
+                - generic [ref=f2e2200]:
+                  - generic [ref=f2e2202]:
+                    - img "5 comments" [ref=f2e2203]
+                    - text: "5"
+                  - button "Filter by assignee dcrousso" [ref=f2e2207] [cursor=pointer]
+              - listitem "More information available below." [ref=f2e2208]:
+                - generic [ref=f2e2209]:
+                  - heading [level=3] [ref=f2e2210]:
+                    - link "headed chrome can't be quit from macOS dock and also blocks user from creating new chrome windows" [ref=f2e2211] [cursor=pointer]:
+                      - /url: https://github.com/microsoft/playwright/issues/44180
+                  - button "Filter by label milestone" [ref=f2e2215] [cursor=pointer]:
+                    - generic [ref=f2e2216]: milestone
+                - img "In progress" [ref=f2e2222]
+                - generic [ref=f2e2227]:
+                  - generic [ref=f2e2228]: microsoft/playwright#44180
+                  - generic [ref=f2e2229]:
+                    - text: ·
+                    - button "Filter by author rawnak-rr" [ref=f2e2230] [cursor=pointer]:
+                      - generic [ref=f2e2231]: Filter by author
+                      - text: rawnak-rr
+                    - text: opened on Nov 11, 2026
+                - generic [ref=f2e2232]:
+                  - generic [ref=f2e2234]:
+                    - img "6 comments" [ref=f2e2235]
+                    - text: "6"
+                  - button "Filter by assignee pavelfeldman" [ref=f2e2239] [cursor=pointer]
+              - listitem "More information available below." [ref=f2e2240]:
+                - generic [ref=f2e2241]:
+                  - heading [level=3] [ref=f2e2242]:
+                    - 'link "[Bug]: Full-page screenshots in Chromium lose forcedColors: ''active'' rendering, and the page doesn''t recover" [ref=f2e2243] [cursor=pointer]':
+                      - /url: https://github.com/microsoft/playwright/issues/44041
+                  - generic [ref=f2e2246]:
+                    - button "Filter by label cr-bug" [ref=f2e2247] [cursor=pointer]:
+                      - generic [ref=f2e2248]: cr-bug
+                    - button "Filter by label initiative" [ref=f2e2250] [cursor=pointer]:
+                      - generic [ref=f2e2251]: initiative
+                - img "Open" [ref=f2e2257]
+                - generic [ref=f2e2262]:
+                  - generic [ref=f2e2263]: microsoft/playwright#44041
+                  - generic [ref=f2e2264]:
+                    - text: ·
+                    - button "Filter by author thewilkybarkid" [ref=f2e2265] [cursor=pointer]:
+                      - generic [ref=f2e2266]: Filter by author
+                      - text: thewilkybarkid
+                    - text: opened on Nov 10, 2026
+                - generic [ref=f2e2269]:
+                  - img "3 comments" [ref=f2e2270]
+                  - text: "3"
+              - listitem "More information available below." [ref=f2e2274]:
+                - generic [ref=f2e2275]:
+                  - heading [level=3] [ref=f2e2276]:
+                    - 'link "[Bug]: Firefox BiDi: page.title() intermittently returns an empty string after navigation" [ref=f2e2277] [cursor=pointer]':
+                      - /url: https://github.com/microsoft/playwright/issues/43644
+                  - generic [ref=f2e2280]:
+                    - button "Filter by label bidi" [ref=f2e2281] [cursor=pointer]:
+                      - generic [ref=f2e2282]: bidi
+                    - button "Filter by label initiative" [ref=f2e2284] [cursor=pointer]:
+                      - generic [ref=f2e2285]: initiative
+                - img "Open" [ref=f2e2291]
+                - generic [ref=f2e2296]:
+                  - generic [ref=f2e2297]: microsoft/playwright#43644
+                  - generic [ref=f2e2298]:
+                    - text: ·
+                    - button "Filter by author Miguel0888" [ref=f2e2299] [cursor=pointer]:
+                      - generic [ref=f2e2300]: Filter by author
+                      - text: Miguel0888
+                    - text: opened on Oct 26, 2026
+                - generic [ref=f2e2303]:
+                  - img "4 comments" [ref=f2e2304]
+                  - text: "4"
+              - listitem "More information available below." [ref=f2e2308]:
+                - generic [ref=f2e2309]:
+                  - heading [level=3] [ref=f2e2310]:
+                    - 'link "[Feature]: Support compression effort option for WebP screenshots and visual regression" [ref=f2e2311] [cursor=pointer]':
+                      - /url: https://github.com/microsoft/playwright/issues/43045
+                  - button "Filter by label milestone" [ref=f2e2315] [cursor=pointer]:
+                    - generic [ref=f2e2316]: milestone
+                - img "Open" [ref=f2e2322]
+                - generic [ref=f2e2327]:
+                  - generic [ref=f2e2328]: microsoft/playwright#43045
+                  - generic [ref=f2e2329]:
+                    - text: ·
+                    - button "Filter by author sudar69" [ref=f2e2330] [cursor=pointer]:
+                      - generic [ref=f2e2331]: Filter by author
+                      - text: sudar69
+                    - text: opened on Oct 1, 2026
+                - generic [ref=f2e2332]:
+                  - generic [ref=f2e2334]:
+                    - img "2 comments" [ref=f2e2335]
+                    - text: "2"
+                  - button "Filter by assignee yury-s" [ref=f2e2339] [cursor=pointer]
+              - listitem "More information available below." [ref=f2e2340]:
+                - generic [ref=f2e2341]:
+                  - heading [level=3] [ref=f2e2342]:
+                    - 'link "[Bug]: bidi reports transfer size as responseBodySize, so request().sizes() over-reports the body by the header size" [ref=f2e2343] [cursor=pointer]':
+                      - /url: https://github.com/microsoft/playwright/issues/42697
+                  - generic [ref=f2e2346]:
+                    - button "Filter by label bidi" [ref=f2e2347] [cursor=pointer]:
+                      - generic [ref=f2e2348]: bidi
+                    - button "Filter by label initiative" [ref=f2e2350] [cursor=pointer]:
+                      - generic [ref=f2e2351]: initiative
+                - img "Open" [ref=f2e2357]
+                - generic [ref=f2e2362]:
+                  - generic [ref=f2e2363]: microsoft/playwright#42697
+                  - generic [ref=f2e2364]:
+                    - text: ·
+                    - button "Filter by author ayaangazali" [ref=f2e2365] [cursor=pointer]:
+                      - generic [ref=f2e2366]: Filter by author
+                      - text: ayaangazali
+                    - text: opened on Sep 12, 2026
+                - generic [ref=f2e2367]:
+                  - generic [ref=f2e2369]:
+                    - img "3 comments" [ref=f2e2370]
+                    - text: "3"
+                  - button "Filter by assignee dcrousso" [ref=f2e2374] [cursor=pointer]
+              - listitem "More information available below." [ref=f2e2375]:
+                - generic [ref=f2e2376]:
+                  - heading [level=3] [ref=f2e2377]:
+                    - 'link "[Bug]: headersArray() splits single header values on commas on Firefox and WebKit, corrupting every HTTP-date header" [ref=f2e2378] [cursor=pointer]':
+                      - /url: https://github.com/microsoft/playwright/issues/42687
+                  - button "Filter by label milestone" [ref=f2e2382] [cursor=pointer]:
+                    - generic [ref=f2e2383]: milestone
+                - img "Open" [ref=f2e2389]
+                - generic [ref=f2e2394]:
+                  - generic [ref=f2e2395]: microsoft/playwright#42687
+                  - generic [ref=f2e2396]:
+                    - text: ·
+                    - button "Filter by author ayaangazali" [ref=f2e2397] [cursor=pointer]:
+                      - generic [ref=f2e2398]: Filter by author
+                      - text: ayaangazali
+                    - text: opened on Sep 12, 2026
+                - generic [ref=f2e2399]:
+                  - generic [ref=f2e2401]:
+                    - img "8 comments" [ref=f2e2402]
+                    - text: "8"
+                  - button "Filter by assignee dcrousso" [ref=f2e2406] [cursor=pointer]
+              - listitem "More information available below." [ref=f2e2407]:
+                - generic [ref=f2e2408]:
+                  - heading [level=3] [ref=f2e2409]:
+                    - 'link "[Feature]: Built-in Method to Mask Sensitive Input in Test Reports" [ref=f2e2410] [cursor=pointer]':
+                      - /url: https://github.com/microsoft/playwright/issues/38673
+                  - button "Filter by label milestone" [ref=f2e2414] [cursor=pointer]:
+                    - generic [ref=f2e2415]: milestone
+                - img "Open" [ref=f2e2421]
+                - generic [ref=f2e2426]:
+                  - generic [ref=f2e2427]: microsoft/playwright#38673
+                  - generic [ref=f2e2428]:
+                    - text: ·
+                    - button "Filter by author playwrightwork-source" [ref=f2e2429] [cursor=pointer]:
+                      - generic [ref=f2e2430]: Filter by author
+                      - text: playwrightwork-source
+                    - text: opened on Jan 3, 2026
+                - generic [ref=f2e2431]:
+                  - generic [ref=f2e2433]:
+                    - img "6 comments" [ref=f2e2434]
+                    - text: "6"
+                  - button "Filter by assignee dgozman" [ref=f2e2438] [cursor=pointer]
+          - navigation "Pagination" [ref=f2e2439]:
+            - generic [ref=f2e2440]:
+              - link [disabled] [aria-hidden] [ref=f2e2441]:
+                - /url: /microsoft/playwright/issues?q=is%3Aissue+state%3Aopen
+                - text: Previous
+              - link "Page 1" [ref=f2e2444] [cursor=pointer]:
+                - /url: /microsoft/playwright/issues?q=is%3Aissue+state%3Aopen
+                - text: "1"
+              - link "Page 2" [ref=f2e2445] [cursor=pointer]:
+                - /url: /microsoft/playwright/issues?q=is%3Aissue+state%3Aopen&page=2
+                - text: "2"
+              - link "Next Page" [ref=f2e2446] [cursor=pointer]:
+                - /url: /microsoft/playwright/issues?q=is%3Aissue+state%3Aopen&page=2
+                - text: Next
+  - contentinfo [ref=f2e1145]:
+    - heading "Footer" [level=2] [ref=f2e1146]
+    - generic [ref=f2e1147]:
+      - generic [ref=f2e1148]:
+        - link "GitHub Homepage" [ref=f2e1149] [cursor=pointer]:
+          - /url: https://github.com
+        - generic [ref=f2e1152]: © 2026 GitHub, Inc.
+      - navigation "Footer" [ref=f2e1153]:
+        - heading "Footer navigation" [level=3] [ref=f2e1154]
+        - list "Footer navigation" [ref=f2e1155]:
+          - listitem [ref=f2e1156]:
+            - link "Terms" [ref=f2e1157] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/github-terms/github-terms-of-service
+          - listitem [ref=f2e1158]:
+            - link "Privacy" [ref=f2e1159] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/privacy-policies/github-privacy-statement
+          - listitem [ref=f2e1160]:
+            - link "Security" [ref=f2e1161] [cursor=pointer]:
+              - /url: https://github.com/security
+          - listitem [ref=f2e1162]:
+            - link "Status" [ref=f2e1163] [cursor=pointer]:
+              - /url: https://www.githubstatus.com/
+          - listitem [ref=f2e1164]:
+            - link "Community" [ref=f2e1165] [cursor=pointer]:
+              - /url: https://github.community/
+          - listitem [ref=f2e1166]:
+            - link "Docs" [ref=f2e1167] [cursor=pointer]:
+              - /url: https://docs.github.com/
+          - listitem [ref=f2e1168]:
+            - link "Contact" [ref=f2e1169] [cursor=pointer]:
+              - /url: https://support.github.com?tags=dotcom-footer
+          - listitem [ref=f2e1170]:
+            - button "Manage cookies" [ref=f2e1172] [cursor=pointer]
+          - listitem [ref=f2e1173]:
+            - button "Do not share my personal information" [ref=f2e1175] [cursor=pointer]

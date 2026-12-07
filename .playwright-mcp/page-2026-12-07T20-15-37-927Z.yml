@@ -1,0 +1,591 @@
+- generic [ref=f1e2]:
+  - generic [ref=f1e3]:
+    - link "Skip to content" [ref=f1e4] [cursor=pointer]:
+      - /url: "#start-of-content"
+    - banner [ref=f1e9]:
+      - heading "Navigation Menu" [level=2] [ref=f1e10]
+      - generic [ref=f1e11]:
+        - link "Homepage" [ref=f1e14] [cursor=pointer]:
+          - /url: /
+        - generic [ref=f1e17]:
+          - navigation "Global" [ref=f1e18]:
+            - list [ref=f1e19]:
+              - listitem [ref=f1e20]:
+                - button "Products" [ref=f1e22] [cursor=pointer]
+              - listitem [ref=f1e25]:
+                - button "Developers" [ref=f1e27] [cursor=pointer]
+              - listitem [ref=f1e30]:
+                - button "Businesses" [ref=f1e32] [cursor=pointer]
+              - listitem [ref=f1e35]:
+                - button "Resources" [ref=f1e37] [cursor=pointer]
+              - listitem [ref=f1e40]:
+                - link "Pricing" [ref=f1e41] [cursor=pointer]:
+                  - /url: https://github.com/pricing
+          - generic [ref=f1e42]:
+            - button "playwright, type / to search" [ref=f1e44] [cursor=pointer]
+            - generic [ref=f1e50]:
+              - link "Sign in" [ref=f1e52] [cursor=pointer]:
+                - /url: /login?return_to=https%3A%2F%2Fgithub.com%2Fsearch%3Fq%3Dplaywright%26type%3Drepositories
+              - link "Sign up" [ref=f1e55] [cursor=pointer]:
+                - /url: /signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2Fsearch&source=header
+              - button "Appearance settings" [ref=f1e58] [cursor=pointer]
+  - main [ref=f1e64]:
+    - generic [ref=f1e67]:
+      - heading "repositories Search Results · playwright" [level=1] [ref=f1e68]
+      - generic [ref=f1e71]:
+        - generic [ref=f1e72]:
+          - region "Filter by" [ref=f1e73]:
+            - heading "Filter by" [level=2] [ref=f1e74]
+            - list "Filter by" [ref=f1e79]:
+              - listitem [ref=f1e80]:
+                - list [ref=f1e81]:
+                  - listitem [ref=f1e82]:
+                    - link "Code (...) results" [ref=f1e83] [cursor=pointer]:
+                      - /url: https://github.com/search?q=playwright&type=code
+                      - generic [ref=f1e84]:
+                        - generic [ref=f1e85]: Code
+                        - generic:
+                          - generic [aria-hidden]: ...
+                          - generic: (...)
+                          - generic: results
+                  - listitem [ref=f1e86]:
+                    - link "Repositories (190k) results" [ref=f1e87] [cursor=pointer]:
+                      - /url: https://github.com/search?q=playwright&type=repositories
+                      - generic [ref=f1e88]:
+                        - generic [ref=f1e89]: Repositories
+                        - generic:
+                          - generic [aria-hidden]: 190k
+                          - generic: (190k)
+                          - generic: results
+                  - listitem [ref=f1e90]:
+                    - link "Issues results" [ref=f1e91] [cursor=pointer]:
+                      - /url: https://github.com/search?q=playwright&type=issues
+                      - generic [ref=f1e92]:
+                        - generic [ref=f1e93]: Issues
+                        - generic: results
+                  - listitem [ref=f1e94]:
+                    - link "Pull requests results" [ref=f1e95] [cursor=pointer]:
+                      - /url: https://github.com/search?q=playwright&type=pullrequests
+                      - generic [ref=f1e96]:
+                        - generic [ref=f1e97]: Pull requests
+                        - generic: results
+                  - listitem [ref=f1e98]:
+                    - link "AI resources results" [ref=f1e99] [cursor=pointer]:
+                      - /url: https://github.com/search?q=playwright&type=ai_resources
+                      - generic [ref=f1e100]:
+                        - generic [ref=f1e101]: AI resources
+                        - generic: results
+                  - listitem [ref=f1e102]:
+                    - link "Discussions results" [ref=f1e103] [cursor=pointer]:
+                      - /url: https://github.com/search?q=playwright&type=discussions
+                      - generic [ref=f1e104]:
+                        - generic [ref=f1e105]: Discussions
+                        - generic: results
+                  - listitem [ref=f1e106]:
+                    - button "More" [ref=f1e107] [cursor=pointer]
+              - listitem [aria-hidden] [ref=f1e110]
+              - listitem [ref=f1e111]:
+                - heading "Languages" [level=3] [ref=f1e113]
+                - list "Languages" [ref=f1e114]:
+                  - listitem [ref=f1e115]:
+                    - link "TypeScript" [ref=f1e116] [cursor=pointer]:
+                      - /url: https://github.com/search?q=playwright+language%3ATypeScript&type=repositories
+                      - generic "TypeScript" [ref=f1e120]
+                  - listitem [ref=f1e121]:
+                    - link "JavaScript" [ref=f1e122] [cursor=pointer]:
+                      - /url: https://github.com/search?q=playwright+language%3AJavaScript&type=repositories
+                      - generic "JavaScript" [ref=f1e126]
+                  - listitem [ref=f1e127]:
+                    - link "Python" [ref=f1e128] [cursor=pointer]:
+                      - /url: https://github.com/search?q=playwright+language%3APython&type=repositories
+                      - generic "Python" [ref=f1e132]
+                  - listitem [ref=f1e133]:
+                    - link "HTML" [ref=f1e134] [cursor=pointer]:
+                      - /url: https://github.com/search?q=playwright+language%3AHTML&type=repositories
+                      - generic "HTML" [ref=f1e138]
+                  - listitem [ref=f1e139]:
+                    - link "Java" [ref=f1e140] [cursor=pointer]:
+                      - /url: https://github.com/search?q=playwright+language%3AJava&type=repositories
+                      - generic "Java" [ref=f1e144]
+                  - listitem [ref=f1e145]:
+                    - link "C#" [ref=f1e146] [cursor=pointer]:
+                      - /url: https://github.com/search?q=playwright+language%3AC%23&type=repositories
+                      - generic "C#" [ref=f1e150]
+                  - listitem [ref=f1e151]:
+                    - link "Shell" [ref=f1e152] [cursor=pointer]:
+                      - /url: https://github.com/search?q=playwright+language%3AShell&type=repositories
+                      - generic "Shell" [ref=f1e156]
+                  - listitem [ref=f1e157]:
+                    - link "Dockerfile" [ref=f1e158] [cursor=pointer]:
+                      - /url: https://github.com/search?q=playwright+language%3ADockerfile&type=repositories
+                      - generic "Dockerfile" [ref=f1e162]
+                  - listitem [ref=f1e163]:
+                    - link "CSS" [ref=f1e164] [cursor=pointer]:
+                      - /url: https://github.com/search?q=playwright+language%3ACSS&type=repositories
+                      - generic "CSS" [ref=f1e168]
+                  - listitem [ref=f1e169]:
+                    - link "Go" [ref=f1e170] [cursor=pointer]:
+                      - /url: https://github.com/search?q=playwright+language%3AGo&type=repositories
+                      - generic "Go" [ref=f1e174]
+                  - listitem [ref=f1e175]:
+                    - button "More languages..." [ref=f1e176] [cursor=pointer]:
+                      - generic "More languages..." [ref=f1e179]
+                  - listitem [aria-hidden] [ref=f1e180]
+              - listitem [ref=f1e181]:
+                - heading "Advanced" [level=3] [ref=f1e183]
+                - list "Advanced" [ref=f1e184]:
+                  - listitem [ref=f1e185]:
+                    - button "Owner" [ref=f1e186] [cursor=pointer]:
+                      - generic "Owner" [ref=f1e190]
+                  - listitem [ref=f1e191]:
+                    - button "Size" [ref=f1e192] [cursor=pointer]:
+                      - generic "Size" [ref=f1e196]
+                  - listitem [ref=f1e197]:
+                    - button "Number of followers" [ref=f1e198] [cursor=pointer]:
+                      - generic "Number of followers" [ref=f1e202]
+                  - listitem [ref=f1e203]:
+                    - button "Number of forks" [ref=f1e204] [cursor=pointer]:
+                      - generic "Number of forks" [ref=f1e208]
+                  - listitem [ref=f1e209]:
+                    - button "Number of stars" [ref=f1e210] [cursor=pointer]:
+                      - generic "Number of stars" [ref=f1e214]
+                  - listitem [ref=f1e215]:
+                    - button "Date created" [ref=f1e216] [cursor=pointer]:
+                      - generic "Date created" [ref=f1e220]
+                  - listitem [ref=f1e221]:
+                    - button "Date pushed" [ref=f1e222] [cursor=pointer]:
+                      - generic "Date pushed" [ref=f1e226]
+                  - listitem [ref=f1e227]:
+                    - button "Topic" [ref=f1e228] [cursor=pointer]:
+                      - generic "Topic" [ref=f1e232]
+                  - listitem [ref=f1e233]:
+                    - button "License" [ref=f1e234] [cursor=pointer]:
+                      - generic "License" [ref=f1e238]
+                  - listitem [ref=f1e239]:
+                    - button "Archived" [ref=f1e240] [cursor=pointer]:
+                      - generic "Archived" [ref=f1e244]
+                  - listitem [ref=f1e245]:
+                    - link "Public" [ref=f1e246] [cursor=pointer]:
+                      - /url: https://github.com/search?q=playwright+is%3Apublic&type=repositories
+                      - generic "Public" [ref=f1e250]
+                  - listitem [ref=f1e251]:
+                    - link "Private" [ref=f1e252] [cursor=pointer]:
+                      - /url: https://github.com/search?q=playwright+is%3Aprivate&type=repositories
+                      - generic "Private" [ref=f1e256]
+              - listitem [aria-hidden] [ref=f1e257]
+              - listitem [ref=f1e258]:
+                - link "Advanced search" [ref=f1e259] [cursor=pointer]:
+                  - /url: /search/advanced
+          - slider "Draggable pane splitter" [ref=f1e263]
+        - generic [ref=f1e266]:
+          - generic [ref=f1e267]:
+            - generic [ref=f1e269]:
+              - generic [ref=f1e270]:
+                - generic [ref=f1e271]:
+                  - generic [ref=f1e272]: 190k results
+                  - generic [ref=f1e273]: (170 ms)
+                - heading "190k results" [active] [level=2] [ref=f1e274]
+              - generic [ref=f1e275]:
+                - 'button "Sort by: Best match" [ref=f1e277] [cursor=pointer]'
+                - button "Open column options" [ref=f1e281] [cursor=pointer]
+            - generic [ref=f1e286]:
+              - generic [ref=f1e288]:
+                - generic [ref=f1e289]:
+                  - heading [level=3] [ref=f1e290]:
+                    - link [ref=f1e294] [cursor=pointer]:
+                      - /url: /microsoft/playwright
+                      - generic [ref=f1e295]:
+                        - text: microsoft/
+                        - emphasis [ref=f1e296]: playwright
+                  - generic [ref=f1e298]:
+                    - emphasis [ref=f1e299]: Playwright
+                    - text: is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API.
+                  - generic [ref=f1e300]:
+                    - link "electron" [ref=f1e302] [cursor=pointer]:
+                      - /url: /topics/electron
+                    - link "javascript" [ref=f1e304] [cursor=pointer]:
+                      - /url: /topics/javascript
+                    - link "testing" [ref=f1e306] [cursor=pointer]:
+                      - /url: /topics/testing
+                    - link "firefox" [ref=f1e308] [cursor=pointer]:
+                      - /url: /topics/firefox
+                    - link "chrome" [ref=f1e310] [cursor=pointer]:
+                      - /url: /topics/chrome
+                  - list [ref=f1e311]:
+                    - listitem [ref=f1e312]:
+                      - generic "TypeScript language" [ref=f1e315]: TypeScript
+                    - generic [aria-hidden] [ref=f1e316]: ·
+                    - listitem [ref=f1e317]:
+                      - link "102025 stars" [ref=f1e318] [cursor=pointer]:
+                        - /url: /microsoft/playwright/stargazers
+                        - generic [ref=f1e321]: 102k
+                    - generic [aria-hidden] [ref=f1e322]: ·
+                    - listitem [ref=f1e323]:
+                      - generic [ref=f1e324]:
+                        - text: Updated
+                        - generic "Dec 7, 2026, 8:11 PM UTC" [ref=f1e325]: 4 minutes ago
+                - link "Star" [ref=f1e328] [cursor=pointer]:
+                  - /url: /login?return_to=https%3A%2F%2Fgithub.com%2Fsearch%3Fq%3Dplaywright%26type%3Drepositories
+              - generic [ref=f1e332]:
+                - generic [ref=f1e333]:
+                  - heading [level=3] [ref=f1e334]:
+                    - link [ref=f1e338] [cursor=pointer]:
+                      - /url: /microsoft/playwright-mcp
+                      - generic [ref=f1e339]:
+                        - text: microsoft/
+                        - emphasis [ref=f1e340]: playwright
+                        - text: "-mcp"
+                  - generic [ref=f1e342]:
+                    - emphasis [ref=f1e343]: Playwright
+                    - text: MCP server
+                  - generic [ref=f1e344]:
+                    - link "mcp" [ref=f1e346] [cursor=pointer]:
+                      - /url: /topics/mcp
+                    - link "playwright" [ref=f1e348] [cursor=pointer]:
+                      - /url: /topics/playwright
+                  - list [ref=f1e349]:
+                    - listitem [ref=f1e350]:
+                      - generic "TypeScript language" [ref=f1e353]: TypeScript
+                    - generic [aria-hidden] [ref=f1e354]: ·
+                    - listitem [ref=f1e355]:
+                      - link "40684 stars" [ref=f1e356] [cursor=pointer]:
+                        - /url: /microsoft/playwright-mcp/stargazers
+                        - generic [ref=f1e359]: 40.7k
+                    - generic [aria-hidden] [ref=f1e360]: ·
+                    - listitem [ref=f1e361]:
+                      - generic [ref=f1e362]:
+                        - text: Updated
+                        - generic "Dec 7, 2026, 5:05 PM UTC" [ref=f1e363]: 3 hours ago
+                - link "Star" [ref=f1e366] [cursor=pointer]:
+                  - /url: /login?return_to=https%3A%2F%2Fgithub.com%2Fsearch%3Fq%3Dplaywright%26type%3Drepositories
+              - generic [ref=f1e370]:
+                - generic [ref=f1e371]:
+                  - heading [level=3] [ref=f1e372]:
+                    - link [ref=f1e376] [cursor=pointer]:
+                      - /url: /oss-invisible/playwright
+                      - generic [ref=f1e377]:
+                        - text: oss-invisible/
+                        - emphasis [ref=f1e378]: playwright
+                  - generic [ref=f1e380]:
+                    - text: invisible
+                    - emphasis [ref=f1e381]: playwright
+                    - text: ":"
+                    - emphasis [ref=f1e382]: Playwright
+                    - text: "that anti-bots cannot see, so no captchas: same API, anti-detect stealth headless Firefox, undetected fi…"
+                  - generic [ref=f1e383]:
+                    - link "python" [ref=f1e385] [cursor=pointer]:
+                      - /url: /topics/python
+                    - link "firefox" [ref=f1e387] [cursor=pointer]:
+                      - /url: /topics/firefox
+                    - link "recaptcha" [ref=f1e389] [cursor=pointer]:
+                      - /url: /topics/recaptcha
+                    - link "scraping" [ref=f1e391] [cursor=pointer]:
+                      - /url: /topics/scraping
+                    - link "cloudflare" [ref=f1e393] [cursor=pointer]:
+                      - /url: /topics/cloudflare
+                  - list [ref=f1e394]:
+                    - listitem [ref=f1e395]:
+                      - generic "Python language" [ref=f1e398]: Python
+                    - generic [aria-hidden] [ref=f1e399]: ·
+                    - listitem [ref=f1e400]:
+                      - link "2620 stars" [ref=f1e401] [cursor=pointer]:
+                        - /url: /oss-invisible/playwright/stargazers
+                        - generic [ref=f1e404]: 2.6k
+                    - generic [aria-hidden] [ref=f1e405]: ·
+                    - listitem [ref=f1e406]:
+                      - generic [ref=f1e407]:
+                        - text: Updated
+                        - generic "Dec 7, 2026, 8:11 PM UTC" [ref=f1e408]: 3 minutes ago
+                - link "Star" [ref=f1e411] [cursor=pointer]:
+                  - /url: /login?return_to=https%3A%2F%2Fgithub.com%2Fsearch%3Fq%3Dplaywright%26type%3Drepositories
+              - generic [ref=f1e415]:
+                - generic [ref=f1e416]:
+                  - heading [level=3] [ref=f1e417]:
+                    - link [ref=f1e421] [cursor=pointer]:
+                      - /url: /microsoft/playwright-python
+                      - generic [ref=f1e422]:
+                        - text: microsoft/
+                        - emphasis [ref=f1e423]: playwright
+                        - text: "-python"
+                  - generic [ref=f1e425]:
+                    - text: Python version of the
+                    - emphasis [ref=f1e426]: Playwright
+                    - text: testing and automation library.
+                  - generic [ref=f1e427]:
+                    - link "firefox" [ref=f1e429] [cursor=pointer]:
+                      - /url: /topics/firefox
+                    - link "chromium" [ref=f1e431] [cursor=pointer]:
+                      - /url: /topics/chromium
+                    - link "webkit" [ref=f1e433] [cursor=pointer]:
+                      - /url: /topics/webkit
+                    - link "playwright" [ref=f1e435] [cursor=pointer]:
+                      - /url: /topics/playwright
+                  - list [ref=f1e436]:
+                    - listitem [ref=f1e437]:
+                      - generic "Python language" [ref=f1e440]: Python
+                    - generic [aria-hidden] [ref=f1e441]: ·
+                    - listitem [ref=f1e442]:
+                      - link "15163 stars" [ref=f1e443] [cursor=pointer]:
+                        - /url: /microsoft/playwright-python/stargazers
+                        - generic [ref=f1e446]: 15.2k
+                    - generic [aria-hidden] [ref=f1e447]: ·
+                    - listitem [ref=f1e448]:
+                      - generic [ref=f1e449]:
+                        - text: Updated
+                        - generic "Dec 7, 2026, 6:42 PM UTC" [ref=f1e450]: 1 hour ago
+                - link "Star" [ref=f1e453] [cursor=pointer]:
+                  - /url: /login?return_to=https%3A%2F%2Fgithub.com%2Fsearch%3Fq%3Dplaywright%26type%3Drepositories
+              - generic [ref=f1e457]:
+                - generic [ref=f1e458]:
+                  - heading [level=3] [ref=f1e459]:
+                    - link [ref=f1e463] [cursor=pointer]:
+                      - /url: /microsoft/playwright-cli
+                      - generic [ref=f1e464]:
+                        - text: microsoft/
+                        - emphasis [ref=f1e465]: playwright
+                        - text: "-cli"
+                  - generic [ref=f1e467]:
+                    - text: CLI for common
+                    - emphasis [ref=f1e468]: Playwright
+                    - text: actions. Record and generate
+                    - emphasis [ref=f1e469]: Playwright
+                    - text: code, inspect selectors and take screenshots.
+                  - link "playwright" [ref=f1e472] [cursor=pointer]:
+                    - /url: /topics/playwright
+                  - list [ref=f1e473]:
+                    - listitem [ref=f1e474]:
+                      - generic "TypeScript language" [ref=f1e477]: TypeScript
+                    - generic [aria-hidden] [ref=f1e478]: ·
+                    - listitem [ref=f1e479]:
+                      - link "15698 stars" [ref=f1e480] [cursor=pointer]:
+                        - /url: /microsoft/playwright-cli/stargazers
+                        - generic [ref=f1e483]: 15.7k
+                    - generic [aria-hidden] [ref=f1e484]: ·
+                    - listitem [ref=f1e485]:
+                      - generic [ref=f1e486]:
+                        - text: Updated
+                        - generic "Dec 7, 2026, 9:31 AM UTC" [ref=f1e487]: 10 hours ago
+                - link "Star" [ref=f1e490] [cursor=pointer]:
+                  - /url: /login?return_to=https%3A%2F%2Fgithub.com%2Fsearch%3Fq%3Dplaywright%26type%3Drepositories
+              - generic [ref=f1e494]:
+                - generic [ref=f1e495]:
+                  - heading [level=3] [ref=f1e496]:
+                    - link [ref=f1e500] [cursor=pointer]:
+                      - /url: /executeautomation/mcp-playwright
+                      - generic [ref=f1e501]:
+                        - text: executeautomation/mcp-
+                        - emphasis [ref=f1e502]: playwright
+                  - generic [ref=f1e504]:
+                    - emphasis [ref=f1e505]: Playwright
+                    - text: Model Context Protocol Server - Tool to automate Browsers and APIs in Claude Desktop, Cline, Cursor IDE and More 🔌
+                  - list [ref=f1e506]:
+                    - listitem [ref=f1e507]:
+                      - generic "TypeScript language" [ref=f1e510]: TypeScript
+                    - generic [aria-hidden] [ref=f1e511]: ·
+                    - listitem [ref=f1e512]:
+                      - link "5686 stars" [ref=f1e513] [cursor=pointer]:
+                        - /url: /executeautomation/mcp-playwright/stargazers
+                        - generic [ref=f1e516]: 5.7k
+                    - generic [aria-hidden] [ref=f1e517]: ·
+                    - listitem [ref=f1e518]:
+                      - generic [ref=f1e519]:
+                        - text: Updated
+                        - generic "Dec 13, 2025, 4:28 AM UTC" [ref=f1e520]: on Dec 13, 2025
+                - link "Star" [ref=f1e523] [cursor=pointer]:
+                  - /url: /login?return_to=https%3A%2F%2Fgithub.com%2Fsearch%3Fq%3Dplaywright%26type%3Drepositories
+              - generic [ref=f1e527]:
+                - generic [ref=f1e528]:
+                  - heading [level=3] [ref=f1e529]:
+                    - link [ref=f1e533] [cursor=pointer]:
+                      - /url: /akshayp7/playwright-typescript-playwright-test
+                      - generic [ref=f1e534]:
+                        - text: akshayp7/
+                        - emphasis [ref=f1e535]: playwright
+                        - text: "-typescript-"
+                        - emphasis [ref=f1e536]: playwright
+                        - text: "-test"
+                  - generic [ref=f1e538]:
+                    - text: This is a boilerplate/template for a
+                    - emphasis [ref=f1e539]: Playwright
+                    - text: "-Typescript framework for web UI, API, mobile emulation, DB, and visual testing. Docker i…"
+                  - generic [ref=f1e540]:
+                    - link "docker" [ref=f1e542] [cursor=pointer]:
+                      - /url: /topics/docker
+                    - link "typescript" [ref=f1e544] [cursor=pointer]:
+                      - /url: /topics/typescript
+                    - link "emulation" [ref=f1e546] [cursor=pointer]:
+                      - /url: /topics/emulation
+                    - link "sonarqube" [ref=f1e548] [cursor=pointer]:
+                      - /url: /topics/sonarqube
+                    - link "e2e-tests" [ref=f1e550] [cursor=pointer]:
+                      - /url: /topics/e2e-tests
+                  - list [ref=f1e551]:
+                    - listitem [ref=f1e552]:
+                      - generic "TypeScript language" [ref=f1e555]: TypeScript
+                    - generic [aria-hidden] [ref=f1e556]: ·
+                    - listitem [ref=f1e557]:
+                      - link "756 stars" [ref=f1e558] [cursor=pointer]:
+                        - /url: /akshayp7/playwright-typescript-playwright-test/stargazers
+                        - generic [ref=f1e561]: "756"
+                    - generic [aria-hidden] [ref=f1e562]: ·
+                    - listitem [ref=f1e563]:
+                      - generic [ref=f1e564]:
+                        - text: Updated
+                        - generic "Oct 6, 2026, 1:09 PM UTC" [ref=f1e565]: on Oct 6
+                - link "Star" [ref=f1e568] [cursor=pointer]:
+                  - /url: /login?return_to=https%3A%2F%2Fgithub.com%2Fsearch%3Fq%3Dplaywright%26type%3Drepositories
+              - generic [ref=f1e572]:
+                - generic [ref=f1e573]:
+                  - heading [level=3] [ref=f1e574]:
+                    - link [ref=f1e578] [cursor=pointer]:
+                      - /url: /microsoft/playwright-dotnet
+                      - generic [ref=f1e579]:
+                        - text: microsoft/
+                        - emphasis [ref=f1e580]: playwright
+                        - text: "-dotnet"
+                  - generic [ref=f1e582]:
+                    - text: .NET version of the
+                    - emphasis [ref=f1e583]: Playwright
+                    - text: testing and automation library.
+                  - generic [ref=f1e584]:
+                    - link "firefox" [ref=f1e586] [cursor=pointer]:
+                      - /url: /topics/firefox
+                    - link "chrome" [ref=f1e588] [cursor=pointer]:
+                      - /url: /topics/chrome
+                    - link "csharp" [ref=f1e590] [cursor=pointer]:
+                      - /url: /topics/csharp
+                    - link "chromium" [ref=f1e592] [cursor=pointer]:
+                      - /url: /topics/chromium
+                    - link "webkit" [ref=f1e594] [cursor=pointer]:
+                      - /url: /topics/webkit
+                  - list [ref=f1e595]:
+                    - listitem [ref=f1e596]:
+                      - generic "C# language" [ref=f1e599]: C#
+                    - generic [aria-hidden] [ref=f1e600]: ·
+                    - listitem [ref=f1e601]:
+                      - link "3038 stars" [ref=f1e602] [cursor=pointer]:
+                        - /url: /microsoft/playwright-dotnet/stargazers
+                        - generic [ref=f1e605]: 3k
+                    - generic [aria-hidden] [ref=f1e606]: ·
+                    - listitem [ref=f1e607]:
+                      - generic [ref=f1e608]:
+                        - text: Updated
+                        - generic "Dec 7, 2026, 4:15 PM UTC" [ref=f1e609]: 3 hours ago
+                - link "Star" [ref=f1e612] [cursor=pointer]:
+                  - /url: /login?return_to=https%3A%2F%2Fgithub.com%2Fsearch%3Fq%3Dplaywright%26type%3Drepositories
+              - generic [ref=f1e616]:
+                - generic [ref=f1e617]:
+                  - heading [level=3] [ref=f1e618]:
+                    - link [ref=f1e622] [cursor=pointer]:
+                      - /url: /mxschmitt/awesome-playwright
+                      - generic [ref=f1e623]:
+                        - text: mxschmitt/awesome-
+                        - emphasis [ref=f1e624]: playwright
+                  - generic [ref=f1e626]:
+                    - text: A curated list of awesome tools, utils and projects using
+                    - emphasis [ref=f1e627]: Playwright
+                  - generic [ref=f1e628]:
+                    - link "testing" [ref=f1e630] [cursor=pointer]:
+                      - /url: /topics/testing
+                    - link "awesome" [ref=f1e632] [cursor=pointer]:
+                      - /url: /topics/awesome
+                    - link "tests" [ref=f1e634] [cursor=pointer]:
+                      - /url: /topics/tests
+                    - link "awesome-list" [ref=f1e636] [cursor=pointer]:
+                      - /url: /topics/awesome-list
+                    - link "browser-automation" [ref=f1e638] [cursor=pointer]:
+                      - /url: /topics/browser-automation
+                  - list [ref=f1e639]:
+                    - listitem [ref=f1e640]:
+                      - link "1633 stars" [ref=f1e641] [cursor=pointer]:
+                        - /url: /mxschmitt/awesome-playwright/stargazers
+                        - generic [ref=f1e644]: 1.6k
+                    - generic [aria-hidden] [ref=f1e645]: ·
+                    - listitem [ref=f1e646]:
+                      - generic [ref=f1e647]:
+                        - text: Updated
+                        - generic "Nov 17, 2026, 4:35 AM UTC" [ref=f1e648]: 20 days ago
+                - link "Star" [ref=f1e651] [cursor=pointer]:
+                  - /url: /login?return_to=https%3A%2F%2Fgithub.com%2Fsearch%3Fq%3Dplaywright%26type%3Drepositories
+              - generic [ref=f1e655]:
+                - generic [ref=f1e656]:
+                  - heading [level=3] [ref=f1e657]:
+                    - link [ref=f1e661] [cursor=pointer]:
+                      - /url: /raptatinha/tau-introduction-to-playwright
+                      - generic [ref=f1e662]:
+                        - text: raptatinha/tau-introduction-to-
+                        - emphasis [ref=f1e663]: playwright
+                  - generic [ref=f1e665]:
+                    - text: Course Introduction to
+                    - emphasis [ref=f1e666]: Playwright
+                    - text: by Renata Andrade for Test Automation University
+                  - generic [ref=f1e667]:
+                    - link "applitools" [ref=f1e669] [cursor=pointer]:
+                      - /url: /topics/applitools
+                    - link "testautomationuniversity" [ref=f1e671] [cursor=pointer]:
+                      - /url: /topics/testautomationuniversity
+                    - link "test-automation-university" [ref=f1e673] [cursor=pointer]:
+                      - /url: /topics/test-automation-university
+                    - link "playwright" [ref=f1e675] [cursor=pointer]:
+                      - /url: /topics/playwright
+                    - link "playwright-typescript" [ref=f1e677] [cursor=pointer]:
+                      - /url: /topics/playwright-typescript
+                  - list [ref=f1e678]:
+                    - listitem [ref=f1e679]:
+                      - generic "TypeScript language" [ref=f1e682]: TypeScript
+                    - generic [aria-hidden] [ref=f1e683]: ·
+                    - listitem [ref=f1e684]:
+                      - link "372 stars" [ref=f1e685] [cursor=pointer]:
+                        - /url: /raptatinha/tau-introduction-to-playwright/stargazers
+                        - generic [ref=f1e688]: "372"
+                    - generic [aria-hidden] [ref=f1e689]: ·
+                    - listitem [ref=f1e690]:
+                      - generic [ref=f1e691]:
+                        - text: Updated
+                        - generic "Nov 24, 2026, 9:33 PM UTC" [ref=f1e692]: 12 days ago
+                - link "Star" [ref=f1e695] [cursor=pointer]:
+                  - /url: /login?return_to=https%3A%2F%2Fgithub.com%2Fsearch%3Fq%3Dplaywright%26type%3Drepositories
+            - navigation "Pagination" [ref=f1e700]:
+              - generic [ref=f1e701]:
+                - generic [aria-hidden] [ref=f1e702]: Previous
+                - link "Page 1" [ref=f1e705] [cursor=pointer]:
+                  - /url: https://github.com/search?q=playwright&type=repositories&p=1
+                  - text: "1"
+                - link "Page 2" [ref=f1e706] [cursor=pointer]:
+                  - /url: https://github.com/search?q=playwright&type=repositories&p=2
+                  - text: "2"
+                - link "Page 3" [ref=f1e707] [cursor=pointer]:
+                  - /url: https://github.com/search?q=playwright&type=repositories&p=3
+                  - text: "3"
+                - link "Page 4" [ref=f1e708] [cursor=pointer]:
+                  - /url: https://github.com/search?q=playwright&type=repositories&p=4
+                  - text: "4"
+                - link "Page 5" [ref=f1e709] [cursor=pointer]:
+                  - /url: https://github.com/search?q=playwright&type=repositories&p=5
+                  - text: "5"
+                - link "Page 6" [ref=f1e710] [cursor=pointer]:
+                  - /url: https://github.com/search?q=playwright&type=repositories&p=6
+                  - text: "6"
+                - link "Page 7..." [ref=f1e711] [cursor=pointer]:
+                  - /url: https://github.com/search?q=playwright&type=repositories&p=7
+                  - text: "7"
+                - text: …
+                - link "Page 100" [ref=f1e712] [cursor=pointer]:
+                  - /url: https://github.com/search?q=playwright&type=repositories&p=100
+                  - text: "100"
+                - link "Next Page" [ref=f1e713] [cursor=pointer]:
+                  - /url: https://github.com/search?q=playwright&type=repositories&p=2
+                  - text: Next
+          - generic [ref=f1e717]:
+            - generic [ref=f1e718]:
+              - img "Package icon" [ref=f1e720]
+              - heading "Sponsor open source projects you depend on" [level=2] [ref=f1e721]
+              - generic [ref=f1e722]: Contributors are working behind the scenes to make open source better for everyone—give them the help and recognition they deserve.
+              - link "Explore sponsorable projects" [ref=f1e723] [cursor=pointer]:
+                - /url: https://github.com/sponsors/explore
+            - generic [ref=f1e726]:
+              - generic [ref=f1e727]: ProTip!
+              - generic [ref=f1e730]:
+                - text: Press the
+                - generic [ref=f1e731]: /
+                - text: key to activate the search input again and adjust your query.

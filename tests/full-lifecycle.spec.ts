@@ -126,6 +126,7 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
   let signupOutcome: 'new-account' | 'existing-account' | undefined;
 
   await test.step('Capture email and verify the submitted raw_email payload', async () => {
+    await page.bringToFront();
     await pages.emailCapture.goto();
     await pages.emailCapture.fillEmail(email);
     await expect(pages.emailCapture.emailInput).toHaveValue(email);
@@ -164,6 +165,7 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
     const submittedAt = Number(testInfo.annotations.find(({ type }) => type === 'email-submit-time')?.description);
     const verification = await emailProvider.readVerificationCode(mailbox, submittedAt);
     testInfo.annotations.push({ type: 'email-delivery-ms', description: String(verification.deliveryMs) });
+    await page.bringToFront();
     await pages.emailVerification.enterCode(verification.code);
 
     if (pardotPattern) {
@@ -243,6 +245,7 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
 
   await test.step('Sign in and complete dashboard personalization', async () => {
     const baseUrl = process.env.BASE_URL ?? 'https://beta.registeredemail.com';
+    await page.bringToFront();
     await pages.login.goto(baseUrl);
     await pages.login.signIn(email, requiredValue('E2E_PASSWORD'));
     await pages.portalDashboard.completePersonalizationIfPresent();

@@ -56,6 +56,7 @@ export class NeaPayCardGeneratorPage {
 
   static async open(context: BrowserContext): Promise<NeaPayCardGeneratorPage> {
     const page = await context.newPage();
+    await page.bringToFront();
     await page.goto(NEAPAY_CARD_GENERATOR_URL, { waitUntil: 'domcontentloaded' });
     return new NeaPayCardGeneratorPage(page);
   }

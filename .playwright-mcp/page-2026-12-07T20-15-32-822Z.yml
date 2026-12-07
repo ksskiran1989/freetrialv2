@@ -1,0 +1,573 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - link "Skip to content" [ref=e4] [cursor=pointer]:
+        - /url: "#start-of-content"
+      - alert "Announcement" [ref=e9]:
+        - generic [ref=e10]:
+          - text: Join GitHub Copilot Day, live on December 15. New product announcements, practical demos, live coding, special guests, and a few surprises.
+          - link "Join us live" [ref=e11] [cursor=pointer]:
+            - /url: https://github.com/events/github-copilot-day/2026-12?utm_source=homepage-banner&utm_medium=web&utm_campaign=github-copilot-day-pre-event-dec-2026
+          - button "Close" [ref=e13] [cursor=pointer]
+      - banner [ref=e20]:
+        - heading "Navigation Menu" [level=2] [ref=e21]
+        - generic [ref=e22]:
+          - link "Homepage" [ref=e25] [cursor=pointer]:
+            - /url: /
+          - generic [ref=e28]:
+            - navigation "Global" [ref=e29]:
+              - list [ref=e30]:
+                - listitem [ref=e31]:
+                  - button "Products" [ref=e33] [cursor=pointer]
+                - listitem [ref=e36]:
+                  - button "Developers" [ref=e38] [cursor=pointer]
+                - listitem [ref=e41]:
+                  - button "Businesses" [ref=e43] [cursor=pointer]
+                - listitem [ref=e46]:
+                  - button "Resources" [ref=e48] [cursor=pointer]
+                - listitem [ref=e51]:
+                  - link "Pricing" [ref=e52] [cursor=pointer]:
+                    - /url: https://github.com/pricing
+            - generic [ref=e53]:
+              - button "Search or jump to, type / to search" [expanded] [ref=e55] [cursor=pointer]
+              - generic [ref=e61]:
+                - link "Sign in" [ref=e63] [cursor=pointer]:
+                  - /url: /login
+                - link "Sign up" [ref=e66] [cursor=pointer]:
+                  - /url: /signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F&source=header-home
+    - main [ref=e71]:
+      - generic [ref=e77]:
+        - generic [ref=e83]:
+          - generic [ref=e84]:
+            - link "GitHub Universe ‘26 Recap" [ref=e86] [cursor=pointer]:
+              - /url: https://github.com/events/universe/recap?utm_source=homepage-eyebrow-banner-universe-recap&utm_medium=web&utm_campaign=universe-2026&locale=en-US
+            - heading "Software still starts with you" [level=1] [ref=e98]:
+              - generic [aria-hidden] [ref=e1062]:
+                - generic [ref=e1063]: Software
+                - generic [ref=e1064]: still
+                - generic [ref=e1065]: starts
+              - generic [aria-hidden] [ref=e1066]:
+                - generic [ref=e1067]: with
+                - generic [ref=e1068]: you
+          - generic [ref=e99]:
+            - form "Sign up for GitHub" [ref=e100]:
+              - generic [ref=e101]:
+                - generic: Enter your email
+                - textbox "Enter your email" [ref=e103]:
+                  - /placeholder: you@domain.com
+              - button "Sign up for GitHub" [ref=e104] [cursor=pointer]
+            - link "Download GitHub Copilot app" [ref=e106] [cursor=pointer]:
+              - /url: /features/copilot
+        - generic [ref=e122]:
+          - heading "Product walkthrough" [level=2] [ref=e123]
+          - generic "Product walkthrough" [ref=e132]
+          - generic [ref=e133]:
+            - list [ref=e967]:
+              - listitem [ref=e968]:
+                - button "Review changes" [ref=e969] [cursor=pointer]
+              - listitem [ref=e971]:
+                - button "Direct the fix" [ref=e972] [cursor=pointer]
+              - listitem [ref=e974]:
+                - button "Check the results" [ref=e975] [cursor=pointer]
+              - listitem [ref=e977]:
+                - button "Approve and merge" [ref=e978] [cursor=pointer]
+              - listitem [ref=e980]:
+                - button "See it shipped" [ref=e981] [cursor=pointer]
+            - button "Play the product walkthrough" [ref=e984] [cursor=pointer]
+        - generic [ref=e136]:
+          - heading "GitHub activity" [level=2] [ref=e137]
+          - list [ref=e139]:
+            - listitem [ref=e140]:
+              - link "repo starred by adnantus ayuroy01/ChemLarp 8 minutes ago" [ref=e987] [cursor=pointer]:
+                - /url: /ayuroy01/ChemLarp
+                - generic [ref=e142]: repo starred by adnantus
+                - generic [ref=e147]:
+                  - generic [ref=e148]: ayuroy01/ChemLarp
+                  - generic [ref=e149]: · 8 minutes ago
+            - listitem [ref=e150]:
+              - generic [ref=e151]:
+                - generic [ref=e152]:
+                  - generic [ref=e153]: 225M+
+                  - generic [aria-hidden] [ref=e154]: 0M+
+                - generic [ref=e155]: developers building on GitHub
+            - listitem [ref=e156]:
+              - link "pull request from ablepacifist mmcdmn/mmcd_metrics 8 minutes ago" [ref=e988] [cursor=pointer]:
+                - /url: /mmcdmn/mmcd_metrics/pull/317
+                - generic [ref=e158]: pull request from ablepacifist
+                - generic [ref=e163]:
+                  - generic [ref=e164]: mmcdmn/mmcd_metrics
+                  - generic [ref=e165]: · 8 minutes ago
+            - listitem [ref=e166]:
+              - link "branch merged from adefilippo83 adefilippo83/redundanet 8 minutes ago" [ref=e989] [cursor=pointer]:
+                - /url: /adefilippo83/redundanet/pull/374
+                - generic [ref=e168]: branch merged from adefilippo83
+                - generic [ref=e173]:
+                  - generic [ref=e174]: adefilippo83/redundanet
+                  - generic [ref=e175]: · 8 minutes ago
+            - listitem [ref=e176]:
+              - link "push from mfbz launchsatellite/satellite 6 hours ago" [ref=e990] [cursor=pointer]:
+                - /url: /launchsatellite/satellite/commit/421fe9f5bc56d3607f32b54a5750b5b7c63ab996
+                - generic [ref=e178]: push from mfbz
+                - generic [ref=e183]:
+                  - generic [ref=e184]: launchsatellite/satellite
+                  - generic [ref=e185]: · 6 hours ago
+            - listitem [ref=e186]:
+              - link "repo forked from PanKarfa ChadLin9596/SceneUpdate-Detect-Then-Refine 8 minutes ago" [ref=e991] [cursor=pointer]:
+                - /url: /ChadLin9596/SceneUpdate-Detect-Then-Refine
+                - generic [ref=e188]: repo forked from PanKarfa
+                - generic [ref=e193]:
+                  - generic [ref=e194]: ChadLin9596/SceneUpdate-Detect-Then-Refine
+                  - generic [ref=e195]: · 8 minutes ago
+            - listitem [ref=e196]:
+              - generic [ref=e197]:
+                - generic [ref=e198]:
+                  - generic [ref=e199]: 230+
+                  - generic [aria-hidden] [ref=e200]: 0+
+                - generic [ref=e201]: repositories created every minute
+            - listitem [ref=e202]:
+              - link "repo starred by gusinistro younghwan91/krx-news-client 8 minutes ago" [ref=e992] [cursor=pointer]:
+                - /url: /younghwan91/krx-news-client
+                - generic [ref=e204]: repo starred by gusinistro
+                - generic [ref=e209]:
+                  - generic [ref=e210]: younghwan91/krx-news-client
+                  - generic [ref=e211]: · 8 minutes ago
+            - listitem [ref=e212]:
+              - link "pull request from red-hat-konflux-kflux-prd-rh02[bot] rhobs/rhobs-konflux-yace 8 minutes ago" [ref=e993] [cursor=pointer]:
+                - /url: /rhobs/rhobs-konflux-yace/pull/24
+                - generic [ref=e214]: pull request from red-hat-konflux-kflux-prd-rh02[bot]
+                - generic [ref=e219]:
+                  - generic [ref=e220]: rhobs/rhobs-konflux-yace
+                  - generic [ref=e221]: · 8 minutes ago
+            - listitem [ref=e222]:
+              - link "branch merged from RomainDesson RomainDesson/ebay-core 8 minutes ago" [ref=e994] [cursor=pointer]:
+                - /url: /RomainDesson/ebay-core/pull/91
+                - generic [ref=e224]: branch merged from RomainDesson
+                - generic [ref=e229]:
+                  - generic [ref=e230]: RomainDesson/ebay-core
+                  - generic [ref=e231]: · 8 minutes ago
+            - listitem [ref=e232]:
+              - link "push from wooorm eurosky-social/eurosky-portal 10 hours ago" [ref=e995] [cursor=pointer]:
+                - /url: /eurosky-social/eurosky-portal/commit/e8a0013132fb808ca0115eb992722a0254395b96
+                - generic [ref=e234]: push from wooorm
+                - generic [ref=e239]:
+                  - generic [ref=e240]: eurosky-social/eurosky-portal
+                  - generic [ref=e241]: · 10 hours ago
+            - listitem [ref=e242]:
+              - generic [ref=e243]:
+                - generic [ref=e244]:
+                  - generic [ref=e245]: 43M+
+                  - generic [aria-hidden] [ref=e246]: 0M+
+                - generic [ref=e247]: pull requests merged each month
+            - listitem [ref=e248]:
+              - link "repo forked from Anfacgit Sriharsh-A/goscan 8 minutes ago" [ref=e996] [cursor=pointer]:
+                - /url: /Sriharsh-A/goscan
+                - generic [ref=e250]: repo forked from Anfacgit
+                - generic [ref=e255]:
+                  - generic [ref=e256]: Sriharsh-A/goscan
+                  - generic [ref=e257]: · 8 minutes ago
+            - listitem [ref=e258]:
+              - link "repo starred by zhang-jingshf omnimind-ai/OmniInfer 8 minutes ago" [ref=e997] [cursor=pointer]:
+                - /url: /omnimind-ai/OmniInfer
+                - generic [ref=e260]: repo starred by zhang-jingshf
+                - generic [ref=e265]:
+                  - generic [ref=e266]: omnimind-ai/OmniInfer
+                  - generic [ref=e267]: · 8 minutes ago
+            - listitem [ref=e268]:
+              - link "pull request from Abdullah-Ismail Abdullah-Ismail/town-simulator 8 minutes ago" [ref=e998] [cursor=pointer]:
+                - /url: /Abdullah-Ismail/town-simulator/pull/28
+                - generic [ref=e270]: pull request from Abdullah-Ismail
+                - generic [ref=e275]:
+                  - generic [ref=e276]: Abdullah-Ismail/town-simulator
+                  - generic [ref=e277]: · 8 minutes ago
+            - listitem [aria-hidden] [ref=e999]:
+              - link [ref=e1000] [cursor=pointer]:
+                - /url: /ayuroy01/ChemLarp
+                - generic [ref=e1001]: repo starred by adnantus
+                - generic [ref=e1006]:
+                  - generic [ref=e1007]: ayuroy01/ChemLarp
+                  - generic [ref=e1008]: · 8 minutes ago
+          - button "Pause activity" [ref=e279] [cursor=pointer]
+        - region "Let Copilot handle the models" [ref=e288]:
+          - generic [ref=e290]:
+            - generic [ref=e293]:
+              - generic [ref=e297]:
+                - heading "Let Copilot handle the models" [level=2] [ref=e298]
+                - paragraph [ref=e299]: Copilot Fusion selects or combines models to balance quality, speed, and cost for the task.
+              - generic [ref=e300]:
+                - link "Get started for free" [ref=e301] [cursor=pointer]:
+                  - /url: https://github.com/features/copilot?locale=en-US
+                - link "Learn more" [ref=e303] [cursor=pointer]:
+                  - /url: https://docs.github.com/copilot/concepts/models/copilot-fusion
+            - generic [ref=e308]:
+              - generic "GitHub Copilot desktop interface" [ref=e309]
+              - button "Play video" [ref=e311] [cursor=pointer]
+        - generic [ref=e314]:
+          - region "GitHub Platform" [ref=e315]:
+            - heading "GitHub Platform" [level=2] [ref=e318]
+            - generic [ref=e321]:
+              - region "GitHub" [ref=e322]:
+                - generic [ref=e323]:
+                  - img "A pull request with a merge stack" [ref=e332]
+                  - generic [ref=e333]:
+                    - heading "GitHub" [level=3] [ref=e334]
+                    - paragraph [ref=e337]: Repository hosting, code review, and collaboration
+                    - generic [ref=e338]:
+                      - link "Learn more" [ref=e339] [cursor=pointer]:
+                        - /url: /platform
+                      - link "See plans and pricing" [ref=e342] [cursor=pointer]:
+                        - /url: /pricing
+              - region "Copilot" [ref=e345]:
+                - generic [ref=e346]:
+                  - img "GitHub Copilot working with repository context" [ref=e355]
+                  - generic [ref=e356]:
+                    - heading "Copilot" [level=3] [ref=e357]
+                    - paragraph [ref=e360]: AI coding agent for tasks, projects, and automated work
+                    - generic [ref=e361]:
+                      - link "Learn more" [ref=e362] [cursor=pointer]:
+                        - /url: /features/copilot
+                      - link "See plans and pricing" [ref=e365] [cursor=pointer]:
+                        - /url: /features/copilot/plans
+          - region "More ways to use GitHub" [ref=e376]:
+            - heading "More ways to use GitHub" [level=2] [ref=e379]
+            - generic [ref=e382]:
+              - region "Actions" [ref=e383]:
+                - generic [ref=e384]:
+                  - img "A successful GitHub Actions workflow" [ref=e393]
+                  - generic [ref=e394]:
+                    - heading "Actions" [level=3] [ref=e395]
+                    - paragraph [ref=e396]: CI/CD and automation
+                    - link "Explore Actions" [ref=e398] [cursor=pointer]:
+                      - /url: /features/actions
+              - region "Code Quality" [ref=e401]:
+                - generic [ref=e402]:
+                  - img "A code quality autofix suggestion" [ref=e411]
+                  - generic [ref=e412]:
+                    - heading "Code Quality" [level=3] [ref=e413]
+                    - paragraph [ref=e414]: Quality analysis, fixes, and enforcement
+                    - link "Explore Code Quality" [ref=e416] [cursor=pointer]:
+                      - /url: /features/code-quality
+              - region "Code Security" [ref=e419]:
+                - generic [ref=e420]:
+                  - img "A code injection security alert" [ref=e429]
+                  - generic [ref=e430]:
+                    - heading "Code Security" [level=3] [ref=e431]
+                    - paragraph [ref=e432]: Vulnerability detection and response
+                    - link "Explore Code Security" [ref=e434] [cursor=pointer]:
+                      - /url: /security/advanced-security/code-security
+              - region "Secret Protection" [ref=e437]:
+                - generic [ref=e438]:
+                  - img "A leaked password security alert" [ref=e447]
+                  - generic [ref=e448]:
+                    - heading "Secret Protection" [level=3] [ref=e449]
+                    - paragraph [ref=e450]: Secret scanning and leak prevention
+                    - link "Explore Secret Protection" [ref=e452] [cursor=pointer]:
+                      - /url: /security/advanced-security/secret-protection
+              - region "Codespaces" [ref=e455]:
+                - generic [ref=e456]:
+                  - img "A GitHub Codespaces environment selector" [ref=e465]
+                  - generic [ref=e466]:
+                    - heading "Codespaces" [level=3] [ref=e467]
+                    - paragraph [ref=e468]: Cloud development environments
+                    - link "Explore Codespaces" [ref=e470] [cursor=pointer]:
+                      - /url: /features/codespaces
+        - region "Whatever you're building, you can build it on GitHub" [ref=e480]:
+          - generic [ref=e484]:
+            - heading "Whatever you're building, you can build it on GitHub" [level=2] [ref=e485]
+            - link "Start Enterprise free trial" [ref=e486] [cursor=pointer]:
+              - /url: /get_started?with=enterprise
+        - generic [ref=e488]:
+          - generic [ref=e493]:
+            - heading "What our customers say" [level=2] [ref=e494]
+            - region "What our customers say" [ref=e496]:
+              - generic [ref=e497]:
+                - group "Testimonial navigation" [ref=e499]:
+                  - button "Previous testimonial" [ref=e500] [cursor=pointer]
+                  - generic [ref=e504]:
+                    - button "Go to testimonial 1" [disabled] [ref=e505] [cursor=pointer]
+                    - button "Go to testimonial 2" [ref=e506] [cursor=pointer]
+                    - button "Go to testimonial 3" [ref=e507] [cursor=pointer]
+                    - button "Go to testimonial 4" [ref=e508] [cursor=pointer]
+                    - button "Go to testimonial 5" [ref=e509] [cursor=pointer]
+                  - button "Next testimonial" [ref=e510] [cursor=pointer]
+                - group "Testimonial 1 of 5" [ref=e515]:
+                  - figure [ref=e516]:
+                    - generic [ref=e517]:
+                      - generic [ref=e519]: “
+                      - blockquote [ref=e520]:
+                        - generic [ref=e521]: GitHub is one of the de facto tools that engineers want to use, and because of that, we don't have long, expensive onboarding periods or productivity gaps.
+                    - generic [ref=e524]:
+                      - generic [ref=e525]: Rob Witoff
+                      - generic [ref=e526]: CTO, Coinbase
+              - status [ref=e527]
+            - generic [ref=e528]:
+              - generic [ref=e529]:
+                - paragraph [ref=e530]:
+                  - generic [ref=e531]: 800M
+                  - generic [aria-hidden] [ref=e532]: 0M
+                - paragraph [ref=e533]: public and open source repositories
+              - generic [ref=e534]:
+                - paragraph [ref=e535]:
+                  - generic [ref=e536]: 90%
+                  - generic [aria-hidden] [ref=e537]: 0%
+                - paragraph [ref=e538]: of the Fortune 100 uses GitHub
+          - generic [ref=e543]:
+            - heading "Companies using GitHub" [level=2] [ref=e544]
+            - generic [ref=e545]:
+              - generic [ref=e547]:
+                - img "Duolingo" [ref=e548]
+                - img "FedEx" [ref=e550]
+                - img "American Airlines" [ref=e553]
+                - img "Postmates" [ref=e556]
+                - img "Mercado Libre" [ref=e559]
+              - button "Pause animation" [ref=e603] [cursor=pointer]
+        - generic [ref=e608]:
+          - heading "Customer stories" [level=2] [ref=e609]
+          - generic [ref=e624]:
+            - generic [ref=e627]:
+              - img "Figma" [ref=e629]
+              - heading [level=3] [ref=e630]:
+                - link "Figma streamlines development and strengthens security" [ref=e631] [cursor=pointer]:
+                  - /url: /customer-stories/figma
+              - generic: Read customer story
+            - generic [ref=e634]:
+              - img "Mercedes-Benz" [ref=e636]
+              - heading [level=3] [ref=e637]:
+                - link "Mercedes-Benz standardizes source code and automates onboarding" [ref=e638] [cursor=pointer]:
+                  - /url: /customer-stories/mercedes-benz
+              - generic: Read customer story
+            - generic [ref=e641]:
+              - img "Mercado Libre" [ref=e643]
+              - heading [level=3] [ref=e644]:
+                - link "Mercado Libre cuts coding time by 50%with GitHub Copilot" [ref=e645] [cursor=pointer]:
+                  - /url: /customer-stories/mercado-libre
+              - generic: Read customer story
+        - generic [ref=e651]:
+          - heading "Featured repositories" [level=2] [ref=e653]
+          - region "Join the world's largest developer community" [ref=e705]:
+            - generic [ref=e706]:
+              - generic [ref=e711]:
+                - generic [ref=e714]:
+                  - generic [ref=e715]: Built with GitHub
+                  - generic [ref=e1060]: Built with GitHub
+                - heading "Join the world's largest developer community" [level=2] [ref=e717]
+              - generic [ref=e718]:
+                - paragraph [ref=e719]: Every project adds something new to the community. Explore what developers are building across GitHub, then create an account and contribute your own.
+                - form "Join the world's largest developer community" [ref=e720]:
+                  - generic [ref=e721]:
+                    - generic: Enter your email
+                    - textbox "Enter your email" [ref=e723]:
+                      - /placeholder: you@domain.com
+                  - button "Sign up for GitHub" [ref=e724] [cursor=pointer]
+    - contentinfo [ref=e731]:
+      - heading "Site-wide Links" [level=2] [ref=e732]
+      - generic [ref=e734]:
+        - region "The developer newsletter" [ref=e735]:
+          - link "Go to GitHub homepage" [ref=e736] [cursor=pointer]:
+            - /url: /
+          - heading "The developer newsletter" [level=3] [ref=e739]
+          - paragraph [ref=e741]: Get tips, technical guides, and best practices. Twice a month. Right in your inbox.
+          - link "Subscribe" [ref=e742] [cursor=pointer]:
+            - /url: /newsletter
+        - generic [ref=e745]:
+          - navigation "Products" [ref=e746]:
+            - heading "Products" [level=3] [ref=e747]
+            - list [ref=e748]:
+              - listitem [ref=e749]:
+                - link "GitHub" [ref=e750] [cursor=pointer]:
+                  - /url: /platform
+              - listitem [ref=e752]:
+                - link "Actions" [ref=e753] [cursor=pointer]:
+                  - /url: /features/actions
+              - listitem [ref=e755]:
+                - link "Code Quality" [ref=e756] [cursor=pointer]:
+                  - /url: /features/code-quality
+              - listitem [ref=e758]:
+                - link "Copilot" [ref=e759] [cursor=pointer]:
+                  - /url: /features/copilot
+              - listitem [ref=e761]:
+                - link "Codespaces" [ref=e762] [cursor=pointer]:
+                  - /url: /features/codespaces
+              - listitem [ref=e764]:
+                - link "Code Security" [ref=e765] [cursor=pointer]:
+                  - /url: /security/advanced-security/code-security
+              - listitem [ref=e767]:
+                - link "Secret Protection" [ref=e768] [cursor=pointer]:
+                  - /url: /security/advanced-security/secret-protection
+              - listitem [ref=e770]:
+                - link "Pricing" [ref=e771] [cursor=pointer]:
+                  - /url: /pricing
+              - listitem [ref=e773]:
+                - link "Team" [ref=e774] [cursor=pointer]:
+                  - /url: /team
+              - listitem [ref=e776]:
+                - link "Resources" [ref=e777] [cursor=pointer]:
+                  - /url: https://github.com/resources
+              - listitem [ref=e779]:
+                - link "Roadmap" [ref=e780] [cursor=pointer]:
+                  - /url: /github/roadmap
+              - listitem [ref=e782]:
+                - link "Compare GitHub" [ref=e783] [cursor=pointer]:
+                  - /url: /resources/articles/devops-tools-comparison
+              - listitem [ref=e785]:
+                - link "All Features" [ref=e786] [cursor=pointer]:
+                  - /url: /features
+          - navigation "Developers" [ref=e788]:
+            - heading "Developers" [level=3] [ref=e789]
+            - list [ref=e790]:
+              - listitem [ref=e791]:
+                - link "Developer API" [ref=e792] [cursor=pointer]:
+                  - /url: https://docs.github.com/integrations/concepts/about-building-integrations
+              - listitem [ref=e794]:
+                - link "Education" [ref=e795] [cursor=pointer]:
+                  - /url: /education
+              - listitem [ref=e797]:
+                - link "GitHub CLI" [ref=e798] [cursor=pointer]:
+                  - /url: https://cli.github.com
+              - listitem [ref=e800]:
+                - link "GitHub Desktop" [ref=e801] [cursor=pointer]:
+                  - /url: https://github.com/apps/desktop
+              - listitem [ref=e803]:
+                - link "GitHub Mobile" [ref=e804] [cursor=pointer]:
+                  - /url: /mobile
+              - listitem [ref=e806]:
+                - link "Integrations" [ref=e807] [cursor=pointer]:
+                  - /url: /marketplace
+              - listitem [ref=e809]:
+                - link "MCP Registry" [ref=e810] [cursor=pointer]:
+                  - /url: /mcp
+              - listitem [ref=e812]:
+                - link "Training" [ref=e813] [cursor=pointer]:
+                  - /url: https://skills.github.com
+              - listitem [ref=e815]:
+                - link "Build with Copilot" [ref=e816] [cursor=pointer]:
+                  - /url: /features/ai
+          - navigation "Support" [ref=e818]:
+            - heading "Support" [level=3] [ref=e819]
+            - list [ref=e820]:
+              - listitem [ref=e821]:
+                - link "Docs" [ref=e822] [cursor=pointer]:
+                  - /url: https://docs.github.com
+              - listitem [ref=e824]:
+                - link "Community Forum" [ref=e825] [cursor=pointer]:
+                  - /url: https://github.community
+              - listitem [ref=e827]:
+                - link "Professional Services" [ref=e828] [cursor=pointer]:
+                  - /url: https://github.com/services
+              - listitem [ref=e830]:
+                - link "Premium Support" [ref=e831] [cursor=pointer]:
+                  - /url: /enterprise/premium-support
+              - listitem [ref=e833]:
+                - link "GitHub Status" [ref=e834] [cursor=pointer]:
+                  - /url: https://www.githubstatus.com
+              - listitem [ref=e836]:
+                - link "Contact GitHub" [ref=e837] [cursor=pointer]:
+                  - /url: https://support.github.com?tags=dotcom-footer
+              - listitem [ref=e839]:
+                - link "Sitemap" [ref=e840] [cursor=pointer]:
+                  - /url: /sitemap
+          - navigation "Company" [ref=e842]:
+            - heading "Company" [level=3] [ref=e843]
+            - list [ref=e844]:
+              - listitem [ref=e845]:
+                - link "About" [ref=e846] [cursor=pointer]:
+                  - /url: /about
+              - listitem [ref=e848]:
+                - link "Why GitHub" [ref=e849] [cursor=pointer]:
+                  - /url: /why-github
+              - listitem [ref=e851]:
+                - link "Customer Stories" [ref=e852] [cursor=pointer]:
+                  - /url: /customer-stories?type=enterprise
+              - listitem [ref=e854]:
+                - link "Blog" [ref=e855] [cursor=pointer]:
+                  - /url: https://github.blog
+              - listitem [ref=e857]:
+                - link "Careers" [ref=e858] [cursor=pointer]:
+                  - /url: https://github.careers
+              - listitem [ref=e860]:
+                - link "Inclusion" [ref=e861] [cursor=pointer]:
+                  - /url: /about/diversity
+              - listitem [ref=e863]:
+                - link "Partners" [ref=e864] [cursor=pointer]:
+                  - /url: https://github.com/partners
+              - listitem [ref=e866]:
+                - link "Social Impact" [ref=e867] [cursor=pointer]:
+                  - /url: https://socialimpact.github.com
+              - listitem [ref=e869]:
+                - link "Shop" [ref=e870] [cursor=pointer]:
+                  - /url: https://thegithubshop.com
+              - listitem [ref=e872]:
+                - link "What is Git?" [ref=e873] [cursor=pointer]:
+                  - /url: /git-guides
+      - generic [ref=e876]:
+        - navigation "Legal and Resource Links" [ref=e877]:
+          - list [ref=e878]:
+            - listitem [ref=e879]:
+              - time [ref=e880]: © 2026 GitHub, Inc.
+            - listitem [ref=e881]:
+              - link "Terms" [ref=e882] [cursor=pointer]:
+                - /url: https://docs.github.com/site-policy/github-terms/github-terms-of-service
+            - listitem [ref=e883]:
+              - link "Privacy" [ref=e884] [cursor=pointer]:
+                - /url: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
+            - listitem [ref=e885]:
+              - button "Manage cookies" [ref=e887] [cursor=pointer]
+            - listitem [ref=e888]:
+              - button "Do not share my personal information" [ref=e890] [cursor=pointer]
+        - generic [ref=e891]:
+          - navigation "GitHub's Social Media Links" [ref=e892]:
+            - list [ref=e893]:
+              - listitem [ref=e894]:
+                - link "GitHub on LinkedIn" [ref=e895] [cursor=pointer]:
+                  - /url: https://www.linkedin.com/company/github
+              - listitem [ref=e899]:
+                - link "GitHub on Instagram" [ref=e900] [cursor=pointer]:
+                  - /url: https://www.instagram.com/github
+              - listitem [ref=e904]:
+                - link "GitHub on YouTube" [ref=e905] [cursor=pointer]:
+                  - /url: https://www.youtube.com/github
+              - listitem [ref=e909]:
+                - link "GitHub on X" [ref=e910] [cursor=pointer]:
+                  - /url: https://x.com/github
+              - listitem [ref=e914]:
+                - link "GitHub on TikTok" [ref=e915] [cursor=pointer]:
+                  - /url: https://www.tiktok.com/@github
+              - listitem [ref=e919]:
+                - link "GitHub on Twitch" [ref=e920] [cursor=pointer]:
+                  - /url: https://www.twitch.tv/github
+              - listitem [ref=e924]:
+                - link "GitHub’s organization on GitHub" [ref=e925] [cursor=pointer]:
+                  - /url: https://github.com/github
+          - button "English - Select language" [ref=e930] [cursor=pointer]:
+            - generic [ref=e931]: English
+  - dialog "Quick search" [ref=e1070]:
+    - heading "Quick search" [level=1] [ref=e1072]
+    - combobox "Search or jump to" [expanded] [active] [ref=e1079]
+    - listbox "Search suggestions" [ref=e1081]:
+      - generic [ref=e1083]: Explore
+      - group "Explore" [ref=e1084]:
+        - option "Explore GitHub Actions" [ref=e1085] [cursor=pointer]:
+          - generic [ref=e1086]:
+            - generic [ref=e1087]:
+              - generic [ref=e1088]: GitHub Actions
+              - generic [ref=e1089]: Explore GitHub Actions
+            - generic: Jump to
+        - option "Explore Blog" [ref=e1090] [cursor=pointer]:
+          - generic [ref=e1091]:
+            - generic [ref=e1092]:
+              - generic [ref=e1093]: Blog
+              - generic [ref=e1094]: Explore Blog
+            - generic: Jump to
+        - option "Explore CI/CD" [ref=e1095] [cursor=pointer]:
+          - generic [ref=e1096]:
+            - generic [ref=e1097]:
+              - generic [ref=e1098]: CI/CD
+              - generic [ref=e1099]: Explore CI/CD
+            - generic: Jump to
+        - option "Explore Code review" [ref=e1100] [cursor=pointer]:
+          - generic [ref=e1101]:
+            - generic [ref=e1102]:
+              - generic [ref=e1103]: Code review
+              - generic [ref=e1104]: Explore Code review
+            - generic: Jump to
+    - link "Search syntax tips" [ref=e1106] [cursor=pointer]:
+      - /url: https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax

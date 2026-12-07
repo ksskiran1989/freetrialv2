@@ -1,0 +1,863 @@
+- generic [ref=f2e2]:
+  - generic [ref=f2e3]:
+    - link "Skip to content" [ref=f2e4] [cursor=pointer]:
+      - /url: "#start-of-content"
+    - banner [ref=f2e9]:
+      - heading "Navigation Menu" [level=2] [ref=f2e10]
+      - generic [ref=f2e11]:
+        - link "Homepage" [ref=f2e14] [cursor=pointer]:
+          - /url: /
+        - generic [ref=f2e17]:
+          - navigation "Global" [ref=f2e18]:
+            - list [ref=f2e19]:
+              - listitem [ref=f2e20]:
+                - button "Products" [ref=f2e22] [cursor=pointer]
+              - listitem [ref=f2e25]:
+                - button "Developers" [ref=f2e27] [cursor=pointer]
+              - listitem [ref=f2e30]:
+                - button "Businesses" [ref=f2e32] [cursor=pointer]
+              - listitem [ref=f2e35]:
+                - button "Resources" [ref=f2e37] [cursor=pointer]
+              - listitem [ref=f2e40]:
+                - link "Pricing" [ref=f2e41] [cursor=pointer]:
+                  - /url: https://github.com/pricing
+          - generic [ref=f2e42]:
+            - button "Search or jump to, type / to search" [ref=f2e44] [cursor=pointer]
+            - generic [ref=f2e50]:
+              - link "Sign in" [ref=f2e52] [cursor=pointer]:
+                - /url: /login?return_to=https%3A%2F%2Fgithub.com%2Fmicrosoft%2Fplaywright
+              - link "Sign up" [ref=f2e55] [cursor=pointer]:
+                - /url: /signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F%3Cuser-name%3E%2F%3Crepo-name%3E&source=header-repo&source_repo=microsoft%2Fplaywright
+              - button "Appearance settings" [ref=f2e58] [cursor=pointer]
+  - main [ref=f2e65]:
+    - generic "Global navigation menu" [ref=f2e68]:
+      - navigation "Breadcrumbs" [ref=f2e71]:
+        - list [ref=f2e72]:
+          - listitem [ref=f2e73]:
+            - link "microsoft" [ref=f2e74] [cursor=pointer]:
+              - /url: /microsoft
+          - listitem [ref=f2e76]:
+            - link "playwright" [ref=f2e77] [cursor=pointer]:
+              - /url: /microsoft/playwright
+      - heading "Repository navigation" [level=2] [ref=f2e80]
+      - navigation "Repository" [ref=f2e81]:
+        - list [ref=f2e82]:
+          - listitem [ref=f2e83]:
+            - link "Code" [ref=f2e84] [cursor=pointer]:
+              - /url: /microsoft/playwright
+          - listitem [ref=f2e89]:
+            - link "Issues (27)" [ref=f2e90] [cursor=pointer]:
+              - /url: /microsoft/playwright/issues
+              - generic [ref=f2e95]: Issues
+              - generic [ref=f2e96]:
+                - generic [aria-hidden] [ref=f2e97]: "27"
+                - generic [ref=f2e98]: (27)
+          - listitem [ref=f2e99]:
+            - link "Pull requests (16)" [ref=f2e100] [cursor=pointer]:
+              - /url: /microsoft/playwright/pulls
+              - generic [ref=f2e104]: Pull requests
+              - generic [ref=f2e105]:
+                - generic [aria-hidden] [ref=f2e106]: "16"
+                - generic [ref=f2e107]: (16)
+          - listitem [ref=f2e108]:
+            - link "Actions" [ref=f2e109] [cursor=pointer]:
+              - /url: /microsoft/playwright/actions
+          - listitem [ref=f2e114]:
+            - link "Security and quality" [ref=f2e115] [cursor=pointer]:
+              - /url: /microsoft/playwright/security
+          - listitem [ref=f2e120]:
+            - link "Insights" [ref=f2e121] [cursor=pointer]:
+              - /url: /microsoft/playwright/insights
+    - generic [ref=f2e138]:
+      - generic [ref=f2e142]:
+        - generic [ref=f2e145]:
+          - img "microsoft" [ref=f2e146]
+          - generic "playwright" [ref=f2e147]:
+            - strong [ref=f2e148]:
+              - link "playwright" [ref=f2e149] [cursor=pointer]:
+                - /url: /microsoft/playwright
+          - generic [ref=f2e150]: Public
+        - list [ref=f2e152]:
+          - listitem [ref=f2e153]:
+            - link "You must be signed in to change notification settings" [ref=f2e154] [cursor=pointer]:
+              - /url: /login?return_to=%2Fmicrosoft%2Fplaywright
+              - generic [ref=f2e155]: Notifications
+          - listitem [ref=f2e157]:
+            - link "You must be signed in to fork a repository" [ref=f2e158] [cursor=pointer]:
+              - /url: /login?return_to=%2Fmicrosoft%2Fplaywright
+              - generic [ref=f2e160]:
+                - text: Fork
+                - generic [aria-hidden] [ref=f2e161]: 7.1k
+                - generic [ref=f2e162]: (7.1k)
+          - listitem [ref=f2e163]:
+            - link "Star (102k)" [ref=f2e164] [cursor=pointer]:
+              - /url: /login?return_to=%2Fmicrosoft%2Fplaywright
+              - generic [ref=f2e166]:
+                - text: Star
+                - generic [aria-hidden] [ref=f2e167]: 102k
+                - generic [ref=f2e168]: (102k)
+      - generic [ref=f2e169]:
+        - generic [ref=f2e172]:
+          - generic [ref=f2e173]:
+            - generic [ref=f2e174]:
+              - button "main branch" [ref=f2e176] [cursor=pointer]:
+                - generic [ref=f2e177]: main
+              - generic [ref=f2e181]:
+                - link "Go to Branches page" [ref=f2e182] [cursor=pointer]:
+                  - /url: /microsoft/playwright/branches
+                - link "Go to Tags page" [ref=f2e185] [cursor=pointer]:
+                  - /url: /microsoft/playwright/tags
+            - generic [ref=f2e188]:
+              - combobox "Go to file" [ref=f2e196]
+              - button "Code" [ref=f2e197] [cursor=pointer]
+          - generic [ref=f2e200]:
+            - generic [ref=f2e201]:
+              - generic [ref=f2e203]:
+                - heading "Latest commit" [level=2] [ref=f2e204]
+                - generic [ref=f2e207]:
+                  - heading "History" [level=2] [ref=f2e208]
+                  - link "18,670 Commits" [ref=f2e209] [cursor=pointer]:
+                    - /url: /microsoft/playwright/commits/main/
+              - heading "Folders and files" [level=2] [ref=f2e212]
+              - table "Folders and files" [ref=f2e214]:
+                - rowgroup:
+                  - row "Name Last commit message Last commit date":
+                    - columnheader "Name"
+                    - columnheader "Last commit message"
+                    - columnheader "Last commit date"
+                - rowgroup [ref=f2e215]:
+                  - row [ref=f2e216]:
+                    - cell [ref=f2e217]:
+                      - link ".azure-pipelines, (Directory)" [ref=f2e224] [cursor=pointer]:
+                        - /url: /microsoft/playwright/tree/main/.azure-pipelines
+                        - text: .azure-pipelines
+                    - cell [ref=f2e225]
+                    - cell [ref=f2e227]
+                  - row [ref=f2e230]:
+                    - cell [ref=f2e231]:
+                      - link ".claude/skills, (Directory)" [ref=f2e238] [cursor=pointer]:
+                        - /url: /microsoft/playwright/tree/main/.claude/skills
+                        - text: .claude/skills
+                    - cell [ref=f2e239]
+                    - cell [ref=f2e241]
+                  - row [ref=f2e244]:
+                    - cell [ref=f2e245]:
+                      - link ".github, (Directory)" [ref=f2e252] [cursor=pointer]:
+                        - /url: /microsoft/playwright/tree/main/.github
+                        - text: .github
+                    - cell [ref=f2e253]
+                    - cell [ref=f2e255]
+                  - row [ref=f2e258]:
+                    - cell [ref=f2e259]:
+                      - link "browser_patches, (Directory)" [ref=f2e266] [cursor=pointer]:
+                        - /url: /microsoft/playwright/tree/main/browser_patches
+                        - text: browser_patches
+                    - cell [ref=f2e267]
+                    - cell [ref=f2e269]
+                  - row [ref=f2e272]:
+                    - cell [ref=f2e273]:
+                      - link "docs/src, (Directory)" [ref=f2e280] [cursor=pointer]:
+                        - /url: /microsoft/playwright/tree/main/docs/src
+                        - text: docs/src
+                    - cell [ref=f2e281]
+                    - cell [ref=f2e283]
+                  - row [ref=f2e286]:
+                    - cell [ref=f2e287]:
+                      - link "examples, (Directory)" [ref=f2e294] [cursor=pointer]:
+                        - /url: /microsoft/playwright/tree/main/examples
+                        - text: examples
+                    - cell [ref=f2e295]
+                    - cell [ref=f2e297]
+                  - row [ref=f2e300]:
+                    - cell [ref=f2e301]:
+                      - link "packages, (Directory)" [ref=f2e308] [cursor=pointer]:
+                        - /url: /microsoft/playwright/tree/main/packages
+                        - text: packages
+                    - cell [ref=f2e309]
+                    - cell [ref=f2e311]
+                  - row [ref=f2e314]:
+                    - cell [ref=f2e315]:
+                      - link "tests, (Directory)" [ref=f2e322] [cursor=pointer]:
+                        - /url: /microsoft/playwright/tree/main/tests
+                        - text: tests
+                    - cell [ref=f2e323]
+                    - cell [ref=f2e325]
+                  - row [ref=f2e328]:
+                    - cell [ref=f2e329]:
+                      - link "utils, (Directory)" [ref=f2e336] [cursor=pointer]:
+                        - /url: /microsoft/playwright/tree/main/utils
+                        - text: utils
+                    - cell [ref=f2e337]
+                    - cell [ref=f2e339]
+                  - row [ref=f2e342]:
+                    - cell [ref=f2e343]:
+                      - link ".editorconfig, (File)" [ref=f2e350] [cursor=pointer]:
+                        - /url: /microsoft/playwright/blob/main/.editorconfig
+                        - text: .editorconfig
+                    - cell [ref=f2e351]
+                    - cell [ref=f2e353]
+                  - row [ref=f2e356]:
+                    - cell [ref=f2e357]:
+                      - link ".gitattributes, (File)" [ref=f2e364] [cursor=pointer]:
+                        - /url: /microsoft/playwright/blob/main/.gitattributes
+                        - text: .gitattributes
+                    - cell [ref=f2e365]
+                    - cell [ref=f2e367]
+                  - row [ref=f2e370]:
+                    - cell [ref=f2e371]:
+                      - link ".gitignore, (File)" [ref=f2e378] [cursor=pointer]:
+                        - /url: /microsoft/playwright/blob/main/.gitignore
+                        - text: .gitignore
+                    - cell [ref=f2e379]
+                    - cell [ref=f2e381]
+                  - row [ref=f2e384]:
+                    - cell [ref=f2e385]:
+                      - link "AGENTS.md, (File)" [ref=f2e392] [cursor=pointer]:
+                        - /url: /microsoft/playwright/blob/main/AGENTS.md
+                        - text: AGENTS.md
+                    - cell [ref=f2e393]
+                    - cell [ref=f2e395]
+                  - row [ref=f2e398]:
+                    - cell [ref=f2e399]:
+                      - link "CODE_OF_CONDUCT.md, (File)" [ref=f2e406] [cursor=pointer]:
+                        - /url: /microsoft/playwright/blob/main/CODE_OF_CONDUCT.md
+                        - text: CODE_OF_CONDUCT.md
+                    - cell [ref=f2e407]
+                    - cell [ref=f2e409]
+                  - row [ref=f2e412]:
+                    - cell [ref=f2e413]:
+                      - link "CONTRIBUTING.md, (File)" [ref=f2e420] [cursor=pointer]:
+                        - /url: /microsoft/playwright/blob/main/CONTRIBUTING.md
+                        - text: CONTRIBUTING.md
+                    - cell [ref=f2e421]
+                    - cell [ref=f2e423]
+                  - row [ref=f2e426]:
+                    - cell [ref=f2e427]:
+                      - link "FILING_ISSUES.md, (File)" [ref=f2e434] [cursor=pointer]:
+                        - /url: /microsoft/playwright/blob/main/FILING_ISSUES.md
+                        - text: FILING_ISSUES.md
+                    - cell [ref=f2e435]
+                    - cell [ref=f2e437]
+                  - row [ref=f2e440]:
+                    - cell [ref=f2e441]:
+                      - link "LICENSE, (File)" [ref=f2e448] [cursor=pointer]:
+                        - /url: /microsoft/playwright/blob/main/LICENSE
+                        - text: LICENSE
+                    - cell [ref=f2e449]
+                    - cell [ref=f2e451]
+                  - row [ref=f2e454]:
+                    - cell [ref=f2e455]:
+                      - link "NOTICE, (File)" [ref=f2e462] [cursor=pointer]:
+                        - /url: /microsoft/playwright/blob/main/NOTICE
+                        - text: NOTICE
+                    - cell [ref=f2e463]
+                    - cell [ref=f2e465]
+                  - row [ref=f2e468]:
+                    - cell [ref=f2e469]:
+                      - link "README.md, (File)" [ref=f2e476] [cursor=pointer]:
+                        - /url: /microsoft/playwright/blob/main/README.md
+                        - text: README.md
+                    - cell [ref=f2e477]
+                    - cell [ref=f2e479]
+                  - row [ref=f2e482]:
+                    - cell [ref=f2e483]:
+                      - link "SECURITY.md, (File)" [ref=f2e490] [cursor=pointer]:
+                        - /url: /microsoft/playwright/blob/main/SECURITY.md
+                        - text: SECURITY.md
+                    - cell [ref=f2e491]
+                    - cell [ref=f2e493]
+                  - row [ref=f2e496]:
+                    - cell [ref=f2e497]:
+                      - link "SUPPORT.md, (File)" [ref=f2e504] [cursor=pointer]:
+                        - /url: /microsoft/playwright/blob/main/SUPPORT.md
+                        - text: SUPPORT.md
+                    - cell [ref=f2e505]
+                    - cell [ref=f2e507]
+                  - row [ref=f2e510]:
+                    - cell [ref=f2e511]:
+                      - link "eslint.config.mjs, (File)" [ref=f2e518] [cursor=pointer]:
+                        - /url: /microsoft/playwright/blob/main/eslint.config.mjs
+                        - text: eslint.config.mjs
+                    - cell [ref=f2e519]
+                    - cell [ref=f2e521]
+                  - row [ref=f2e524]:
+                    - cell [ref=f2e525]:
+                      - link "package-lock.json, (File)" [ref=f2e532] [cursor=pointer]:
+                        - /url: /microsoft/playwright/blob/main/package-lock.json
+                        - text: package-lock.json
+                    - cell [ref=f2e533]
+                    - cell [ref=f2e535]
+                  - row [ref=f2e538]:
+                    - cell [ref=f2e539]:
+                      - link "package.json, (File)" [ref=f2e546] [cursor=pointer]:
+                        - /url: /microsoft/playwright/blob/main/package.json
+                        - text: package.json
+                    - cell [ref=f2e547]
+                    - cell [ref=f2e549]
+                  - row [ref=f2e552]:
+                    - cell [ref=f2e553]:
+                      - link "tsconfig.json, (File)" [ref=f2e560] [cursor=pointer]:
+                        - /url: /microsoft/playwright/blob/main/tsconfig.json
+                        - text: tsconfig.json
+                    - cell [ref=f2e561]
+                    - cell [ref=f2e563]
+            - generic [ref=f2e567]:
+              - generic [ref=f2e568]:
+                - heading "Repository files navigation" [level=2] [ref=f2e569]
+                - navigation "Repository files" [ref=f2e570]:
+                  - list [ref=f2e571]:
+                    - listitem [ref=f2e572]:
+                      - link "README" [ref=f2e573] [cursor=pointer]:
+                        - /url: "#"
+                    - listitem [ref=f2e575]:
+                      - link "Code of conduct" [ref=f2e576] [cursor=pointer]:
+                        - /url: "#"
+                    - listitem [ref=f2e578]:
+                      - link "Contributing" [ref=f2e579] [cursor=pointer]:
+                        - /url: "#"
+                    - listitem [ref=f2e581]:
+                      - link "Apache-2.0 license" [ref=f2e582] [cursor=pointer]:
+                        - /url: "#"
+                    - listitem [ref=f2e584]:
+                      - link "Security" [ref=f2e585] [cursor=pointer]:
+                        - /url: "#"
+                - button "Outline" [ref=f2e587] [cursor=pointer]
+              - article [ref=f2e591]:
+                - generic [ref=f2e592]:
+                  - heading "🎭 Playwright" [level=1] [ref=f2e593]
+                  - 'link "Permalink: 🎭 Playwright" [ref=f2e594] [cursor=pointer]':
+                    - /url: "#-playwright"
+                - paragraph [ref=f2e597]:
+                  - link [ref=f2e598] [cursor=pointer]:
+                    - /url: https://www.npmjs.com/package/playwright
+                    - img "npm version" [ref=f2e599]
+                  - link [ref=f2e600] [cursor=pointer]:
+                    - /url: https://www.chromium.org/Home
+                    - img "Chromium version" [ref=f2e601]
+                  - link [ref=f2e602] [cursor=pointer]:
+                    - /url: https://www.mozilla.org/en-US/firefox/new/
+                    - img "Firefox version" [ref=f2e603]
+                  - link [ref=f2e604] [cursor=pointer]:
+                    - /url: https://webkit.org/
+                    - img "WebKit version" [ref=f2e605]
+                  - link [ref=f2e606] [cursor=pointer]:
+                    - /url: https://aka.ms/playwright/discord
+                    - img "Join Discord" [ref=f2e607]
+                - generic [ref=f2e608]:
+                  - heading [level=2] [ref=f2e609]:
+                    - link "Documentation" [ref=f2e610] [cursor=pointer]:
+                      - /url: https://playwright.dev
+                    - text: "|"
+                    - link "API reference" [ref=f2e611] [cursor=pointer]:
+                      - /url: https://playwright.dev/docs/api/class-playwright
+                  - 'link "Permalink: Documentation | API reference" [ref=f2e612] [cursor=pointer]':
+                    - /url: "#documentation--api-reference"
+                - paragraph [ref=f2e615]: Playwright is a framework for web automation and testing. It drives Chromium, Firefox, and WebKit with a single API — in your tests, in your scripts, and as a tool for AI agents.
+                - generic [ref=f2e616]:
+                  - heading "Get Started" [level=2] [ref=f2e617]
+                  - 'link "Permalink: Get Started" [ref=f2e618] [cursor=pointer]':
+                    - /url: "#get-started"
+                - paragraph [ref=f2e621]: "Choose the path that fits your workflow:"
+                - table [ref=f2e623]:
+                  - rowgroup [ref=f2e624]:
+                    - row [ref=f2e625]:
+                      - columnheader [ref=f2e626]
+                      - columnheader "Best for" [ref=f2e627]
+                      - columnheader "Install" [ref=f2e628]
+                  - rowgroup [ref=f2e629]:
+                    - row [ref=f2e630]:
+                      - cell [ref=f2e631]:
+                        - strong [ref=f2e632]:
+                          - link "Playwright Test" [ref=f2e633] [cursor=pointer]:
+                            - /url: "#playwright-test"
+                      - cell "End-to-end testing" [ref=f2e634]
+                      - cell [ref=f2e635]:
+                        - code [ref=f2e636]: npm init playwright@latest
+                    - row [ref=f2e637]:
+                      - cell [ref=f2e638]:
+                        - strong [ref=f2e639]:
+                          - link "Playwright CLI" [ref=f2e640] [cursor=pointer]:
+                            - /url: "#playwright-cli"
+                      - cell "Coding agents (Claude Code, Copilot)" [ref=f2e641]
+                      - cell [ref=f2e642]:
+                        - code [ref=f2e643]: npm i -g @playwright/cli@latest
+                    - row [ref=f2e644]:
+                      - cell [ref=f2e645]:
+                        - strong [ref=f2e646]:
+                          - link "Playwright MCP" [ref=f2e647] [cursor=pointer]:
+                            - /url: "#playwright-mcp"
+                      - cell "AI agents and LLM-driven automation" [ref=f2e648]
+                      - cell [ref=f2e649]:
+                        - code [ref=f2e650]: npx @playwright/mcp@latest
+                    - row [ref=f2e651]:
+                      - cell [ref=f2e652]:
+                        - strong [ref=f2e653]:
+                          - link "Playwright Library" [ref=f2e654] [cursor=pointer]:
+                            - /url: "#playwright-library"
+                      - cell "Browser automation scripts" [ref=f2e655]
+                      - cell [ref=f2e656]:
+                        - code [ref=f2e657]: npm i playwright
+                    - row [ref=f2e658]:
+                      - cell [ref=f2e659]:
+                        - strong [ref=f2e660]:
+                          - link "VS Code Extension" [ref=f2e661] [cursor=pointer]:
+                            - /url: "#vs-code-extension"
+                      - cell "Test authoring and debugging in VS Code" [ref=f2e662]
+                      - cell [ref=f2e663]:
+                        - link "Install from Marketplace" [ref=f2e664] [cursor=pointer]:
+                          - /url: https://marketplace.visualstudio.com/items?itemName=ms-playwright.playwright
+                - separator [ref=f2e665]
+                - generic [ref=f2e666]:
+                  - heading "Playwright Test" [level=2] [ref=f2e667]
+                  - 'link "Permalink: Playwright Test" [ref=f2e668] [cursor=pointer]':
+                    - /url: "#playwright-test"
+                - paragraph [ref=f2e671]: Playwright Test is a full-featured test runner built for end-to-end testing. It runs tests across Chromium, Firefox, and WebKit with full browser isolation, auto-waiting, and web-first assertions.
+                - generic [ref=f2e672]:
+                  - heading "Install" [level=3] [ref=f2e673]
+                  - 'link "Permalink: Install" [ref=f2e674] [cursor=pointer]':
+                    - /url: "#install"
+                - generic [ref=f2e677]:
+                  - generic [ref=f2e678]: npm init playwright@latest
+                  - button "Copy code to clipboard" [ref=f2e680] [cursor=pointer]
+                - paragraph [ref=f2e684]: "Or add manually:"
+                - generic [ref=f2e685]:
+                  - generic [ref=f2e686]: npm i -D @playwright/test npx playwright install
+                  - button "Copy code to clipboard" [ref=f2e688] [cursor=pointer]
+                - generic [ref=f2e692]:
+                  - heading "Write a test" [level=3] [ref=f2e693]
+                  - 'link "Permalink: Write a test" [ref=f2e694] [cursor=pointer]':
+                    - /url: "#write-a-test"
+                - generic [ref=f2e697]:
+                  - generic [ref=f2e698]:
+                    - text: "import { test, expect } from '@playwright/test'; test('has title', async ({ page }) => { await page.goto('https://playwright.dev/'); await expect(page).toHaveTitle("
+                    - generic [ref=f2e699]: /Playwright/
+                    - text: "); }); test('get started link', async ({ page }) => { await page.goto('https://playwright.dev/'); await page.getByRole('link', { name: 'Get started' }).click(); await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible(); });"
+                  - button "Copy code to clipboard" [ref=f2e701] [cursor=pointer]
+                - generic [ref=f2e705]:
+                  - heading "Run tests" [level=3] [ref=f2e706]
+                  - 'link "Permalink: Run tests" [ref=f2e707] [cursor=pointer]':
+                    - /url: "#run-tests"
+                - generic [ref=f2e710]:
+                  - generic [ref=f2e711]: npx playwright test
+                  - button "Copy code to clipboard" [ref=f2e713] [cursor=pointer]
+                - paragraph [ref=f2e717]: Tests run in parallel across all configured browsers, in headless mode by default. Each test gets a fresh browser context — full isolation with near-zero overhead.
+                - generic [ref=f2e718]:
+                  - heading "Key capabilities" [level=3] [ref=f2e719]
+                  - 'link "Permalink: Key capabilities" [ref=f2e720] [cursor=pointer]':
+                    - /url: "#key-capabilities"
+                - paragraph [ref=f2e723]:
+                  - strong [ref=f2e724]: Auto-wait and web-first assertions.
+                  - text: No artificial timeouts. Playwright waits for elements to be actionable, and assertions automatically retry until conditions are met.
+                - paragraph [ref=f2e725]:
+                  - strong [ref=f2e726]: Locators.
+                  - text: "Find elements with resilient locators that mirror how users see the page:"
+                - generic [ref=f2e727]:
+                  - generic [ref=f2e728]: "page.getByRole('button', { name: 'Submit' }) page.getByLabel('Email') page.getByPlaceholder('Search...') page.getByTestId('login-form')"
+                  - button "Copy code to clipboard" [ref=f2e730] [cursor=pointer]
+                - paragraph [ref=f2e734]:
+                  - strong [ref=f2e735]: Test isolation.
+                  - text: "Each test runs in its own browser context — equivalent to a fresh browser profile. Save authentication state once and reuse it across tests:"
+                - generic [ref=f2e736]:
+                  - generic [ref=f2e737]: "// Save state after login await page.context().storageState({ path: 'auth.json' }); // Reuse in other tests test.use({ storageState: 'auth.json' });"
+                  - button "Copy code to clipboard" [ref=f2e739] [cursor=pointer]
+                - paragraph [ref=f2e743]:
+                  - strong [ref=f2e744]: Tracing.
+                  - text: Capture execution traces, screenshots, and videos on failure. Inspect every action, DOM snapshot, network request, and console message in the
+                  - link "Trace Viewer" [ref=f2e745] [cursor=pointer]:
+                    - /url: https://playwright.dev/docs/trace-viewer
+                  - text: ":"
+                - generic [ref=f2e746]:
+                  - generic [ref=f2e747]: "// playwright.config.ts export default defineConfig({ use: { trace: 'on-first-retry', }, });"
+                  - button "Copy code to clipboard" [ref=f2e749] [cursor=pointer]
+                - generic [ref=f2e753]:
+                  - generic [ref=f2e754]: npx playwright show-trace trace.zip
+                  - button "Copy code to clipboard" [ref=f2e756] [cursor=pointer]
+                - paragraph [ref=f2e760]:
+                  - strong [ref=f2e761]: Parallelism.
+                  - text: Tests run in parallel by default across all configured browsers.
+                - paragraph [ref=f2e762]:
+                  - link "Full testing documentation" [ref=f2e763] [cursor=pointer]:
+                    - /url: https://playwright.dev/docs/intro
+                - separator [ref=f2e764]
+                - generic [ref=f2e765]:
+                  - heading "Playwright CLI" [level=2] [ref=f2e766]
+                  - 'link "Permalink: Playwright CLI" [ref=f2e767] [cursor=pointer]':
+                    - /url: "#playwright-cli"
+                - paragraph [ref=f2e770]:
+                  - link "Playwright CLI" [ref=f2e771] [cursor=pointer]:
+                    - /url: https://github.com/microsoft/playwright-cli
+                  - text: is a command-line interface for browser automation designed for coding agents. It's more token-efficient than MCP — commands avoid loading large tool schemas and accessibility trees into the model context.
+                - generic [ref=f2e772]:
+                  - heading "Install" [level=3] [ref=f2e773]
+                  - 'link "Permalink: Install" [ref=f2e774] [cursor=pointer]':
+                    - /url: "#install-1"
+                - generic [ref=f2e777]:
+                  - generic [ref=f2e778]: npm install -g @playwright/cli@latest
+                  - button "Copy code to clipboard" [ref=f2e780] [cursor=pointer]
+                - paragraph [ref=f2e784]: "Optionally install skills for richer agent integration:"
+                - generic [ref=f2e785]:
+                  - generic [ref=f2e786]: playwright-cli install --skills
+                  - button "Copy code to clipboard" [ref=f2e788] [cursor=pointer]
+                - generic [ref=f2e792]:
+                  - heading "Usage" [level=3] [ref=f2e793]
+                  - 'link "Permalink: Usage" [ref=f2e794] [cursor=pointer]':
+                    - /url: "#usage"
+                - paragraph [ref=f2e797]: "Point your coding agent at a task:"
+                - generic [ref=f2e798]:
+                  - code [ref=f2e800]: Test the "add todo" flow on https://demo.playwright.dev/todomvc using playwright-cli. Take screenshots for all successful and failing scenarios.
+                  - button "Copy code to clipboard" [ref=f2e802] [cursor=pointer]
+                - paragraph [ref=f2e806]: "Or run commands directly:"
+                - generic [ref=f2e807]:
+                  - generic [ref=f2e808]:
+                    - text: playwright-cli open https://demo.playwright.dev/todomvc/ --headed playwright-cli type
+                    - generic [ref=f2e809]: "\"Buy groceries\""
+                    - text: playwright-cli press Enter playwright-cli screenshot
+                  - button "Copy code to clipboard" [ref=f2e811] [cursor=pointer]
+                - generic [ref=f2e815]:
+                  - heading "Session monitoring" [level=3] [ref=f2e816]
+                  - 'link "Permalink: Session monitoring" [ref=f2e817] [cursor=pointer]':
+                    - /url: "#session-monitoring"
+                - paragraph [ref=f2e820]:
+                  - text: Use
+                  - code [ref=f2e821]: playwright-cli show
+                  - text: to open a visual dashboard with live screencast previews of all running browser sessions. Click any session to zoom in and take remote control.
+                - generic [ref=f2e822]:
+                  - generic [ref=f2e823]: playwright-cli show
+                  - button "Copy code to clipboard" [ref=f2e825] [cursor=pointer]
+                - paragraph [ref=f2e829]:
+                  - link "Full CLI documentation" [ref=f2e830] [cursor=pointer]:
+                    - /url: https://playwright.dev/agent-cli/introduction
+                  - text: "|"
+                  - link "GitHub" [ref=f2e831] [cursor=pointer]:
+                    - /url: https://github.com/microsoft/playwright-cli
+                - separator [ref=f2e832]
+                - generic [ref=f2e833]:
+                  - heading "Playwright MCP" [level=2] [ref=f2e834]
+                  - 'link "Permalink: Playwright MCP" [ref=f2e835] [cursor=pointer]':
+                    - /url: "#playwright-mcp"
+                - paragraph [ref=f2e838]:
+                  - text: The
+                  - link "Playwright MCP server" [ref=f2e839] [cursor=pointer]:
+                    - /url: https://github.com/microsoft/playwright-mcp
+                  - text: gives AI agents full browser control through the
+                  - link "Model Context Protocol" [ref=f2e840] [cursor=pointer]:
+                    - /url: https://modelcontextprotocol.io
+                  - text: . Agents interact with pages using structured accessibility snapshots — no vision models or screenshots required.
+                - generic [ref=f2e841]:
+                  - heading "Setup" [level=3] [ref=f2e842]
+                  - 'link "Permalink: Setup" [ref=f2e843] [cursor=pointer]':
+                    - /url: "#setup"
+                - paragraph [ref=f2e846]: "Add to your MCP client (VS Code, Cursor, Claude Desktop, Windsurf, etc.):"
+                - generic [ref=f2e847]:
+                  - generic [ref=f2e848]:
+                    - text: "{ \"mcpServers\": { \"playwright\": { \"command\":"
+                    - generic [ref=f2e849]: "\"npx\""
+                    - text: ", \"args\": ["
+                    - generic [ref=f2e850]: "\"@playwright/mcp@latest\""
+                    - text: "] } } }"
+                  - button "Copy code to clipboard" [ref=f2e852] [cursor=pointer]
+                - paragraph [ref=f2e856]:
+                  - strong [ref=f2e857]: "One-click install for VS Code:"
+                - paragraph [ref=f2e858]:
+                  - link [ref=f2e859] [cursor=pointer]:
+                    - /url: https://insiders.vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522playwright%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522%2540playwright%252Fmcp%2540latest%2522%255D%257D
+                    - img "Install in VS Code" [ref=f2e860]
+                - paragraph [ref=f2e861]:
+                  - strong [ref=f2e862]: "For Claude Code:"
+                - generic [ref=f2e863]:
+                  - generic [ref=f2e864]: claude mcp add playwright npx @playwright/mcp@latest
+                  - button "Copy code to clipboard" [ref=f2e866] [cursor=pointer]
+                - generic [ref=f2e870]:
+                  - heading "How it works" [level=3] [ref=f2e871]
+                  - 'link "Permalink: How it works" [ref=f2e872] [cursor=pointer]':
+                    - /url: "#how-it-works"
+                - paragraph [ref=f2e875]: "Ask your AI assistant to interact with any web page:"
+                - generic [ref=f2e876]:
+                  - code [ref=f2e878]: Navigate to https://demo.playwright.dev/todomvc and add a few todo items.
+                  - button "Copy code to clipboard" [ref=f2e880] [cursor=pointer]
+                - paragraph [ref=f2e884]: "The agent sees the page as a structured accessibility tree:"
+                - generic [ref=f2e885]:
+                  - code [ref=f2e887]: "- heading \"todos\" [level=1] - textbox \"What needs to be done?\" [ref=e5] - listitem: - checkbox \"Toggle Todo\" [ref=e10] - text: \"Buy groceries\""
+                  - button "Copy code to clipboard" [ref=f2e889] [cursor=pointer]
+                - paragraph [ref=f2e893]:
+                  - text: It uses element refs like
+                  - code [ref=f2e894]: e5
+                  - text: and
+                  - code [ref=f2e895]: e10
+                  - text: to click, type, and interact — deterministically and without visual ambiguity. Tools cover navigation, form filling, screenshots, network mocking, storage management, and more.
+                - paragraph [ref=f2e896]:
+                  - link "Full MCP documentation" [ref=f2e897] [cursor=pointer]:
+                    - /url: https://playwright.dev/mcp/introduction
+                  - text: "|"
+                  - link "GitHub" [ref=f2e898] [cursor=pointer]:
+                    - /url: https://github.com/microsoft/playwright-mcp
+                - separator [ref=f2e899]
+                - generic [ref=f2e900]:
+                  - heading "Playwright Library" [level=2] [ref=f2e901]
+                  - 'link "Permalink: Playwright Library" [ref=f2e902] [cursor=pointer]':
+                    - /url: "#playwright-library"
+                - paragraph [ref=f2e905]:
+                  - text: Use
+                  - code [ref=f2e906]: playwright
+                  - text: as a library for browser automation scripts — web scraping, PDF generation, screenshot capture, and any workflow that needs programmatic browser control without a test runner.
+                - generic [ref=f2e907]:
+                  - heading "Install" [level=3] [ref=f2e908]
+                  - 'link "Permalink: Install" [ref=f2e909] [cursor=pointer]':
+                    - /url: "#install-2"
+                - generic [ref=f2e912]:
+                  - generic [ref=f2e913]: npm i playwright
+                  - button "Copy code to clipboard" [ref=f2e915] [cursor=pointer]
+                - generic [ref=f2e919]:
+                  - heading "Examples" [level=3] [ref=f2e920]
+                  - 'link "Permalink: Examples" [ref=f2e921] [cursor=pointer]':
+                    - /url: "#examples"
+                - paragraph [ref=f2e924]:
+                  - strong [ref=f2e925]: "Take a screenshot:"
+                - generic [ref=f2e926]:
+                  - generic [ref=f2e927]: "import { chromium } from 'playwright'; const browser = await chromium.launch(); const page = await browser.newPage(); await page.goto('https://playwright.dev/'); await page.screenshot({ path: 'screenshot.png' }); await browser.close();"
+                  - button "Copy code to clipboard" [ref=f2e929] [cursor=pointer]
+                - paragraph [ref=f2e933]:
+                  - strong [ref=f2e934]: "Generate a PDF:"
+                - generic [ref=f2e935]:
+                  - generic [ref=f2e936]: "import { chromium } from 'playwright'; const browser = await chromium.launch(); const page = await browser.newPage(); await page.goto('https://playwright.dev/'); await page.pdf({ path: 'page.pdf', format: 'A4' }); await browser.close();"
+                  - button "Copy code to clipboard" [ref=f2e938] [cursor=pointer]
+                - paragraph [ref=f2e942]:
+                  - strong [ref=f2e943]: "Emulate a mobile device:"
+                - generic [ref=f2e944]:
+                  - generic [ref=f2e945]: "import { chromium, devices } from 'playwright'; const browser = await chromium.launch(); const context = await browser.newContext(devices['iPhone 15']); const page = await context.newPage(); await page.goto('https://playwright.dev/'); await page.screenshot({ path: 'mobile.png' }); await browser.close();"
+                  - button "Copy code to clipboard" [ref=f2e947] [cursor=pointer]
+                - paragraph [ref=f2e951]:
+                  - strong [ref=f2e952]: "Intercept network requests:"
+                - generic [ref=f2e953]:
+                  - generic [ref=f2e954]: "import { chromium } from 'playwright'; const browser = await chromium.launch(); const page = await browser.newPage(); await page.route('**/*.{png,jpg,jpeg}', route => route.abort()); await page.goto('https://playwright.dev/'); await browser.close();"
+                  - button "Copy code to clipboard" [ref=f2e956] [cursor=pointer]
+                - paragraph [ref=f2e960]:
+                  - link "Library documentation" [ref=f2e961] [cursor=pointer]:
+                    - /url: https://playwright.dev/docs/library
+                  - text: "|"
+                  - link "API reference" [ref=f2e962] [cursor=pointer]:
+                    - /url: https://playwright.dev/docs/api/class-playwright
+                - separator [ref=f2e963]
+                - generic [ref=f2e964]:
+                  - heading "VS Code Extension" [level=2] [ref=f2e965]
+                  - 'link "Permalink: VS Code Extension" [ref=f2e966] [cursor=pointer]':
+                    - /url: "#vs-code-extension"
+                - paragraph [ref=f2e969]:
+                  - text: The
+                  - link "Playwright VS Code extension" [ref=f2e970] [cursor=pointer]:
+                    - /url: https://marketplace.visualstudio.com/items?itemName=ms-playwright.playwright
+                  - text: brings test running, debugging, and code generation directly into your editor.
+                - paragraph [ref=f2e971]:
+                  - strong [ref=f2e972]: Run and debug tests
+                  - text: from the editor with a single click. Set breakpoints, inspect variables, and step through test execution with a live browser view.
+                - paragraph [ref=f2e973]:
+                  - strong [ref=f2e974]: Generate tests with CodeGen.
+                  - text: Click "Record new" to open a browser — navigate and interact with your app while Playwright writes the test code for you.
+                - paragraph [ref=f2e975]:
+                  - strong [ref=f2e976]: Pick locators.
+                  - text: Hover over any element in the browser to see the best available locator, then click to copy it to your clipboard.
+                - paragraph [ref=f2e977]:
+                  - strong [ref=f2e978]: Trace Viewer integration.
+                  - text: Enable "Show Trace Viewer" in the sidebar to get a full execution trace after each test run — DOM snapshots, network requests, console logs, and screenshots at every step.
+                - paragraph [ref=f2e979]:
+                  - link "Install the extension" [ref=f2e980] [cursor=pointer]:
+                    - /url: https://marketplace.visualstudio.com/items?itemName=ms-playwright.playwright
+                  - text: "|"
+                  - link "VS Code guide" [ref=f2e981] [cursor=pointer]:
+                    - /url: https://playwright.dev/docs/getting-started-vscode
+                - separator [ref=f2e982]
+                - generic [ref=f2e983]:
+                  - heading "Cross-Browser Support" [level=2] [ref=f2e984]
+                  - 'link "Permalink: Cross-Browser Support" [ref=f2e985] [cursor=pointer]':
+                    - /url: "#cross-browser-support"
+                - table [ref=f2e989]:
+                  - rowgroup [ref=f2e990]:
+                    - row [ref=f2e991]:
+                      - columnheader [ref=f2e992]
+                      - columnheader "Linux" [ref=f2e993]
+                      - columnheader "macOS" [ref=f2e994]
+                      - columnheader "Windows" [ref=f2e995]
+                  - rowgroup [ref=f2e996]:
+                    - row [ref=f2e997]:
+                      - cell [ref=f2e998]:
+                        - text: Chromium
+                        - superscript [ref=f2e999]: "1"
+                        - text: 160.0.8195.7
+                      - cell "✅" [ref=f2e1000]
+                      - cell "✅" [ref=f2e1001]
+                      - cell "✅" [ref=f2e1002]
+                    - row [ref=f2e1003]:
+                      - cell "WebKit 27.2" [ref=f2e1004]
+                      - cell "✅" [ref=f2e1005]
+                      - cell "✅" [ref=f2e1006]
+                      - cell "✅" [ref=f2e1007]
+                    - row [ref=f2e1008]:
+                      - cell "Firefox 160.0" [ref=f2e1009]
+                      - cell "✅" [ref=f2e1010]
+                      - cell "✅" [ref=f2e1011]
+                      - cell "✅" [ref=f2e1012]
+                - paragraph [ref=f2e1013]:
+                  - text: Headless and headed execution on all platforms.
+                  - superscript [ref=f2e1014]: "1"
+                  - text: Uses
+                  - link "Chrome for Testing" [ref=f2e1015] [cursor=pointer]:
+                    - /url: https://developer.chrome.com/blog/chrome-for-testing
+                  - text: by default.
+                - generic [ref=f2e1016]:
+                  - heading "Other Languages" [level=2] [ref=f2e1017]
+                  - 'link "Permalink: Other Languages" [ref=f2e1018] [cursor=pointer]':
+                    - /url: "#other-languages"
+                - paragraph [ref=f2e1021]:
+                  - text: Playwright is also available for
+                  - link "Python" [ref=f2e1022] [cursor=pointer]:
+                    - /url: https://playwright.dev/python/docs/intro
+                  - text: ","
+                  - link ".NET" [ref=f2e1023] [cursor=pointer]:
+                    - /url: https://playwright.dev/dotnet/docs/intro
+                  - text: ", and"
+                  - link "Java" [ref=f2e1024] [cursor=pointer]:
+                    - /url: https://playwright.dev/java/docs/intro
+                  - text: .
+                - generic [ref=f2e1025]:
+                  - heading "Resources" [level=2] [ref=f2e1026]
+                  - 'link "Permalink: Resources" [ref=f2e1027] [cursor=pointer]':
+                    - /url: "#resources"
+                - list [ref=f2e1030]:
+                  - listitem [ref=f2e1031]:
+                    - link "Documentation" [ref=f2e1032] [cursor=pointer]:
+                      - /url: https://playwright.dev
+                  - listitem [ref=f2e1033]:
+                    - link "API reference" [ref=f2e1034] [cursor=pointer]:
+                      - /url: https://playwright.dev/docs/api/class-playwright
+                  - listitem [ref=f2e1035]:
+                    - link "MCP server" [ref=f2e1036] [cursor=pointer]:
+                      - /url: https://github.com/microsoft/playwright-mcp
+                  - listitem [ref=f2e1037]:
+                    - link "CLI for coding agents" [ref=f2e1038] [cursor=pointer]:
+                      - /url: https://github.com/microsoft/playwright-cli
+                  - listitem [ref=f2e1039]:
+                    - link "VS Code extension" [ref=f2e1040] [cursor=pointer]:
+                      - /url: https://github.com/microsoft/playwright-vscode
+                  - listitem [ref=f2e1041]:
+                    - link "Contribution guide" [ref=f2e1042] [cursor=pointer]:
+                      - /url: /microsoft/playwright/blob/main/CONTRIBUTING.md
+                  - listitem [ref=f2e1043]:
+                    - link "Changelog" [ref=f2e1044] [cursor=pointer]:
+                      - /url: https://github.com/microsoft/playwright/releases
+                  - listitem [ref=f2e1045]:
+                    - link "Discord" [ref=f2e1046] [cursor=pointer]:
+                      - /url: https://aka.ms/playwright/discord
+        - generic [ref=f2e1049]:
+          - generic [ref=f2e1050]:
+            - heading "About" [level=2] [ref=f2e1051]
+            - paragraph [ref=f2e1052]: Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API.
+            - generic "https://playwright.dev" [ref=f2e1056]:
+              - link "playwright.dev" [ref=f2e1057] [cursor=pointer]:
+                - /url: https://playwright.dev
+            - heading "Topics" [level=3] [ref=f2e1058]
+            - generic [ref=f2e1059]:
+              - link "automation" [ref=f2e1060] [cursor=pointer]:
+                - /url: /topics/automation
+              - link "chrome" [ref=f2e1061] [cursor=pointer]:
+                - /url: /topics/chrome
+              - link "chromium" [ref=f2e1062] [cursor=pointer]:
+                - /url: /topics/chromium
+              - link "e2e-testing" [ref=f2e1063] [cursor=pointer]:
+                - /url: /topics/e2e-testing
+              - link "electron" [ref=f2e1064] [cursor=pointer]:
+                - /url: /topics/electron
+              - link "end-to-end-testing" [ref=f2e1065] [cursor=pointer]:
+                - /url: /topics/end-to-end-testing
+              - link "firefox" [ref=f2e1066] [cursor=pointer]:
+                - /url: /topics/firefox
+              - link "javascript" [ref=f2e1067] [cursor=pointer]:
+                - /url: /topics/javascript
+              - link "playwright" [ref=f2e1068] [cursor=pointer]:
+                - /url: /topics/playwright
+              - link "test" [ref=f2e1069] [cursor=pointer]:
+                - /url: /topics/test
+              - link "test-automation" [ref=f2e1070] [cursor=pointer]:
+                - /url: /topics/test-automation
+              - link "testing" [ref=f2e1071] [cursor=pointer]:
+                - /url: /topics/testing
+              - link "testing-tools" [ref=f2e1072] [cursor=pointer]:
+                - /url: /topics/testing-tools
+              - link "web" [ref=f2e1073] [cursor=pointer]:
+                - /url: /topics/web
+              - link "webkit" [ref=f2e1074] [cursor=pointer]:
+                - /url: /topics/webkit
+            - heading "Resources" [level=3] [ref=f2e1075]
+            - link "Readme" [ref=f2e1077] [cursor=pointer]:
+              - /url: "#readme-ov-file"
+            - link "Apache-2.0 license" [ref=f2e1081] [cursor=pointer]:
+              - /url: "#Apache-2.0-1-ov-file"
+            - heading "Code of conduct" [level=3] [ref=f2e1084]
+            - link "Code of conduct" [ref=f2e1086] [cursor=pointer]:
+              - /url: /microsoft/playwright#coc-ov-file
+            - heading "Contributing" [level=3] [ref=f2e1089]
+            - link "Contributing" [ref=f2e1091] [cursor=pointer]:
+              - /url: "#contributing-ov-file"
+            - heading "Security policy" [level=3] [ref=f2e1094]
+            - link "Security policy" [ref=f2e1096] [cursor=pointer]:
+              - /url: "#security-ov-file"
+            - generic [ref=f2e1099]:
+              - generic [ref=f2e1100]:
+                - link "Activity" [ref=f2e1102] [cursor=pointer]:
+                  - /url: /microsoft/playwright/activity
+                - link "Custom properties" [ref=f2e1106] [cursor=pointer]:
+                  - /url: /microsoft/playwright/custom-properties
+              - generic [ref=f2e1109]:
+                - heading "Stars" [level=3] [ref=f2e1110]
+                - generic [ref=f2e1112]:
+                  - strong [ref=f2e1115]: 102.0k
+                  - text: stars
+                - heading "Watchers" [level=3] [ref=f2e1116]
+                - generic [ref=f2e1118]:
+                  - strong [ref=f2e1121]: "655"
+                  - text: watching
+                - heading "Forks" [level=3] [ref=f2e1122]
+                - link [ref=f2e1124] [cursor=pointer]:
+                  - /url: /microsoft/playwright/forks
+                  - strong [ref=f2e1128]: 7.1k
+                  - text: forks
+            - link "Report repository" [ref=f2e1130] [cursor=pointer]:
+              - /url: /contact/report-content?content_url=https%3A%2F%2Fgithub.com%2Fmicrosoft%2Fplaywright&report=microsoft+%28user%29
+          - heading "Releases" [level=2] [ref=f2e1132]
+          - heading "Used by" [level=2] [ref=f2e1136]
+          - heading "Contributors" [level=2] [ref=f2e1139]
+          - heading "Languages" [level=2] [ref=f2e1142]
+  - contentinfo [ref=f2e1145]:
+    - heading "Footer" [level=2] [ref=f2e1146]
+    - generic [ref=f2e1147]:
+      - generic [ref=f2e1148]:
+        - link "GitHub Homepage" [ref=f2e1149] [cursor=pointer]:
+          - /url: https://github.com
+        - generic [ref=f2e1152]: © 2026 GitHub, Inc.
+      - navigation "Footer" [ref=f2e1153]:
+        - heading "Footer navigation" [level=3] [ref=f2e1154]
+        - list "Footer navigation" [ref=f2e1155]:
+          - listitem [ref=f2e1156]:
+            - link "Terms" [ref=f2e1157] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/github-terms/github-terms-of-service
+          - listitem [ref=f2e1158]:
+            - link "Privacy" [ref=f2e1159] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/privacy-policies/github-privacy-statement
+          - listitem [ref=f2e1160]:
+            - link "Security" [ref=f2e1161] [cursor=pointer]:
+              - /url: https://github.com/security
+          - listitem [ref=f2e1162]:
+            - link "Status" [ref=f2e1163] [cursor=pointer]:
+              - /url: https://www.githubstatus.com/
+          - listitem [ref=f2e1164]:
+            - link "Community" [ref=f2e1165] [cursor=pointer]:
+              - /url: https://github.community/
+          - listitem [ref=f2e1166]:
+            - link "Docs" [ref=f2e1167] [cursor=pointer]:
+              - /url: https://docs.github.com/
+          - listitem [ref=f2e1168]:
+            - link "Contact" [ref=f2e1169] [cursor=pointer]:
+              - /url: https://support.github.com?tags=dotcom-footer
+          - listitem [ref=f2e1170]:
+            - button "Manage cookies" [ref=f2e1172] [cursor=pointer]
+          - listitem [ref=f2e1173]:
+            - button "Do not share my personal information" [ref=f2e1175] [cursor=pointer]

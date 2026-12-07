@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { assertSetuMailAddress, expectSetuMailInboxAddress, parseVerificationCode } from '../utils/setuMail';
+import { assertSetuMailAddress, expectSetuMailInboxAddress, parseVerificationCode, uniqueSetuMailAddress } from '../utils/setuMail';
 
 test('accepts a SetuMail inbox only when its displayed address matches', async ({ page }) => {
   await page.setContent('<div>Email: inbox@example.test</div>');
@@ -26,4 +26,13 @@ test('allows only SetuMail inbox addresses', () => {
   expect(() => assertSetuMailAddress('qa@setumail.com')).not.toThrow();
   expect(() => assertSetuMailAddress('qa@example.com'))
     .toThrow('Only @setumail.com email addresses are allowed.');
+});
+
+test('generates unique Kiran addresses on the SetuMail domain', () => {
+  const first = uniqueSetuMailAddress();
+  const second = uniqueSetuMailAddress();
+
+  expect(first).toMatch(/^kiran\d+@setumail\.com$/);
+  expect(() => assertSetuMailAddress(first)).not.toThrow();
+  expect(second).not.toBe(first);
 });

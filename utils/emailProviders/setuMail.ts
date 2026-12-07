@@ -14,6 +14,7 @@ export class SetuMailEmailProvider implements EmailProvider {
 
   async readVerificationCode(inbox: EmailInbox, submittedAt: number): Promise<VerificationEmail> {
     const page = this.requireInboxPage(inbox);
+    await page.bringToFront();
     await returnToMessages(page);
     const deliveryMs = await openMessage(page, /Verify your email/i, submittedAt);
 

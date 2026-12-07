@@ -1,3 +1,4 @@
+import { randomInt } from 'node:crypto';
 import { expect, type BrowserContext, type Page } from '@playwright/test';
 
 export interface SetuMailInbox {
@@ -26,21 +27,17 @@ export async function expectSetuMailInboxAddress(page: Page, email: string): Pro
   }
 }
 
+/**
+ * SetuMail's "Generate New Address" button can return other domains (e.g. patrabox.com),
+ * so build a unique @setumail.com address ourselves and open its inbox directly.
+ */
 export async function generateFreshSetuMailInbox(context: BrowserContext): Promise<SetuMailInbox> {
-  const page = await context.newPage();
-  await page.goto('https://setumail.com/');
-  await page.getByRole('button', { name: 'Generate New Address' }).click();
-  await page.waitForURL(/https:\/\/setumail\.com\/inbox\?address=/);
+  return openSetuMailInbox(context, uniqueSetuMailAddress());
+}
 
-  const email = new URL(page.url()).searchParams.get('address');
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    throw new Error('SetuMail did not return a valid generated email address.');
-  }
-  assertSetuMailAddress(email);
-  await expectSetuMailInboxAddress(page, email);
-  await expect(page.getByRole('button', { name: 'Refresh', exact: true })).toBeVisible();
-
-  return { page, email };
+export function uniqueSetuMailAddress(): string {
+  const suffix = randomInt(1_000, 10_000);
+  return `kiran${Date.now()}${suffix}@setumail.com`;
 }
 
 export async function openSetuMailInbox(context: BrowserContext, email: string): Promise<SetuMailInbox> {
@@ -78,6 +75,7 @@ export async function activateFromSetuMail(
   page: Page,
   email: string,
 ): Promise<void> {
+  await page.bringToFront();
   await returnToMessages(page);
   await openMessage(page, /Welcome to RPost!/i);
 
@@ -99,16 +97,41 @@ export async function activateFromSetuMail(
     throw new Error(`Unexpected activation link host. Expected HTTPS on ${allowedHost}.`);
   }
 
-  if (await activationLink.getAttribute('target') === '_blank') {
-    const activationPagePromise = context.waitForEvent('page', { timeout: 180_000 });
+  let openedPage: Page | undefined;
+  const onPage = (newPage: Page) => { openedPage = newPage; };
+  context.on('page', onPage);
+  try {
     await activationLink.click();
-    const activationPage = await activationPagePromise;
-    await activationPage.bringToFront();
-    await expectActivationResult(activationPage);
-  } else {
-    await activationLink.click();
-    await expectActivationResult(page);
+    await confirmRiskyLinkWarning(page, href);
+    const activatedHere = page.getByRole('heading', { name: 'User activated successfully', exact: true });
+    await expect.poll(
+      async () => Boolean(openedPage)
+        || (await activatedHere.isVisible())
+        || /\/login(?:[/?#]|$)/i.test(page.url()),
+      { timeout: 180_000, intervals: [250, 500, 1_000] },
+    ).toBe(true);
+  } finally {
+    context.off('page', onPage);
   }
+
+  const activationPage = openedPage ?? page;
+  await activationPage.bringToFront();
+  await expectActivationResult(activationPage);
+}
+
+/**
+ * SetuMail shows a "This link looks risky" dialog for QA emails that fail its sender check.
+ * Approved for QA testing: continue only when the dialog shows the exact, already host-verified activation link.
+ */
+async function confirmRiskyLinkWarning(page: Page, expectedHref: string): Promise<void> {
+  const warning = page.getByText('This link looks risky', { exact: true });
+  try {
+    await warning.waitFor({ state: 'visible', timeout: 15_000 });
+  } catch {
+    return;
+  }
+  await expect(page.getByText(expectedHref, { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Open anyway', exact: true }).click();
 }
 
 export function parseVerificationCode(messageBody: string): string {
