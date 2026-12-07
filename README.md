@@ -29,7 +29,7 @@ Set `E2E_STOP_AFTER_ACTIVATION=true` to stop the full-lifecycle test after email
 
 ### Email providers and delivery metrics
 
-`E2E_EMAIL_PROVIDER` accepts `setumail` or `mailinator`. SetuMail can generate a new inbox or open `E2E_SIGNUP_EMAIL`. Mailinator does not generate an inbox: supply `E2E_SIGNUP_EMAIL` using a domain configured for your account, and set `MAILINATOR_API_TOKEN`. Its documented API can list messages and fetch their bodies. API access requires a Mailinator team subscription/token; use a private domain for QA because public `@mailinator.com` inbox contents are readable by anyone. The Mailinator adapter has API-response tests using a mocked service, but a live connection was not exercised because no Mailinator token/domain is configured in this workspace. See Mailinator’s [API overview](https://www.mailinator.com/documentation/docs/api/) and [Playwright integration guide](https://www.mailinator.com/documentation/docs/test-automation/playwright/).
+Only the SetuMail provider is accepted. `E2E_EMAIL_PROVIDER` must be `setumail`, and `E2E_SIGNUP_EMAIL` must use the `@setumail.com` domain. SetuMail can generate a new inbox or open the configured existing inbox.
 
 Gmail is also automatable through the official Gmail API, but it requires a Google Cloud project, Gmail API enablement, OAuth client setup, and user authorization for a read-only scope. This repository does not include Gmail OAuth credentials or a Gmail adapter. See Google's [Gmail API quickstart](https://developers.google.com/workspace/gmail/api/quickstart/nodejs) and [message listing guide](https://developers.google.com/workspace/gmail/api/guides/list-messages).
 

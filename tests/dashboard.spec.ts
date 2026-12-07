@@ -1,4 +1,5 @@
 import { test, expect } from '../fixtures/test';
+import { assertSetuMailAddress } from '../utils/setuMail';
 
 const dashboardUrl = process.env.PORTAL_DASHBOARD_URL;
 const storageState = process.env.PORTAL_STORAGE_STATE;
@@ -70,6 +71,7 @@ test.describe('RPortal existing account dashboard', () => {
       process.env.RUN_LIVE_WORKFLOW !== 'true' || !accountEmail || !accountPassword,
       'Requires live workflow mode and existing QA account credentials.',
     );
+    assertSetuMailAddress(accountEmail!);
     test.setTimeout(2 * 60 * 1000);
 
     const baseUrl = process.env.BASE_URL ?? 'https://beta.registeredemail.com';

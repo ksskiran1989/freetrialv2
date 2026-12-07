@@ -50,6 +50,15 @@ async function main() {
   if (process.env.E2E_BILLING_PERIOD !== 'Monthly' && process.env.E2E_BILLING_PERIOD !== 'Annually') {
     throw new Error('Set E2E_BILLING_PERIOD to Monthly or Annually in .env.qa.local.');
   }
+  if ((process.env.E2E_EMAIL_PROVIDER ?? 'setumail').trim().toLowerCase() !== 'setumail') {
+    throw new Error('Only SetuMail (@setumail.com) email addresses are allowed.');
+  }
+  if (process.env.E2E_SIGNUP_EMAIL) {
+    const signupEmail = process.env.E2E_SIGNUP_EMAIL.trim();
+    if (!/^([^@\s]+)@setumail\.com$/i.test(signupEmail)) {
+      throw new Error('E2E_SIGNUP_EMAIL must use the @setumail.com domain.');
+    }
+  }
 
   let selectedPlans;
   if (selectAll) {

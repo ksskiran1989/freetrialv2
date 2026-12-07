@@ -1,4 +1,3 @@
-import { MailinatorEmailProvider } from './mailinator';
 import { SetuMailEmailProvider } from './setuMail';
 import type { EmailProvider } from './types';
 
@@ -8,9 +7,7 @@ export function createEmailProvider(name = process.env.E2E_EMAIL_PROVIDER ?? 'se
   switch (name.trim().toLowerCase()) {
     case 'setumail':
       return new SetuMailEmailProvider();
-    case 'mailinator':
-      return new MailinatorEmailProvider();
     default:
-      throw new Error(`Unsupported E2E_EMAIL_PROVIDER "${name}". Choose SetuMail or Mailinator.`);
+      throw new Error(`Unsupported E2E_EMAIL_PROVIDER "${name}". Only SetuMail (@setumail.com) is allowed.`);
   }
 }

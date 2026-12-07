@@ -7,6 +7,16 @@ export interface SetuMailInbox {
 
 const inboxPollTimeout = Number(process.env.E2E_EMAIL_DELIVERY_TIMEOUT_MS ?? 15 * 60 * 1000);
 
+export function assertSetuMailAddress(email: string): void {
+  const match = /^([^@\s]+)@([^\s]+)$/i.exec(email.trim());
+  if (!match) {
+    throw new Error('E2E_SIGNUP_EMAIL must be a valid email address.');
+  }
+  if (match[2].toLowerCase() !== 'setumail.com') {
+    throw new Error('Only @setumail.com email addresses are allowed.');
+  }
+}
+
 export async function expectSetuMailInboxAddress(page: Page, email: string): Promise<void> {
   const addressLabel = page.getByText(/^Email:\s*/).first();
   await expect(addressLabel).toBeVisible({ timeout: 30_000 });
@@ -26,6 +36,7 @@ export async function generateFreshSetuMailInbox(context: BrowserContext): Promi
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     throw new Error('SetuMail did not return a valid generated email address.');
   }
+  assertSetuMailAddress(email);
   await expectSetuMailInboxAddress(page, email);
   await expect(page.getByRole('button', { name: 'Refresh', exact: true })).toBeVisible();
 
@@ -33,9 +44,7 @@ export async function generateFreshSetuMailInbox(context: BrowserContext): Promi
 }
 
 export async function openSetuMailInbox(context: BrowserContext, email: string): Promise<SetuMailInbox> {
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    throw new Error('E2E_SIGNUP_EMAIL must be a valid email address.');
-  }
+  assertSetuMailAddress(email);
 
   const page = await context.newPage();
   const inboxUrl = new URL('/inbox', 'https://setumail.com/');

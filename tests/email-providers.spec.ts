@@ -4,9 +4,10 @@ import { extractMailinatorActivationUrl, MailinatorEmailProvider, parseMailinato
 import { EmailCapturePage } from '../pages/emailCapturePage';
 
 test.describe('Email provider adapters', () => {
-  test('selects SetuMail by default and supports explicit Mailinator selection', () => {
+  test('selects SetuMail by default and rejects non-SetuMail providers', () => {
     expect(createEmailProvider('setumail').name).toBe('SetuMail');
-    expect(createEmailProvider('mailinator').name).toBe('Mailinator');
+    expect(() => createEmailProvider('mailinator'))
+      .toThrow('Only SetuMail (@setumail.com) is allowed.');
   });
 
   test('uses the public Mailinator API domain for public inboxes', () => {

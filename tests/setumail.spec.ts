@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { expectSetuMailInboxAddress, parseVerificationCode } from '../utils/setuMail';
+import { assertSetuMailAddress, expectSetuMailInboxAddress, parseVerificationCode } from '../utils/setuMail';
 
 test('accepts a SetuMail inbox only when its displayed address matches', async ({ page }) => {
   await page.setContent('<div>Email: inbox@example.test</div>');
@@ -20,4 +20,10 @@ test('fails explicitly when a SetuMail message has no verification code', () => 
   expect(() => parseVerificationCode('Your email address has been verified.')).toThrow(
     'Could not find a 4-digit verification code in the SetuMail message.',
   );
+});
+
+test('allows only SetuMail inbox addresses', () => {
+  expect(() => assertSetuMailAddress('qa@setumail.com')).not.toThrow();
+  expect(() => assertSetuMailAddress('qa@example.com'))
+    .toThrow('Only @setumail.com email addresses are allowed.');
 });
