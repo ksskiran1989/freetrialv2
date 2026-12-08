@@ -40,7 +40,7 @@ function randomBillingDetails(): CompanyBillingDetails {
 
   return {
     firstName: 'Kiran',
-    lastName: `${choose(surnames)}${uniqueSuffix}`,
+    lastName: `${choose(surnames)}`,
     phone: randomInt(2_000_000_000, 10_000_000_000).toString(),
     companyName: `QA ${choose(companyNames)} ${uniqueSuffix}`,
     companyAddress: `${randomInt(10, 10_000)} ${choose(streets)} ${choose(streetTypes)}`,

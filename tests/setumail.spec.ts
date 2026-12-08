@@ -28,11 +28,8 @@ test('allows only SetuMail inbox addresses', () => {
     .toThrow('Only @setumail.com email addresses are allowed.');
 });
 
-test('generates unique Kiran addresses on the SetuMail domain', () => {
-  const first = uniqueSetuMailAddress();
-  const second = uniqueSetuMailAddress();
-
-  expect(first).toMatch(/^kiran\d+@setumail\.com$/);
-  expect(() => assertSetuMailAddress(first)).not.toThrow();
-  expect(second).not.toBe(first);
+test('builds the Kiran address from the current DDMMHHmmss on the SetuMail domain', () => {
+  expect(uniqueSetuMailAddress(new Date(2026, 11, 8, 20, 46, 52))).toBe('kiran0812204652@setumail.com');
+  expect(uniqueSetuMailAddress(new Date(2026, 0, 3, 7, 5, 9))).toBe('kiran0301070509@setumail.com');
+  expect(() => assertSetuMailAddress(uniqueSetuMailAddress())).not.toThrow();
 });

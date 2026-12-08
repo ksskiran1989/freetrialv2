@@ -1,4 +1,3 @@
-import { randomInt } from 'node:crypto';
 import { expect, type BrowserContext, type Page } from '@playwright/test';
 
 export interface SetuMailInbox {
@@ -35,9 +34,12 @@ export async function generateFreshSetuMailInbox(context: BrowserContext): Promi
   return openSetuMailInbox(context, uniqueSetuMailAddress());
 }
 
-export function uniqueSetuMailAddress(): string {
-  const suffix = randomInt(1_000, 10_000);
-  return `kiran${Date.now()}${suffix}@setumail.com`;
+/** `kiran` + local DDMMHHmmss, e.g. kiran0812204652@setumail.com on 8 Dec at 20:46:52. */
+export function uniqueSetuMailAddress(now = new Date()): string {
+  const pad = (value: number) => String(value).padStart(2, '0');
+  const date = `${pad(now.getDate())}${pad(now.getMonth() + 1)}`;
+  const time = `${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+  return `kiran${date}${time}@setumail.com`;
 }
 
 export async function openSetuMailInbox(context: BrowserContext, email: string): Promise<SetuMailInbox> {

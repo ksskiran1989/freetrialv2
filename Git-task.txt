@@ -1,0 +1,28 @@
+You are helping me with a Playwright + TypeScript test project.
+Use playwright mcp to explore the real website before writing any code.
+Context: There are no existing tests yet. Follow the project rules file (copilot-instructions.md / CLAUDE.md / .cursor/rules) for style.
+Application: https://github.com (no login)
+Scenario: "Search, filter, and open a repository on GitHub"
+Steps:
+1. Open https://github.com/
+2. Use the site search to search for "playwright".
+3. On the results page, make sure the results show repositories.
+4. Filter the results by language "TypeScript".
+5. Sort the results by "Most stars".
+6. Open the repository "microsoft/playwright" from the results.
+7. On the repository page, open the "Issues" tab.
+Expected results:
+- After step 2: the URL contains "search" and "q=playwright".
+- After step 4: the URL or the active filter shows TypeScript.
+- After step 6: the URL is https://github.com/microsoft/playwright and the repository name heading is visible.
+- After step 7: the URL contains "/issues" and the Issues tab is selected.
+
+Work in phases and stop after each one for my OK:
+Phase 1 - Explore: perform all steps with playwright mcp. Report each page's URL and the locators (role + name) you used.
+Phase 2 - Generate: create tests/test1.spec.ts using ONLY the observed locators.
+Phase 3 - Run: run it in headed mode. If it fails, explain the root cause before fixing.
+
+Rules (task-specific; general rules are in the project rules file):
+- Do not invent locators, labels or URLs. If something is unclear, ask me.
+- Do not assert star counts, issue counts or result positions (they change).
+- Do not log in, star, fork or create anything on GitHub.
