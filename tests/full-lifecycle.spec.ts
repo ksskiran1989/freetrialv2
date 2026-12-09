@@ -227,6 +227,13 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
     await expect(page).toHaveURL(/\/free-trial\/password/, { timeout: 12 * 60 * 1000 });
   });
 
+  if (process.env.E2E_STOP_AT_PASSWORD === 'true') {
+    await expect(page).toHaveURL(/\/free-trial\/password/);
+    testInfo.annotations.push({ type: 'workflow-outcome', description: 'Stopped at password creation page; no password created.' });
+    console.info('Stopping at the password creation page as requested; no password was created.');
+    return;
+  }
+
   await test.step('Create password and activate from the SetuMail message', async () => {
     if (process.env.E2E_STOP_AFTER_ACTIVATION === 'true') {
       console.info('Create the account password manually to continue activation.');

@@ -1,0 +1,11 @@
+recorded_at,email,status,outcome,plans,billing_period,test
+2026-12-09T13:42:10.872Z,kiran0912191023@setumail.com,PASSED,,RMail Standard; RSign Standard; RDocs Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification"
+2026-12-09T13:43:40.317Z,kiran0912191213@setumail.com,PASSED,,RMail Standard; RSign Standard; RDocs Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification"
+2026-12-09T13:45:37.838Z,kiran0912191342@setumail.com,FAILED,,RMail Standard; RSign Standard; RDocs Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification"
+2026-12-09T13:47:07.532Z,kiran0912191539@setumail.com,PASSED,,RMail Standard; RSign Standard; RDocs Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification"
+2026-12-09T13:48:43.470Z,kiran0912191710@setumail.com,PASSED,,RMail Standard; RSign Standard; RDocs Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification"
+2026-12-09T14:01:33.888Z,kiran0912191846@setumail.com,FAILED,,RMail Standard; RSign Standard; RDocs Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification"
+2026-12-09T14:06:26.907Z,kiran0912193440@setumail.com,PASSED,,RSign Standard; RDocs Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification"
+2026-12-09T14:07:58.819Z,kiran0912193629@setumail.com,PASSED,,RSign Standard; RDocs Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification"
+2026-12-09T14:09:39.546Z,kiran0912193802@setumail.com,PASSED,,RSign Standard; RDocs Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification"
+2026-12-09T14:11:13.521Z,kiran0912193944@setumail.com,PASSED,,RSign Standard; RDocs Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification"

@@ -16,12 +16,14 @@ export interface CompanyBillingDetails {
 export class BillingDetailsPage {
   readonly heading: Locator;
   readonly countrySelect: Locator;
+  readonly postalCodeInput: Locator;
   readonly termsCheckbox: Locator;
   readonly proceedButton: Locator;
 
   constructor(private readonly page: Page) {
     this.heading = page.getByRole('heading', { name: 'Billing Details' });
     this.countrySelect = page.getByRole('combobox').nth(0);
+    this.postalCodeInput = page.getByPlaceholder('ZIP / Postal code *', { exact: true }).filter({ visible: true });
     this.termsCheckbox = page.getByRole('checkbox', { name: /I agree and accept the Terms of Use/ });
     this.proceedButton = page.getByRole('button', { name: 'Proceed to Billing' });
   }
@@ -91,7 +93,7 @@ export class BillingDetailsPage {
       throw new Error('Billing state field is not available.');
     }
     await this.page.getByPlaceholder('City *', { exact: true }).filter({ visible: true }).fill(details.city);
-    await this.page.getByPlaceholder('ZIP / Postal code *', { exact: true }).filter({ visible: true }).fill(details.postalCode);
+    await this.postalCodeInput.fill(details.postalCode);
   }
 
   async acceptRecurringBillingTerms(): Promise<void> {

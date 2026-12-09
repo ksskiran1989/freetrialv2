@@ -1,4 +1,22 @@
+import { appendFileSync, existsSync } from 'node:fs';
+import path from 'node:path';
 import type { FullConfig, FullResult, Reporter, Suite, TestCase, TestResult } from '@playwright/test/reporter';
+
+const ACCOUNTS_FILE = path.resolve(__dirname, '..', 'created-accounts.csv');
+
+function csvCell(value: string): string {
+  return /[",\n]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value;
+}
+
+function parsePlans(raw: string | undefined): string {
+  if (!raw) return '';
+  try {
+    const parsed = JSON.parse(raw) as Array<{ product: string; plan: string }>;
+    return parsed.map(({ product, plan }) => `${product} ${plan}`).join('; ');
+  } catch {
+    return '';
+  }
+}
 
 export default class WorkflowSummaryReporter implements Reporter {
   private suite?: Suite;
@@ -7,6 +25,24 @@ export default class WorkflowSummaryReporter implements Reporter {
   onBegin(_config: FullConfig, suite: Suite): void {
     this.suite = suite;
     this.startedAt = Date.now();
+  }
+
+  /** Appends one row per signup email to created-accounts.csv as soon as each test finishes. */
+  onTestEnd(test: TestCase, result: TestResult): void {
+    const annotations = [...test.annotations, ...(result.annotations ?? [])];
+    const find = (name: string) => annotations.find((entry) => entry.type === name)?.description;
+    const email = find('workflow-email');
+    if (!email || result.status === 'skipped') {
+      return;
+    }
+    const outcome = find('workflow-outcome') ?? '';
+    const status = outcome.startsWith('Existing account') ? 'EXISTING ACCOUNT' : result.status.toUpperCase();
+    const plans = parsePlans(process.env.E2E_SELECTED_PLAN_COMBINATIONS);
+    const row = [new Date().toISOString(), email, status, outcome, plans, process.env.E2E_BILLING_PERIOD ?? '', test.title];
+    if (!existsSync(ACCOUNTS_FILE)) {
+      appendFileSync(ACCOUNTS_FILE, 'recorded_at,email,status,outcome,plans,billing_period,test\n');
+    }
+    appendFileSync(ACCOUNTS_FILE, `${row.map(csvCell).join(',')}\n`);
   }
 
   onEnd(result: FullResult): void {
