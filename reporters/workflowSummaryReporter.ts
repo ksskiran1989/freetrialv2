@@ -39,10 +39,22 @@ export default class WorkflowSummaryReporter implements Reporter {
     const status = outcome.startsWith('Existing account') ? 'EXISTING ACCOUNT' : result.status.toUpperCase();
     const plans = parsePlans(process.env.E2E_SELECTED_PLAN_COMBINATIONS);
     const row = [new Date().toISOString(), email, status, outcome, plans, process.env.E2E_BILLING_PERIOD ?? '', test.title];
-    if (!existsSync(ACCOUNTS_FILE)) {
-      appendFileSync(ACCOUNTS_FILE, 'recorded_at,email,status,outcome,plans,billing_period,test\n');
+    const line = `${row.map(csvCell).join(',')}\n`;
+    try {
+      if (!existsSync(ACCOUNTS_FILE)) {
+        appendFileSync(ACCOUNTS_FILE, 'recorded_at,email,status,outcome,plans,billing_period,test\n');
+      }
+      appendFileSync(ACCOUNTS_FILE, line);
+    } catch (error) {
+      // e.g. EBUSY when the CSV is open in Excel: keep the row in a side file and print it so it is never lost.
+      const fallback = ACCOUNTS_FILE.replace(/\.csv$/, '.pending.csv');
+      try {
+        appendFileSync(fallback, line);
+      } catch {
+        // ignore; the row is printed below
+      }
+      console.warn(`Could not write ${path.basename(ACCOUNTS_FILE)} (${(error as Error).message}). Row saved to ${path.basename(fallback)}: ${line.trim()}`);
     }
-    appendFileSync(ACCOUNTS_FILE, `${row.map(csvCell).join(',')}\n`);
   }
 
   onEnd(result: FullResult): void {

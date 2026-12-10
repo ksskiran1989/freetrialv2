@@ -87,8 +87,11 @@ export class PortalDashboardPage {
   }
 
   async openBilling(): Promise<void> {
-    await this.billingMenuItem.click();
-    await expect(this.page).toHaveURL(/\/Billing\/Dashboard$/);
+    // Right after sign-in the menu can ignore the first click while the dashboard finishes initializing.
+    await expect(async () => {
+      await this.billingMenuItem.click();
+      await expect(this.page).toHaveURL(/\/Billing\/Dashboard$/, { timeout: 5_000 });
+    }).toPass({ timeout: 30_000 });
   }
 
   private async selectRandomDropdownValues(scope: Locator): Promise<void> {

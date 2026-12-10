@@ -216,6 +216,13 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
 
   await test.step('Generate a new test card and add it', async () => {
     await pages.payment.expectVisible();
+    if (process.env.E2E_MANUAL_CARD === 'true') {
+      await page.bringToFront();
+      testInfo.annotations.push({ type: 'workflow-card', description: 'Card entered manually.' });
+      console.info('Paused at Add Card: enter the card details, click Add Card, then click "Start Using" yourself. The workflow continues on the password page (waits up to 30 minutes).');
+      await expect(page).toHaveURL(/\/free-trial\/password/, { timeout: 30 * 60 * 1000 });
+      return;
+    }
     const generator = await NeaPayCardGeneratorPage.open(page.context());
     const card = await generator.generateFreshCard().finally(() => generator.close());
     await page.bringToFront();
