@@ -27,6 +27,8 @@ This opens headed, maximized Microsoft Edge through Playwright's Chromium projec
 
 Set `E2E_STOP_AFTER_ACTIVATION=true` to stop the full-lifecycle test after email activation without signing in to the dashboard. In this mode, the workflow pauses for you to accept the recurring-billing terms and create the account password; if the browser displays an unsafe-link warning, inspect and handle it manually. Set `E2E_SIGNUP_EMAIL` to supply a specific inbox address instead of generating one. Retrying an email with a pending registration may be rejected or duplicate prior setup.
 
+To run the full workflow on a schedule without your PC (Jenkins on an always-on Linux machine), see [docs/jenkins.md](docs/jenkins.md).
+
 ### Email providers and delivery metrics
 
 Only the SetuMail provider is accepted. `E2E_EMAIL_PROVIDER` must be `setumail`, and `E2E_SIGNUP_EMAIL` must use the `@setumail.com` domain. SetuMail can generate a new inbox or open the configured existing inbox.
