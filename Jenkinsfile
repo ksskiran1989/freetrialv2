@@ -1,17 +1,11 @@
 // Scheduled RPost Free Trial V2 full-lifecycle run (QA).
-// Runs tests/full-lifecycle.spec.ts unattended in the official Playwright Linux image.
+// Runs tests/full-lifecycle.spec.ts unattended on a Windows Jenkins node with installed Microsoft Edge.
 // Each build CREATES real QA accounts, saves a generated test card and accepts recurring billing.
 // Setup: docs/jenkins.md
 
 pipeline {
-  agent {
-    docker {
-      // Keep the tag in step with @playwright/test in package-lock.json.
-      image 'mcr.microsoft.com/playwright:v1.65.1-noble'
-      // --ipc=host: Chromium needs shared memory. HOME: the container user has no home dir for npm's cache.
-      args '--ipc=host -e HOME=/tmp'
-    }
-  }
+  // The Windows machine running Jenkins (needs Node.js, Git and Microsoft Edge).
+  agent any
 
   triggers {
     // Daily at 06:00 IST. Scheduled builds use the parameter defaults below.
@@ -40,8 +34,11 @@ pipeline {
     RUN_LIVE_WORKFLOW = 'true'
     QA_PAYMENT_TEST_MODE = 'true'
     ACCEPT_RECURRING_TERMS = 'true'
-    PLAYWRIGHT_MAXIMIZE = 'true'
     E2E_EMAIL_PROVIDER = 'setumail'
+    // Installed Edge: Windows Application Control may block Playwright's bundled Chromium.
+    PLAYWRIGHT_CHROMIUM_CHANNEL = 'msedge'
+    // The Jenkins service has no real screen to maximize to, so use the fixed desktop viewport.
+    PLAYWRIGHT_MAXIMIZE = 'false'
     // Password for the created accounts, from Jenkins credentials (Secret text).
     E2E_PASSWORD = credentials('freetrial-e2e-password')
   }
@@ -59,13 +56,13 @@ pipeline {
 
     stage('Install') {
       steps {
-        sh 'npm ci'
+        bat 'npm ci'
       }
     }
 
     stage('Typecheck') {
       steps {
-        sh 'npm run typecheck'
+        bat 'npm run typecheck'
       }
     }
 
@@ -78,11 +75,7 @@ pipeline {
             "E2E_BILLING_PERIOD=${params.BILLING_PERIOD}",
             "ACCOUNT_COUNT=${params.ACCOUNT_COUNT}",
           ]) {
-            // RUN_LIVE_WORKFLOW makes the browser headed, so give it a virtual 1080p display.
-            sh '''
-              xvfb-run -a -s "-screen 0 1920x1080x24" \
-                npx playwright test tests/full-lifecycle.spec.ts --project=chromium --repeat-each="$ACCOUNT_COUNT"
-            '''
+            bat 'npx playwright test tests/full-lifecycle.spec.ts --project=chromium --repeat-each=%ACCOUNT_COUNT%'
           }
         }
       }
