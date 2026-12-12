@@ -37,7 +37,9 @@ pipeline {
     E2E_EMAIL_PROVIDER = 'setumail'
     // Installed Edge: Windows Application Control may block Playwright's bundled Chromium.
     PLAYWRIGHT_CHROMIUM_CHANNEL = 'msedge'
-    // The Jenkins service has no real screen to maximize to, so use the fixed desktop viewport.
+    // The Jenkins service (Local System, no desktop) can't open a visible Edge window: Edge exits with code 1002.
+    // Run headless with the fixed desktop viewport instead.
+    PLAYWRIGHT_HEADLESS = 'true'
     PLAYWRIGHT_MAXIMIZE = 'false'
     // Password for the created accounts, from Jenkins credentials (Secret text).
     E2E_PASSWORD = credentials('freetrial-e2e-password')

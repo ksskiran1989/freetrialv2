@@ -42,7 +42,7 @@ Scheduled builds always use the defaults. To change them or the time, edit the `
 
 ## How it runs
 
-- The `Jenkins` service runs in the background with no visible desktop. Edge opens there, so you won't see the browser. The viewport is the fixed 1280×720 desktop size instead of a maximized window.
+- The `Jenkins` service runs as Local System with no visible desktop, where Edge can't open a window (it exits with code 1002). The Jenkinsfile sets `PLAYWRIGHT_HEADLESS=true`, so Edge runs headless at the fixed 1280×720 desktop viewport. Local runs stay headed.
 - Each build runs `npm ci`, `npm run typecheck`, then the workflow, with `RUN_LIVE_WORKFLOW`, `QA_PAYMENT_TEST_MODE` and `ACCEPT_RECURRING_TERMS` set by the Jenkinsfile.
 - The time limit is 45 minutes per account (135 minutes for three).
 

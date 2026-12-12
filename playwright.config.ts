@@ -40,7 +40,10 @@ export default defineConfig({
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
     baseURL: process.env.BASE_URL ?? 'https://beta.registeredemail.com',
-    headless: process.env.RUN_LIVE_WORKFLOW !== 'true',
+    // Live runs are headed unless PLAYWRIGHT_HEADLESS=true (e.g. Jenkins as a Windows service has no desktop for a window).
+    headless: process.env.PLAYWRIGHT_HEADLESS
+      ? process.env.PLAYWRIGHT_HEADLESS === 'true'
+      : process.env.RUN_LIVE_WORKFLOW !== 'true',
     screenshot: 'only-on-failure',
 
     trace: process.env.RUN_LIVE_WORKFLOW === 'true' ? 'retain-on-failure' : 'on-first-retry',
