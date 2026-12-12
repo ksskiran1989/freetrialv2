@@ -10,3 +10,4 @@ recorded_at,email,status,outcome,plans,billing_period,test
 2026-12-09T14:09:39.546Z,kiran0912193802@setumail.com,PASSED,,RSign Standard; RDocs Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification"
 2026-12-09T14:11:13.521Z,kiran0912193944@setumail.com,PASSED,,RSign Standard; RDocs Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification"
 2026-12-09T14:14:15.119Z,kiran0912194312@setumail.com,PASSED,Stopped at password creation page; no password created.,RMail Personal,Annually,"Full workflow: signup, activation, sign-in, and Billing verification"
+2026-12-12T05:57:25.509Z,kiran1212112339@setumail.com,FAILED,,RSign Business,Annually,"Full workflow: signup, activation, sign-in, and Billing verification"
