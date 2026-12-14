@@ -3,8 +3,8 @@ import { NeaPayCardGeneratorPage } from '../pages/neaPayCardGeneratorPage';
 
 test('generates a fresh Mastercard from the NEAPay page', async ({ page }) => {
   const generator = await NeaPayCardGeneratorPage.open(page.context());
-  const first = await generator.generateFreshCard();
-  const second = await generator.generateFreshCard();
+  const first = await generator.generateFreshCard('MasterCard');
+  const second = await generator.generateFreshCard('MasterCard');
   await generator.close();
 
   expect(first.cardNumber).not.toBe(second.cardNumber);

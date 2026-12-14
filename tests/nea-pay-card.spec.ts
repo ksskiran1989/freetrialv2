@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { cardExpiresInTheFuture, parseGeneratedCard } from '../pages/neaPayCardGeneratorPage';
+import { cardExpiresInTheFuture, chooseCardBrand, parseGeneratedCard } from '../pages/neaPayCardGeneratorPage';
 
 const mastercardFront = [
   '5555 5555 5555 4444',
@@ -29,6 +29,19 @@ test.describe('NEAPay test card parsing', () => {
   test('rejects an incomplete generator result', () => {
     expect(() => parseGeneratedCard(['5555', '7/30', ''], '12', 'MasterCard'))
       .toThrow('The NEAPay generator did not return a complete test card.');
+  });
+
+  test('reads a Visa card and rejects a non-Visa number', () => {
+    expect(parseGeneratedCard(['4111 1111 1111 1111', '07/30', 'Ada Lovelace'], '123', 'Visa').cardNumber).toBe('4111111111111111');
+    expect(() => parseGeneratedCard(['5555555555554444', '07/30', 'Ada Lovelace'], '123', 'Visa'))
+      .toThrow('The NEAPay generator returned a test card that is not a Visa number.');
+  });
+
+  test('picks Visa or MasterCard at random unless E2E_CARD_BRAND is set', () => {
+    expect(chooseCardBrand({}, () => 0)).toBe('Visa');
+    expect(chooseCardBrand({}, () => 0.99)).toBe('MasterCard');
+    expect(chooseCardBrand({ E2E_CARD_BRAND: 'mastercard' }, () => 0)).toBe('MasterCard');
+    expect(() => chooseCardBrand({ E2E_CARD_BRAND: 'Amex' })).toThrow('E2E_CARD_BRAND must be one of: Visa, MasterCard.');
   });
 
   test('accepts an expiry that is still in the future and rejects a past month', () => {

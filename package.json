@@ -8,6 +8,7 @@
     "test:ui": "playwright test --ui",
     "test:dashboard": "node scripts/dashboard-qa.js",
     "test:workflow": "node scripts/full-workflow.js",
+    "test:workflow:bucket": "node scripts/full-workflow.js --bucket",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [],

@@ -1,13 +1,18 @@
 import { randomInt } from 'node:crypto';
 import { test, expect } from '../fixtures/test';
 import type { CompanyBillingDetails } from '../pages/billingDetailsPage';
-import { NeaPayCardGeneratorPage } from '../pages/neaPayCardGeneratorPage';
+import { NeaPayCardGeneratorPage, type GeneratedTestCard } from '../pages/neaPayCardGeneratorPage';
+import { CardEntryError, cardSessionPolicyFromEnv, rateLimitPolicyFromEnv, waitOutRateLimit } from '../pages/paymentPage';
 import type { BillingPeriod, PlanTier, Product } from '../pages/productsAndPlansPage';
 import { planTiers, products } from '../data/workflowScenarios';
 import { createEmailProvider } from '../utils/emailProviders';
 import { captureMatchingRequests, expectMatchingRequest, expectNoMatchingRequest, expectRawEmail, hasRawEmail, type ObservedRequest } from '../utils/integrationVerification';
+import { missingFlags, parseStopBucket, SLUG_TO_BUCKET, type StopBucketSlug } from '../utils/pardotBuckets';
 
-const requiredEnvironment = Boolean(process.env.E2E_PASSWORD);
+// E2E_STOP_AT_BUCKET ends the run once the contact sits in that Pardot bucket (unset = full run).
+// An unknown value fails here, before any account is created.
+const stopBucket = parseStopBucket();
+const stopTitle = stopBucket === 'completed' ? '' : ` [stop: ${stopBucket}]`;
 
 function choose<T>(values: readonly T[]): T {
   if (values.length === 0) {
@@ -97,15 +102,17 @@ function selectedBillingPeriod(): BillingPeriod {
   return value;
 }
 
-test('Full workflow: signup, activation, sign-in, and Billing verification', async ({ page, pages }, testInfo) => {
+test(`Full workflow: signup, activation, sign-in, and Billing verification${stopTitle}`, async ({ page, pages, headless }, testInfo) => {
+  const missing = missingFlags(stopBucket);
   test.skip(
-    process.env.RUN_LIVE_WORKFLOW !== 'true'
-      || process.env.QA_PAYMENT_TEST_MODE !== 'true'
-      || process.env.ACCEPT_RECURRING_TERMS !== 'true'
-      || !requiredEnvironment,
-    'Requires explicit QA/payment/recurring-consent flags and test-only values in environment variables.',
+    process.env.RUN_LIVE_WORKFLOW !== 'true' || missing.length > 0,
+    `Requires RUN_LIVE_WORKFLOW=true and, for the ${stopBucket} bucket: ${missing.join(', ') || 'nothing else'}.`,
   );
-  test.setTimeout(45 * 60 * 1000);
+  // Room for the card-session retries and their rate-limit waits on top of the normal run.
+  const rateLimit = rateLimitPolicyFromEnv();
+  const cardSessions = cardSessionPolicyFromEnv();
+  const perSessionBudget = rateLimit.retries * rateLimit.waitMs + 5 * 60 * 1000;
+  test.setTimeout(45 * 60 * 1000 + cardSessions.maxSessions * perSessionBudget + (cardSessions.maxSessions - 1) * cardSessions.waitMs);
 
   const planSelections = selectedPlanSelections();
   const billingPeriod = selectedBillingPeriod();
@@ -124,6 +131,16 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
     : undefined;
   let pardotRequestsBeforeOtp: ObservedRequest[] = [];
   let signupOutcome: 'new-account' | 'existing-account' | undefined;
+
+  /** Records that the contact now sits in this bucket and the run ends here. Asserts the page state first. */
+  const stopHere = async (slug: StopBucketSlug, expectState: () => Promise<void>): Promise<void> => {
+    const bucket = SLUG_TO_BUCKET[slug];
+    await test.step(`Stop in the ${bucket} Pardot bucket`, expectState);
+    testInfo.annotations.push({ type: 'pardot-bucket', description: bucket });
+    testInfo.annotations.push({ type: 'pardot-bucket-entered-at', description: new Date().toISOString() });
+    testInfo.annotations.push({ type: 'workflow-outcome', description: `Stopped at ${bucket} bucket.` });
+    console.info(`Stopping in the ${bucket} Pardot bucket as requested (E2E_STOP_AT_BUCKET=${slug}).`);
+  };
 
   await test.step('Capture email and verify the submitted raw_email payload', async () => {
     await page.bringToFront();
@@ -191,6 +208,11 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
     }
   });
 
+  if (stopBucket === 'email-verified') {
+    await stopHere('email-verified', () => pages.productsAndPlans.expectVisible());
+    return;
+  }
+
   await test.step(`Select plans for ${billingPeriod} billing`, async () => {
     await pages.productsAndPlans.expectVisible();
     for (const selection of planSelections) {
@@ -202,6 +224,14 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
     await pages.productsAndPlans.continue();
     await pages.billingDetails.expectVisible();
   });
+
+  if (stopBucket === 'billing') {
+    await test.step('Fill company and billing details without proceeding to payment', async () => {
+      await pages.billingDetails.fillCompanyDetails(details);
+    });
+    await stopHere('billing', () => pages.billingDetails.expectVisible());
+    return;
+  }
 
   await test.step('Save company and billing details with explicit consent', async () => {
     await pages.billingDetails.fillCompanyDetails(details);
@@ -223,34 +253,102 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
       await expect(page).toHaveURL(/\/free-trial\/password/, { timeout: 30 * 60 * 1000 });
       return;
     }
-    const generator = await NeaPayCardGeneratorPage.open(page.context());
-    const card = await generator.generateFreshCard().finally(() => generator.close());
-    await page.bringToFront();
-    console.info(`Generated a new ${card.brand} test card ending ${card.cardNumber.slice(-4)} for payment.`);
-    await pages.payment.fillCard(card);
-    await pages.payment.submitCard();
-    await expect(pages.payment.startUsingButton).toBeEnabled({ timeout: 12 * 60 * 1000 });
+    // Every Add Card error drops the failed card and uses a newly generated NEAPay card; the old card's
+    // details are never re-entered. "Too many submissions" also waits and reloads the form first
+    // (see addCardWithRetry). A session that still fails (reCAPTCHA block, rate limit, decline) is
+    // abandoned: after a back-off the payment page is reloaded and a new session starts with a new
+    // card, up to cardSessions.maxSessions.
+    const maxAttempts = Number(process.env.CARD_ENTRY_MAX_ATTEMPTS ?? 3);
+    let cardsGenerated = 0;
+    const generateCard = async (): Promise<GeneratedTestCard> => {
+      const generator = await NeaPayCardGeneratorPage.open(page.context());
+      const card = await generator.generateFreshCard().finally(() => generator.close());
+      await page.bringToFront();
+      cardsGenerated += 1;
+      console.info(`Generated new ${card.brand} test card #${cardsGenerated} ending ${card.cardNumber.slice(-4)} for payment.`);
+      return card;
+    };
+    let lastError: unknown;
+    let cardAdded = false;
+    for (let session = 1; session <= cardSessions.maxSessions && !cardAdded; session += 1) {
+      if (session > 1) {
+        console.warn(
+          `Card session ${session - 1} of ${cardSessions.maxSessions} failed (${(lastError as Error).message}); `
+          + `waiting ${Math.round(cardSessions.waitMs / 1000)} s, then retrying with a new card.`,
+        );
+        await waitOutRateLimit(cardSessions.waitMs);
+        await pages.payment.restartSession();
+      }
+      await pages.payment.fillCard(await generateCard());
+      try {
+        const { attempts, rateLimitWaits } = await pages.payment.addCardWithRetry(generateCard, maxAttempts, undefined, rateLimit);
+        testInfo.annotations.push({ type: 'card-entry-attempts', description: String(attempts) });
+        testInfo.annotations.push({ type: 'cards-generated', description: String(cardsGenerated) });
+        if (rateLimitWaits > 0) {
+          testInfo.annotations.push({ type: 'card-rate-limit-waits', description: String(rateLimitWaits) });
+        }
+        testInfo.annotations.push({ type: 'card-sessions', description: String(session) });
+        cardAdded = true;
+      } catch (error) {
+        // Only card-form failures start a new session; anything else (closed browser, page error) fails now.
+        if (!(error instanceof CardEntryError)) {
+          throw error;
+        }
+        lastError = error;
+      }
+    }
+    if (!cardAdded) {
+      const error = lastError as CardEntryError;
+      testInfo.annotations.push({ type: 'card-sessions', description: String(cardSessions.maxSessions) });
+      // Every session failed. A reCAPTCHA block or rate limit hands over to the person at a headed run.
+      // Headless runs (Jenkins) have no one to hand over to, and other card errors aren't the page's
+      // protection, so those fail with the error.
+      if (!error.blockedByPaymentPage || headless) {
+        throw error;
+      }
+      testInfo.annotations.push({ type: 'card-entry-attempts', description: String(maxAttempts) });
+      testInfo.annotations.push({ type: 'cards-generated', description: String(cardsGenerated) });
+      testInfo.annotations.push({ type: 'workflow-card', description: 'Payment page blocked automated card entry (reCAPTCHA or rate limit); card finished manually.' });
+      await page.bringToFront();
+      console.warn(`${error.message}`);
+      console.info('Paused at Add Card: the payment page blocked automated entry. Finish the card yourself (click Add Card, then "Start Using"). The workflow continues on the password page (waits up to 30 minutes).');
+      await expect(page).toHaveURL(/\/free-trial\/password/, { timeout: 30 * 60 * 1000 });
+      return;
+    }
+    await expect(pages.payment.startUsingButton).toBeEnabled();
     await pages.payment.startUsing();
     await expect(page).toHaveURL(/\/free-trial\/password/, { timeout: 12 * 60 * 1000 });
   });
 
-  if (process.env.E2E_STOP_AT_PASSWORD === 'true') {
-    await expect(page).toHaveURL(/\/free-trial\/password/);
-    testInfo.annotations.push({ type: 'workflow-outcome', description: 'Stopped at password creation page; no password created.' });
-    console.info('Stopping at the password creation page as requested; no password was created.');
+  if (stopBucket === 'password-pending') {
+    await stopHere('password-pending', () => expect(page).toHaveURL(/\/free-trial\/password/));
     return;
   }
 
-  await test.step('Create password and activate from the SetuMail message', async () => {
+  await test.step('Create password', async () => {
     if (process.env.E2E_STOP_AFTER_ACTIVATION === 'true') {
       console.info('Create the account password manually to continue activation.');
     } else {
       await pages.account.createPassword(requiredValue('E2E_PASSWORD'));
     }
     await pages.account.expectActivationPending();
+  });
+
+  if (stopBucket === 'pending-activation') {
+    await stopHere('pending-activation', () => pages.account.expectActivationPending());
+    return;
+  }
+
+  await test.step('Activate from the SetuMail message', async () => {
     await emailProvider.activateAccount(page.context(), mailbox);
     console.info(`Account activation confirmed through ${emailProvider.name}.`);
   });
+
+  if (stopBucket === 'post-activation') {
+    // activateAccount above confirmed activation; the contact has not signed in yet.
+    await stopHere('post-activation', async () => {});
+    return;
+  }
 
   if (process.env.E2E_STOP_AFTER_ACTIVATION === 'true') {
     console.info('Stopping after account activation as requested.');
@@ -284,4 +382,28 @@ test('Full workflow: signup, activation, sign-in, and Billing verification', asy
     await pages.subscriptionPortal.expectVerifiedPaymentMethod();
     await pages.subscriptionPortal.expectNoInvoices();
   });
+
+  if (stopBucket === 'completed') {
+    // Regular end-to-end run: ends after the Billing checks, as before.
+    return;
+  }
+
+  if (stopBucket === 'purchased') {
+    await test.step('Activate Now converts the trial to a paid plan', async () => {
+      await pages.subscriptionPortal.activateNowButton.click();
+      for (const selection of planSelections) {
+        await pages.subscriptionPortal.expectPaidActivationResult(`${selection.product} ${selection.plan}`);
+      }
+    });
+    await stopHere('purchased', () => expect(pages.subscriptionPortal.purchasedStatus).toBeVisible());
+    return;
+  }
+
+  await test.step('Cancel the subscription inside the trial', async () => {
+    await pages.subscriptionPortal.cancelSubscriptionControl.click();
+    for (const selection of planSelections) {
+      await pages.subscriptionPortal.expectCancellationResult(`${selection.product} ${selection.plan}`);
+    }
+  });
+  await stopHere('cancellation', () => expect(pages.subscriptionPortal.cancellationStatus).toBeVisible());
 });

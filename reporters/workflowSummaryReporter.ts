@@ -1,8 +1,19 @@
-import { appendFileSync, existsSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import type { FullConfig, FullResult, Reporter, Suite, TestCase, TestResult } from '@playwright/test/reporter';
 
 const ACCOUNTS_FILE = path.resolve(__dirname, '..', 'created-accounts.csv');
+const ACCOUNTS_HEADER = 'recorded_at,email,status,outcome,plans,billing_period,test,pardot_bucket,bucket_entered_at';
+
+/** Older files lack the Pardot bucket columns: extend the header line once so new rows line up. */
+function upgradeHeader(): void {
+  const content = readFileSync(ACCOUNTS_FILE, 'utf8');
+  const newline = content.indexOf('\n');
+  const header = (newline === -1 ? content : content.slice(0, newline)).replace(/\r$/, '');
+  if (header.startsWith('recorded_at,') && !header.includes('pardot_bucket')) {
+    writeFileSync(ACCOUNTS_FILE, ACCOUNTS_HEADER + (newline === -1 ? '\n' : content.slice(content.indexOf('\n'))));
+  }
+}
 
 function csvCell(value: string): string {
   return /[",\n]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value;
@@ -38,11 +49,16 @@ export default class WorkflowSummaryReporter implements Reporter {
     const outcome = find('workflow-outcome') ?? '';
     const status = outcome.startsWith('Existing account') ? 'EXISTING ACCOUNT' : result.status.toUpperCase();
     const plans = parsePlans(process.env.E2E_SELECTED_PLAN_COMBINATIONS);
-    const row = [new Date().toISOString(), email, status, outcome, plans, process.env.E2E_BILLING_PERIOD ?? '', test.title];
+    const row = [
+      new Date().toISOString(), email, status, outcome, plans, process.env.E2E_BILLING_PERIOD ?? '', test.title,
+      find('pardot-bucket') ?? '', find('pardot-bucket-entered-at') ?? '',
+    ];
     const line = `${row.map(csvCell).join(',')}\n`;
     try {
       if (!existsSync(ACCOUNTS_FILE)) {
-        appendFileSync(ACCOUNTS_FILE, 'recorded_at,email,status,outcome,plans,billing_period,test\n');
+        appendFileSync(ACCOUNTS_FILE, `${ACCOUNTS_HEADER}\n`);
+      } else {
+        upgradeHeader();
       }
       appendFileSync(ACCOUNTS_FILE, line);
     } catch (error) {
@@ -93,6 +109,10 @@ export default class WorkflowSummaryReporter implements Reporter {
       );
       if (workflowOutcome) {
         console.log(`Outcome: ${workflowOutcome}`);
+      }
+      const pardotBucket = annotation(test, 'pardot-bucket');
+      if (pardotBucket) {
+        console.log(`Pardot bucket: ${pardotBucket}`);
       }
       if (delivery) {
         console.log(`Email delivery: ${formatDuration(Number(delivery))} (metric only; no pass/fail threshold)`);

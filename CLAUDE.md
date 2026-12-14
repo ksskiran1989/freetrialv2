@@ -16,7 +16,7 @@
 - One test = one scenario; tests must not depend on each other.
 
 ## Never
-- Never use `page.waitForTimeout()` or fixed sleeps.
+- Never use `page.waitForTimeout()` or fixed sleeps. Exception: backing off from a server-side rate limit that gives no UI signal when it lifts (Add Card's `[Submit_Too_Quick]`, `waitOutRateLimit` in `pages/paymentPage.ts`). Keep such waits in one named helper, configurable by env, and never use them to synchronise with the UI.
 - Never use `force: true`, `test.skip`, `test.only` or retries to hide a failure. `test.skip` is allowed only for the env-flag opt-in gating of live tests (see below).
 - Never weaken or delete an assertion to make a test pass.
 - Never put passwords or tokens in code; use environment variables.

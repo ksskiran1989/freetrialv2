@@ -4,6 +4,29 @@ import type { CardDetails } from './paymentPage';
 export const NEAPAY_CARD_GENERATOR_URL =
   'https://neapay.com/online-tools/credit-card-number-generator-validator.html';
 
+/**
+ * Card brands used for signups, by their NEAPay `#binSelect` option values. American Express is not
+ * used: NEAPay's Amex option returns 16-digit numbers (real Amex numbers have 15).
+ */
+export const CARD_BRANDS = ['Visa', 'MasterCard'] as const;
+export type CardBrand = (typeof CARD_BRANDS)[number];
+const RANDOM_CARD_BRANDS: readonly CardBrand[] = CARD_BRANDS;
+
+/**
+ * Brand for the next card: `E2E_CARD_BRAND` when set (Visa or MasterCard), otherwise one of them at random.
+ */
+export function chooseCardBrand(env: NodeJS.ProcessEnv = process.env, random = Math.random): CardBrand {
+  const requested = env.E2E_CARD_BRAND?.trim();
+  if (requested) {
+    const brand = CARD_BRANDS.find((value) => value.toLowerCase() === requested.toLowerCase());
+    if (!brand) {
+      throw new Error(`E2E_CARD_BRAND must be one of: ${CARD_BRANDS.join(', ')}. Got "${requested}".`);
+    }
+    return brand;
+  }
+  return RANDOM_CARD_BRANDS[Math.floor(random() * RANDOM_CARD_BRANDS.length)];
+}
+
 export interface GeneratedTestCard extends CardDetails {
   brand: string;
 }
@@ -65,7 +88,7 @@ export class NeaPayCardGeneratorPage {
     await this.page.close();
   }
 
-  async generateFreshCard(brand = 'MasterCard'): Promise<GeneratedTestCard> {
+  async generateFreshCard(brand: CardBrand = chooseCardBrand()): Promise<GeneratedTestCard> {
     for (let attempt = 1; attempt <= 5; attempt += 1) {
       await this.page.locator('#binSelect').selectOption(brand);
       await Promise.all([

@@ -21,12 +21,13 @@ The job `freetrial-full-workflow` is defined in `C:\ProgramData\Jenkins\.jenkins
 1. **Load the job.** Open `http://localhost:8080`, sign in, and go to **Manage Jenkins → Reload Configuration from Disk** (under *Troubleshooting* or *Tools and Actions*). Or restart the `Jenkins` service from an administrator PowerShell: `Restart-Service Jenkins`. The job then appears on the dashboard.
 2. **Add the password credential.** Go to **Manage Jenkins → Credentials → System → Global credentials (unrestricted) → Add Credentials**:
    - Kind: **Secret text**
-   - Secret: the `E2E_PASSWORD` value from your `.env.qa.local`
+   - Secret: the `E2E_PASSWORD` value from your `.env.local`
    - ID: `freetrial-e2e-password` (exactly this)
 
    Jenkins checks out a fresh copy of the repo, which has no `.env` files, so it takes the password from this credential.
-3. **Check the schedule.** Open the job → **Configure** → **Triggers**. **Build periodically** should be ticked with `TZ=Asia/Kolkata` / `0 6 * * *`, and the text below the box shows the next run time.
-4. **Optional test run.** Click **Build with Parameters**, set `ACCOUNT_COUNT` to `1`, and click **Build**. This creates one real QA account. Watch it under the build's **Console Output**.
+3. **Run the service as your Windows user.** Edge won't start under the default Local System account (exit code 1002). In `services.msc` → **Jenkins** → **Properties** → **Log On** → **This account**, enter `.\<your Windows user>` and your Windows password (not a PIN), click **Apply**, then restart the service. Update the password there whenever you change your Windows password, or the service won't start.
+4. **Check the schedule.** Open the job → **Configure** → **Triggers**. **Build periodically** should be ticked with `TZ=Asia/Kolkata` / `0 6 * * *`, and the text below the box shows the next run time.
+5. **Optional test run.** Click **Build with Parameters**, set `ACCOUNT_COUNT` to `1`, and click **Build**. This creates one real QA account. Watch it under the build's **Console Output**.
 
 If you change the branch Jenkins should build (for example after merging to `main`), edit it under **Configure → Pipeline → Branch Specifier**.
 
@@ -34,15 +35,18 @@ If you change the branch Jenkins should build (for example after merging to `mai
 
 | Parameter | Default | Meaning |
 |---|---|---|
-| `PLAN_COMBINATIONS` | `[{"product":"RSign","plan":"Personal"}]` | Same JSON as `E2E_SELECTED_PLAN_COMBINATIONS` |
-| `BILLING_PERIOD` | `Monthly` | `Monthly` or `Annually` |
+| `RMAIL_PLAN` | `None` | RMail plan: `None`, `Personal`, `Standard` or `Business` |
+| `RSIGN_PLAN` | `Personal` | RSign plan: `None`, `Personal`, `Standard` or `Business` |
+| `RDOCS_PLAN` | `None` | RDocs plan: `None`, `Personal`, `Standard` or `Business` |
+| `BILLING_PERIOD` | `Monthly` | `Monthly` or `Annually`, for every selected plan |
+| `STOP_AT_BUCKET` | `completed` | Pardot bucket each account is left in. `completed` is the normal full run. `email-verified` and `billing` never enter a card. `purchased` clicks Activate Now (charges the test card) and `cancellation` cancels the subscription; choosing either is the opt-in for that action. See the README table. |
 | `ACCOUNT_COUNT` | `3` | Accounts per build (`--repeat-each`), run one after another |
 
-Scheduled builds always use the defaults. To change them or the time, edit the `parameters` or `cron` block in the `Jenkinsfile` and push. Jenkins applies the Jenkinsfile's values to the job at the start of each build, so edits made in the Jenkins web page are overwritten. Time examples: `0 6 * * *` = 06:00 every day; `30 6 * * *` = 06:30; `0 6 * * 1-5` = 06:00 on weekdays.
+Choose at least one product. Each account signs up for every product that isn't `None`, at the chosen tier; the build turns these into `E2E_SELECTED_PLAN_COMBINATIONS` and prints them at the start of the log. Scheduled builds always use the defaults (the first option in each dropdown). To change them or the time, edit the `parameters` or `cron` block in the `Jenkinsfile` and push. Jenkins applies the Jenkinsfile's values to the job at the start of each build, so edits made in the Jenkins web page are overwritten. Time examples: `0 6 * * *` = 06:00 every day; `30 6 * * *` = 06:30; `0 6 * * 1-5` = 06:00 on weekdays.
 
 ## How it runs
 
-- The `Jenkins` service runs as Local System with no visible desktop, where Edge can't open a window (it exits with code 1002). The Jenkinsfile sets `PLAYWRIGHT_HEADLESS=true`, so Edge runs headless at the fixed 1280×720 desktop viewport. Local runs stay headed.
+- The `Jenkins` service runs in the background with no visible desktop, where Edge can't open a window. The Jenkinsfile sets `PLAYWRIGHT_HEADLESS=true`, so Edge runs headless at the fixed 1280×720 desktop viewport. Local runs stay headed.
 - Each build runs `npm ci`, `npm run typecheck`, then the workflow, with `RUN_LIVE_WORKFLOW`, `QA_PAYMENT_TEST_MODE` and `ACCEPT_RECURRING_TERMS` set by the Jenkinsfile.
 - The time limit is 45 minutes per account (135 minutes for three).
 

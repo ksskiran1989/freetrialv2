@@ -1,4 +1,4 @@
-recorded_at,email,status,outcome,plans,billing_period,test
+recorded_at,email,status,outcome,plans,billing_period,test,pardot_bucket,bucket_entered_at
 2026-12-09T13:42:10.872Z,kiran0912191023@setumail.com,PASSED,,RMail Standard; RSign Standard; RDocs Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification"
 2026-12-09T13:43:40.317Z,kiran0912191213@setumail.com,PASSED,,RMail Standard; RSign Standard; RDocs Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification"
 2026-12-09T13:45:37.838Z,kiran0912191342@setumail.com,FAILED,,RMail Standard; RSign Standard; RDocs Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification"
@@ -11,3 +11,22 @@ recorded_at,email,status,outcome,plans,billing_period,test
 2026-12-09T14:11:13.521Z,kiran0912193944@setumail.com,PASSED,,RSign Standard; RDocs Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification"
 2026-12-09T14:14:15.119Z,kiran0912194312@setumail.com,PASSED,Stopped at password creation page; no password created.,RMail Personal,Annually,"Full workflow: signup, activation, sign-in, and Billing verification"
 2026-12-12T05:57:25.509Z,kiran1212112339@setumail.com,FAILED,,RSign Business,Annually,"Full workflow: signup, activation, sign-in, and Billing verification"
+2026-12-12T11:14:06.961Z,kiran1212164141@setumail.com,PASSED,,RDocs Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification"
+2026-12-12T11:20:07.383Z,kiran1212164812@setumail.com,PASSED,,RDocs Standard,Monthly,"Full workflow: signup, activation, sign-in, and Billing verification"
+2026-12-12T12:17:35.832Z,kiran1212174531@setumail.com,PASSED,,RSign Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification",,
+2026-12-12T12:20:56.396Z,kiran1212173952@setumail.com,FAILED,,RDocs Business,Monthly,"Full workflow: signup, activation, sign-in, and Billing verification",,
+2026-12-12T12:24:50.170Z,kiran1212175352@setumail.com,FAILED,,RSign Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification",,
+2026-12-13T14:01:08.867Z,kiran1312191746@setumail.com,FAILED,,RMail Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification",,
+2026-12-13T14:03:52.203Z,kiran1312193325@setumail.com,PASSED,Stopped at Email Verified bucket.,RMail Personal,Annually,"Full workflow: signup, activation, sign-in, and Billing verification [stop: email-verified]",Email Verified,2026-12-13T14:03:52.077Z
+2026-12-13T14:04:23.618Z,kiran1312193354@setumail.com,PASSED,Stopped at Billing bucket.,RMail Business,Annually,"Full workflow: signup, activation, sign-in, and Billing verification [stop: billing]",Billing,2026-12-13T14:04:23.471Z
+2026-12-13T14:05:30.103Z,kiran1312193425@setumail.com,PASSED,Stopped at Password Pending bucket.,RSign Personal,Annually,"Full workflow: signup, activation, sign-in, and Billing verification [stop: password-pending]",Password Pending,2026-12-13T14:05:29.911Z
+2026-12-13T14:06:43.983Z,kiran1312193531@setumail.com,PASSED,Stopped at Pending Activation bucket.,RSign Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification [stop: pending-activation]",Pending Activation,2026-12-13T14:06:43.709Z
+2026-12-13T14:25:12.577Z,kiran1312194134@setumail.com,FAILED,,RDocs Personal,Annually,"Full workflow: signup, activation, sign-in, and Billing verification",,
+2026-12-13T14:49:32.835Z,kiran1312195514@setumail.com,FAILED,,RDocs Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification [stop: purchased]",,
+2026-12-13T14:53:33.550Z,kiran1312201934@setumail.com,FAILED,,RDocs Business,Annually,"Full workflow: signup, activation, sign-in, and Billing verification [stop: cancellation]",,
+2026-12-14T04:59:01.161Z,kiran1412095202@setumail.com,FAILED,,RSign Business,Annually,"Full workflow: signup, activation, sign-in, and Billing verification [stop: post-activation]",,
+2026-12-14T05:24:06.276Z,kiran1412103903@setumail.com,FAILED,,RSign Business,Annually,"Full workflow: signup, activation, sign-in, and Billing verification [stop: post-activation]",,
+2026-12-14T05:38:01.015Z,kiran1412110408@setumail.com,FAILED,,RDocs Personal,Annually,"Full workflow: signup, activation, sign-in, and Billing verification",,
+2026-12-14T06:01:56.895Z,kiran1412111803@setumail.com,FAILED,,RDocs Personal,Annually,"Full workflow: signup, activation, sign-in, and Billing verification",,
+2026-12-14T06:14:56.454Z,kiran1412114200@setumail.com,FAILED,,RDocs Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification [stop: purchased]",,
+2026-12-14T06:30:08.611Z,kiran1412115500@setumail.com,FAILED,,RDocs Standard,Annually,"Full workflow: signup, activation, sign-in, and Billing verification [stop: purchased]",,
