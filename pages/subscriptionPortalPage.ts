@@ -8,6 +8,8 @@ export class SubscriptionPortalPage {
   readonly daysRemaining: Locator;
   readonly activateNowButton: Locator;
   readonly cancelSubscriptionControl: Locator;
+  readonly cancelDialogHeading: Locator;
+  readonly continueCancellationButton: Locator;
   readonly cancellationStatus: Locator;
   readonly purchasedStatus: Locator;
   readonly noInvoicesMessage: Locator;
@@ -24,8 +26,13 @@ export class SubscriptionPortalPage {
     this.daysRemaining = page.getByText(/\d+\s+days?\s+remaining/);
     this.activateNowButton = page.getByRole('button', { name: 'Activate Now', exact: true });
     this.cancelSubscriptionControl = page.getByText('Cancel', { exact: true });
-    this.cancellationStatus = page.getByText('Cancellation', { exact: false });
-    this.purchasedStatus = page.getByText('Purchased', { exact: false });
+    this.cancelDialogHeading = page.getByRole('heading', { name: 'Cancel Subscription', exact: true });
+    this.continueCancellationButton = page.getByRole('button', { name: 'Continue Cancellation', exact: true });
+    // Subscription Status badge, rendered as "<span> ● <status> </span>". Exact match (whitespace is
+    // normalized) so 'PAID SUBSCRIPTION STARTS ON' or the cancel dialog's text can't match.
+    // Agreed definitions (match the live page): activated = 'Paid Subscription'; cancelled = 'Free Trial Cancelled'.
+    this.cancellationStatus = page.getByText('● Free Trial Cancelled', { exact: true });
+    this.purchasedStatus = page.getByText('● Paid Subscription', { exact: true });
     this.assignedPlanSummary = page.getByText('Plan(s) to be Assigned:', { exact: true }).locator('..');
     this.subscriptionTable = page.getByRole('table').filter({ hasText: 'SUBSCRIPTION PLAN' });
     this.paymentMethodsTable = page.getByRole('table').filter({
@@ -73,9 +80,28 @@ export class SubscriptionPortalPage {
     await expect(cells.nth(4)).not.toHaveText(/^Inactive$/i);
   }
 
+  /**
+   * Cancel opens a "Cancel Subscription – Free Trial Cancellation Request" dialog: a required reason
+   * (radio, first one pre-selected), optional comments, then Keep Free Trial / Continue Cancellation.
+   */
+  async cancelFreeTrial(reason = 'Only needed it for a short-term trial test'): Promise<void> {
+    await this.cancelSubscriptionControl.click();
+    await expect(this.cancelDialogHeading).toBeVisible();
+    await this.page.getByRole('radio', { name: reason, exact: true }).check();
+    await this.continueCancellationButton.click();
+    await expect(this.cancelDialogHeading).toBeHidden();
+  }
+
   async expectCancellationResult(expectedPlan: string): Promise<void> {
     await expect(this.cancellationStatus).toBeVisible();
-    await this.expectSubscriptionNotInactive(expectedPlan);
+    const row = this.subscriptionRow(expectedPlan);
+    await expect(row).toBeVisible();
+    const cells = row.getByRole('cell');
+    await expect(cells).toHaveCount(5);
+    await expect(cells.nth(3)).toHaveText('Cancelled');
+    await expect(cells.nth(4)).not.toHaveText(/^Inactive$/i);
+    await expect(this.activateNowButton).toBeHidden();
+    await expect(this.cancelSubscriptionControl).toBeHidden();
   }
 
   async expectPaidActivationResult(expectedPlan: string): Promise<void> {

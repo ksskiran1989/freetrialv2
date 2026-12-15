@@ -116,7 +116,7 @@ test.describe('RPortal trial cancellation', () => {
     await pages.subscriptionPortal.expectVisible();
     await pages.subscriptionPortal.expectFreeTrialSummary(expectedPlan);
     await pages.subscriptionPortal.expectActiveSubscription(expectedPlan);
-    await pages.subscriptionPortal.cancelSubscriptionControl.click();
+    await pages.subscriptionPortal.cancelFreeTrial();
     await pages.subscriptionPortal.expectCancellationResult(expectedPlan);
   });
 });

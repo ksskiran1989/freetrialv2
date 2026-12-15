@@ -1,6 +1,7 @@
 import { randomInt } from 'node:crypto';
 import { test, expect } from '../fixtures/test';
 import type { CompanyBillingDetails } from '../pages/billingDetailsPage';
+import type { SignupRoute } from '../pages/emailCapturePage';
 import { NeaPayCardGeneratorPage, type GeneratedTestCard } from '../pages/neaPayCardGeneratorPage';
 import { CardEntryError, cardSessionPolicyFromEnv, rateLimitPolicyFromEnv, waitOutRateLimit } from '../pages/paymentPage';
 import type { BillingPeriod, PlanTier, Product } from '../pages/productsAndPlansPage';
@@ -130,7 +131,7 @@ test(`Full workflow: signup, activation, sign-in, and Billing verification${stop
     ? new RegExp(process.env.PARDOT_REQUEST_PATTERN)
     : undefined;
   let pardotRequestsBeforeOtp: ObservedRequest[] = [];
-  let signupOutcome: 'new-account' | 'existing-account' | undefined;
+  let signupOutcome: SignupRoute | undefined;
 
   /** Records that the contact now sits in this bucket and the run ends here. Asserts the page state first. */
   const stopHere = async (slug: StopBucketSlug, expectState: () => Promise<void>): Promise<void> => {
@@ -177,72 +178,90 @@ test(`Full workflow: signup, activation, sign-in, and Billing verification${stop
     return;
   }
 
-  await test.step('Verify OTP before any configured Pardot browser request', async () => {
-    await pages.emailVerification.expectVisible();
-    const submittedAt = Number(testInfo.annotations.find(({ type }) => type === 'email-submit-time')?.description);
-    const verification = await emailProvider.readVerificationCode(mailbox, submittedAt);
-    testInfo.annotations.push({ type: 'email-delivery-ms', description: String(verification.deliveryMs) });
-    await page.bringToFront();
-    await pages.emailVerification.enterCode(verification.code);
-
-    if (pardotPattern) {
-      expectNoMatchingRequest(pardotRequestsBeforeOtp);
-      const afterVerification = await captureMatchingRequests(page, pardotPattern, async () => {
-        await pages.emailVerification.continue();
-        await pages.productsAndPlans.expectVisible();
+  // An unfinished signup (no card saved yet) is resumed on the payment page with its earlier plan
+  // and billing details, so the OTP, plan and billing steps are skipped.
+  const resumedAtPayment = signupOutcome === 'resume-payment';
+  if (resumedAtPayment) {
+    testInfo.annotations.push({ type: 'workflow-resumed', description: 'Unfinished signup resumed at the payment page; OTP, plans and billing skipped.' });
+    console.info('The app resumed this unfinished signup at the payment page; skipping OTP, plan selection and billing details.');
+    if (stopBucket === 'email-verified' || stopBucket === 'billing') {
+      testInfo.annotations.push({
+        type: 'workflow-outcome',
+        description: `Resumed at payment; contact is already past the ${SLUG_TO_BUCKET[stopBucket]} bucket. No steps were run.`,
       });
-      expectMatchingRequest(afterVerification);
-    } else {
-      await pages.emailVerification.continue();
-      const currentUrl = new URL(page.url());
-      const headings = (await page.getByRole('heading').allTextContents())
-        .map((heading) => heading.trim())
-        .filter(Boolean)
-        .slice(0, 8);
-      const alerts = (await page.getByRole('alert').allTextContents())
-        .map((alert) => alert.replaceAll(email, '[redacted email]').trim())
-        .filter(Boolean)
-        .slice(0, 5);
-      console.info(`After OTP continue: ${currentUrl.origin}${currentUrl.pathname}; headings=${JSON.stringify(headings)}; alerts=${JSON.stringify(alerts)}`);
-      await pages.productsAndPlans.expectVisible();
+      console.info(`This contact is already past the ${SLUG_TO_BUCKET[stopBucket]} bucket; nothing to do for E2E_STOP_AT_BUCKET=${stopBucket}.`);
+      return;
     }
-  });
-
-  if (stopBucket === 'email-verified') {
-    await stopHere('email-verified', () => pages.productsAndPlans.expectVisible());
-    return;
   }
 
-  await test.step(`Select plans for ${billingPeriod} billing`, async () => {
-    await pages.productsAndPlans.expectVisible();
-    for (const selection of planSelections) {
-      await pages.productsAndPlans.selectProduct(selection.product);
-      await pages.productsAndPlans.selectBillingPeriod(billingPeriod);
-      await pages.productsAndPlans.addPlan(selection.plan);
-    }
-    await expect(pages.productsAndPlans.saveAndContinueButton).toBeEnabled();
-    await pages.productsAndPlans.continue();
-    await pages.billingDetails.expectVisible();
-  });
+  if (!resumedAtPayment) {
+    await test.step('Verify OTP before any configured Pardot browser request', async () => {
+      await pages.emailVerification.expectVisible();
+      const submittedAt = Number(testInfo.annotations.find(({ type }) => type === 'email-submit-time')?.description);
+      const verification = await emailProvider.readVerificationCode(mailbox, submittedAt);
+      testInfo.annotations.push({ type: 'email-delivery-ms', description: String(verification.deliveryMs) });
+      await page.bringToFront();
+      await pages.emailVerification.enterCode(verification.code);
 
-  if (stopBucket === 'billing') {
-    await test.step('Fill company and billing details without proceeding to payment', async () => {
-      await pages.billingDetails.fillCompanyDetails(details);
+      if (pardotPattern) {
+        expectNoMatchingRequest(pardotRequestsBeforeOtp);
+        const afterVerification = await captureMatchingRequests(page, pardotPattern, async () => {
+          await pages.emailVerification.continue();
+          await pages.productsAndPlans.expectVisible();
+        });
+        expectMatchingRequest(afterVerification);
+      } else {
+        await pages.emailVerification.continue();
+        const currentUrl = new URL(page.url());
+        const headings = (await page.getByRole('heading').allTextContents())
+          .map((heading) => heading.trim())
+          .filter(Boolean)
+          .slice(0, 8);
+        const alerts = (await page.getByRole('alert').allTextContents())
+          .map((alert) => alert.replaceAll(email, '[redacted email]').trim())
+          .filter(Boolean)
+          .slice(0, 5);
+        console.info(`After OTP continue: ${currentUrl.origin}${currentUrl.pathname}; headings=${JSON.stringify(headings)}; alerts=${JSON.stringify(alerts)}`);
+        await pages.productsAndPlans.expectVisible();
+      }
     });
-    await stopHere('billing', () => pages.billingDetails.expectVisible());
-    return;
-  }
 
-  await test.step('Save company and billing details with explicit consent', async () => {
-    await pages.billingDetails.fillCompanyDetails(details);
-    if (process.env.E2E_STOP_AFTER_ACTIVATION === 'true') {
-      console.info('Review and accept the recurring-billing terms, then proceed to payment manually.');
-    } else {
-      await pages.billingDetails.acceptRecurringBillingTerms();
-      await pages.billingDetails.proceedToPayment();
+    if (stopBucket === 'email-verified') {
+      await stopHere('email-verified', () => pages.productsAndPlans.expectVisible());
+      return;
     }
-    await pages.payment.expectVisible();
-  });
+
+    await test.step(`Select plans for ${billingPeriod} billing`, async () => {
+      await pages.productsAndPlans.expectVisible();
+      for (const selection of planSelections) {
+        await pages.productsAndPlans.selectProduct(selection.product);
+        await pages.productsAndPlans.selectBillingPeriod(billingPeriod);
+        await pages.productsAndPlans.addPlan(selection.plan);
+      }
+      await expect(pages.productsAndPlans.saveAndContinueButton).toBeEnabled();
+      await pages.productsAndPlans.continue();
+      await pages.billingDetails.expectVisible();
+    });
+
+    if (stopBucket === 'billing') {
+      await test.step('Fill company and billing details without proceeding to payment', async () => {
+        await pages.billingDetails.fillCompanyDetails(details);
+      });
+      await stopHere('billing', () => pages.billingDetails.expectVisible());
+      return;
+    }
+
+    await test.step('Save company and billing details with explicit consent', async () => {
+      await pages.billingDetails.fillCompanyDetails(details);
+      if (process.env.E2E_STOP_AFTER_ACTIVATION === 'true') {
+        console.info('Review and accept the recurring-billing terms, then proceed to payment manually.');
+      } else {
+        await pages.billingDetails.acceptRecurringBillingTerms();
+        await pages.billingDetails.proceedToPayment();
+      }
+      await pages.payment.expectVisible();
+    });
+  }
 
   await test.step('Generate a new test card and add it', async () => {
     await pages.payment.expectVisible();
@@ -400,7 +419,7 @@ test(`Full workflow: signup, activation, sign-in, and Billing verification${stop
   }
 
   await test.step('Cancel the subscription inside the trial', async () => {
-    await pages.subscriptionPortal.cancelSubscriptionControl.click();
+    await pages.subscriptionPortal.cancelFreeTrial();
     for (const selection of planSelections) {
       await pages.subscriptionPortal.expectCancellationResult(`${selection.product} ${selection.plan}`);
     }
