@@ -24,7 +24,8 @@ test('Save a signed-in RPortal session @save-portal-state', async ({ page, pages
   if (path.dirname(target) !== authDir || path.extname(target) !== '.json') {
     throw new Error(`PORTAL_SAVE_STATE_PATH must be a .json file directly in playwright/.auth/, e.g. playwright/.auth/readonly.json. Got "${statePath}".`);
   }
-  testInfo.annotations.push({ type: 'workflow-email', description: email! });
+  // No 'workflow-email' annotation: that would list this sign-in in created-accounts.csv as a new account.
+  testInfo.annotations.push({ type: 'portal-session-email', description: email! });
 
   await test.step('Sign in to the account', async () => {
     await pages.login.goto(process.env.BASE_URL ?? 'https://beta.registeredemail.com');
