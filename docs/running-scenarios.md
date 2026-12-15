@@ -149,7 +149,7 @@ Run the whole safe suite. Every live test shows as **skipped**, which is expecte
 npm test -- --project=chromium
 ```
 
-This also runs `seed.spec.ts` (an empty helper for the test agents) and `test50.spec.ts`, a GitHub search demo that opens github.com and isn't part of RPost testing. To skip that demo, run the files listed below instead.
+This also runs `seed.spec.ts`, an empty helper for the test agents that always passes.
 
 Or run one file at a time:
 
@@ -263,7 +263,7 @@ The test is `tests/dashboard.spec.ts`. Each test opens RPortal as an **existing*
 
 ```powershell
 $env:RUN_LIVE_WORKFLOW = 'true'
-$env:PORTAL_SAVE_STATE_EMAIL = 'kiran1512080219@setumail.com'
+$env:PORTAL_SAVE_STATE_EMAIL = 'kiran1412232844@setumail.com'   # an account still on its free trial
 $env:PORTAL_SAVE_STATE_PATH = 'playwright/.auth/readonly.json'
 npm run auth:save
 ```
@@ -323,6 +323,7 @@ These checks need extra test accounts or page URLs that the QA environment owner
 | `Outcome: existing account` | The email is already registered | Not a failure. Use a new email, or resume with `E2E_SIGNUP_EMAIL`. |
 | Waits about 15 minutes, then `Timeout 900000ms exceeded while waiting on the predicate` in a SetuMail step | The OTP or activation email didn't arrive | Check the SetuMail inbox by hand, then run again. To wait longer, raise `E2E_EMAIL_DELIVERY_TIMEOUT_MS`. |
 | `EBUSY … created-accounts.csv` | The CSV is open in Excel or an editor | Close it. That run's row went to `created-accounts.pending.csv`. |
+| A dashboard test fails at "Open the subscription portal from the dashboard menu": `Expected pattern: /\/Billing\/Dashboard$/`, `Received: …/dashboard` | **Known RPortal issue (seen 15 Dec 2026):** clicking **Billing** in the portal's left menu reloads the dashboard instead of opening Billing, with both saved and fresh logins. The Billing page itself works if opened directly. | Not a test problem. Report it to the RPortal team; the read-only Billing check and the Billing checks at the end of the full workflow fail until it's fixed. |
 | `Target page, context or browser has been closed` | The browser window was closed during the run | Don't close the window. The rate-limit waits look idle, but the run is still going. |
 
 ---
