@@ -18,6 +18,8 @@ test.describe('RPortal dashboard', () => {
       process.env.RUN_LIVE_WORKFLOW !== 'true' || !dashboardUrl || !storageState,
       'Requires an authenticated portal storage state and verified dashboard URL.',
     );
+    // RPortal's dashboard is slow to finish loading; the default 30 s doesn't cover the page plus the checks.
+    test.setTimeout(2 * 60 * 1000);
 
     await page.goto(dashboardUrl!);
     await pages.portalDashboard.expectVisible();
