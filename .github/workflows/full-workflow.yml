@@ -36,7 +36,7 @@ on:
         description: Pardot bucket each account is left in (purchased charges the test card; cancellation cancels the trial)
         type: choice
         options: [completed, email-verified, billing, password-pending, pending-activation, post-activation, purchased, cancellation]
-        default: completed
+        default: email-verified
       account_count:
         description: Accounts to create, one after another (1-7; about 45 min each, 6 h job limit)
         type: string
