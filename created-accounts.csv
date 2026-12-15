@@ -49,3 +49,4 @@ recorded_at,email,status,outcome,plans,billing_period,test,pardot_bucket,bucket_
 2026-12-15T09:18:28.294Z,kiran1512144721@setumail.com,FAILED,,RSign Personal,Annually,"Full workflow: signup, activation, sign-in, and Billing verification",,
 2026-12-15T09:49:35.607Z,kiran1512144721@setumail.com,FAILED,,RSign Personal,Annually,"Full workflow: signup, activation, sign-in, and Billing verification",,
 2026-12-15T10:14:47.180Z,kiran1512154346@setumail.com,PASSED,Stopped at Billing bucket.,RMail Personal,Monthly,"Full workflow: signup, activation, sign-in, and Billing verification [stop: billing]",Billing,2026-12-15T10:14:47.041Z
+2026-12-15T10:57:52.086Z,kiran1512162639@setumail.com,PASSED,Stopped at Billing bucket.,RMail Personal,Monthly,"Full workflow: signup, activation, sign-in, and Billing verification [stop: billing]",Billing,2026-12-15T10:57:51.895Z
