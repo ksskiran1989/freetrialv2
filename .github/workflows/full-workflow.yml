@@ -40,7 +40,7 @@ on:
       account_count:
         description: Accounts to create, one after another (1-7; about 45 min each, 6 h job limit)
         type: string
-        default: '3'
+        default: '1'
 
 concurrency:
   group: freetrial-full-workflow
@@ -68,7 +68,7 @@ jobs:
       RDOCS_PLAN: ${{ inputs.rdocs_plan || 'None' }}
       E2E_BILLING_PERIOD: ${{ inputs.billing_period || 'Monthly' }}
       STOP_AT_BUCKET: ${{ inputs.stop_at_bucket || 'completed' }}
-      ACCOUNT_COUNT: ${{ inputs.account_count || '3' }}
+      ACCOUNT_COUNT: ${{ inputs.account_count || '1' }}
 
     steps:
       - uses: actions/checkout@v4

@@ -28,14 +28,14 @@ For local on-demand runs with Edge, see [jenkins.md](jenkins.md).
 | `rdocs_plan` | `None` | RDocs plan |
 | `billing_period` | `Monthly` | `Monthly` or `Annually`, for every selected plan |
 | `stop_at_bucket` | `completed` | Pardot bucket each account is left in. `email-verified` and `billing` never enter a card. `purchased` clicks Activate Now (charges the test card) and `cancellation` cancels the trial; choosing either is the opt-in for that action. See the README table. |
-| `account_count` | `3` | Accounts per run, one after another: 1–7 |
+| `account_count` | `1` | Accounts per run, one after another: 1–7 |
 
 Scheduled runs always use the defaults. To change them or the time, edit the workflow file (`default:` values and `cron`) and push to `main`. The cron is in UTC: subtract 5:30 from IST. For example, `30 1 * * *` is 07:00 IST and `30 0 * * 1-5` is 06:00 IST on weekdays.
 
 ## Limits
 
 - **Time:** a GitHub-hosted job stops after 6 hours. An account can take up to about 45 minutes (the activation email wait alone is up to 15), so `account_count` is capped at 7.
-- **Minutes:** Linux minutes are free for public repos. A private repo on the Free plan includes 2,000 minutes a month; three accounts a day uses about 30–60 minutes, so roughly 900–1,800 a month. Check usage under your GitHub **Settings → Billing**.
+- **Minutes:** Linux minutes are free for public repos. A private repo on the Free plan includes 2,000 minutes a month; one account a day uses about 10–20 minutes, so roughly 300–600 a month. Check usage under your GitHub **Settings → Billing**.
 - **Inactivity:** in a public repo, GitHub turns off scheduled workflows after 60 days without commits. Turn the schedule back on from the workflow's page in **Actions**.
 - **Overlap:** a run waits for the previous one to finish (`concurrency`), like Jenkins' `disableConcurrentBuilds`.
 
