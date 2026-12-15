@@ -97,7 +97,8 @@ export class PaymentPage {
     this.cvv = this.cardFrame.getByRole('textbox', { name: 'CVV *' });
     this.cardholderName = this.cardFrame.getByRole('textbox', { name: 'Cardholder Name *' });
     this.cardAlert = this.cardFrame.getByRole('alert');
-    this.addCardButton = this.cardFrame.getByRole('button', { name: 'Add Card' });
+    // QA's card form labels the button "Add Card"; production's (trial.rpost.com) labels it "submit".
+    this.addCardButton = this.cardFrame.getByRole('button', { name: /^(Add Card|submit)$/i });
     this.startUsingButton = page.getByRole('button', { name: 'Start Using' });
   }
 
