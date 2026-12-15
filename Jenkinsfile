@@ -1,5 +1,6 @@
-// Scheduled RPost Free Trial V2 full-lifecycle run (QA).
-// Runs tests/full-lifecycle.spec.ts unattended on a Windows Jenkins node with installed Microsoft Edge.
+// On-demand RPost Free Trial V2 full-lifecycle run (QA) on the local Windows Jenkins.
+// The daily 06:00 IST run is on GitHub Actions (.github/workflows/full-workflow.yml), so this job has no schedule.
+// Runs tests/full-lifecycle.spec.ts on a Windows Jenkins node with installed Microsoft Edge.
 // Each build CREATES real QA accounts, saves a generated test card and accepts recurring billing.
 // Setup: docs/jenkins.md
 
@@ -7,15 +8,9 @@ pipeline {
   // The Windows machine running Jenkins (needs Node.js, Git and Microsoft Edge).
   agent any
 
-  triggers {
-    // Daily at 06:00 IST. Scheduled builds use the parameter defaults below.
-    cron('''TZ=Asia/Kolkata
-0 6 * * *''')
-  }
-
   parameters {
     // One dropdown per product: pick a plan tier, or None to leave that product out.
-    // The first choice in each list is the default, which the scheduled 06:00 builds use.
+    // The first choice in each list is the default.
     choice(name: 'RMAIL_PLAN', choices: ['None', 'Personal', 'Standard', 'Business'],
       description: 'RMail plan to sign up for, or None.')
     choice(name: 'RSIGN_PLAN', choices: ['Personal', 'None', 'Standard', 'Business'],
@@ -24,7 +19,7 @@ pipeline {
       description: 'RDocs plan to sign up for, or None.')
     choice(name: 'BILLING_PERIOD', choices: ['Monthly', 'Annually'],
       description: 'Billing period for every selected plan (E2E_BILLING_PERIOD).')
-    // Pardot bucket to stop in (E2E_STOP_AT_BUCKET). completed = full run, used by the scheduled builds.
+    // Pardot bucket to stop in (E2E_STOP_AT_BUCKET). completed = full run.
     // purchased clicks Activate Now (charges the test card); cancellation cancels the new subscription.
     choice(name: 'STOP_AT_BUCKET',
       choices: ['completed', 'email-verified', 'billing', 'password-pending', 'pending-activation', 'post-activation', 'purchased', 'cancellation'],

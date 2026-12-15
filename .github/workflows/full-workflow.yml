@@ -1,0 +1,158 @@
+# Scheduled RPost Free Trial V2 full-lifecycle run (QA) on GitHub-hosted runners.
+# Runs tests/full-lifecycle.spec.ts unattended, so it works while every local PC is off.
+# Each run CREATES real QA accounts, saves a generated test card and accepts recurring billing.
+# Setup: docs/github-actions.md. Mirrors the Jenkinsfile (local, on-demand runs).
+
+name: Full workflow
+
+on:
+  schedule:
+    # 00:30 UTC = 06:00 IST, daily. Scheduled runs use the input defaults below.
+    # Only runs from the default branch (main); GitHub may start it a few minutes late.
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+    inputs:
+      rmail_plan:
+        description: RMail plan to sign up for, or None
+        type: choice
+        options: [None, Personal, Standard, Business]
+        default: None
+      rsign_plan:
+        description: RSign plan to sign up for, or None
+        type: choice
+        options: [None, Personal, Standard, Business]
+        default: Personal
+      rdocs_plan:
+        description: RDocs plan to sign up for, or None
+        type: choice
+        options: [None, Personal, Standard, Business]
+        default: None
+      billing_period:
+        description: Billing period for every selected plan
+        type: choice
+        options: [Monthly, Annually]
+        default: Monthly
+      stop_at_bucket:
+        description: Pardot bucket each account is left in (purchased charges the test card; cancellation cancels the trial)
+        type: choice
+        options: [completed, email-verified, billing, password-pending, pending-activation, post-activation, purchased, cancellation]
+        default: completed
+      account_count:
+        description: Accounts to create, one after another (1-7; about 45 min each, 6 h job limit)
+        type: string
+        default: '3'
+
+concurrency:
+  group: freetrial-full-workflow
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  full-workflow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      CI: 'true'
+      RUN_LIVE_WORKFLOW: 'true'
+      QA_PAYMENT_TEST_MODE: 'true'
+      ACCEPT_RECURRING_TERMS: 'true'
+      E2E_EMAIL_PROVIDER: setumail
+      # No desktop on the runner; Linux uses Playwright's bundled Chromium (no channel).
+      PLAYWRIGHT_HEADLESS: 'true'
+      PLAYWRIGHT_MAXIMIZE: 'false'
+      # Inputs are empty on scheduled runs, so fall back to the same defaults.
+      RMAIL_PLAN: ${{ inputs.rmail_plan || 'None' }}
+      RSIGN_PLAN: ${{ inputs.rsign_plan || 'Personal' }}
+      RDOCS_PLAN: ${{ inputs.rdocs_plan || 'None' }}
+      E2E_BILLING_PERIOD: ${{ inputs.billing_period || 'Monthly' }}
+      STOP_AT_BUCKET: ${{ inputs.stop_at_bucket || 'completed' }}
+      ACCOUNT_COUNT: ${{ inputs.account_count || '3' }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Validate inputs and build the run settings
+        run: |
+          set -euo pipefail
+          if ! [[ "$ACCOUNT_COUNT" =~ ^[1-7]$ ]]; then
+            echo "::error::account_count must be a whole number from 1 to 7 (6-hour job limit)."
+            exit 1
+          fi
+          combos=()
+          for pair in "RMail:$RMAIL_PLAN" "RSign:$RSIGN_PLAN" "RDocs:$RDOCS_PLAN"; do
+            product="${pair%%:*}"; plan="${pair#*:}"
+            case "$plan" in
+              None) ;;
+              Personal|Standard|Business) combos+=("{\"product\":\"$product\",\"plan\":\"$plan\"}") ;;
+              *) echo "::error::Unknown plan '$plan' for $product."; exit 1 ;;
+            esac
+          done
+          if [ ${#combos[@]} -eq 0 ]; then
+            echo "::error::Choose a plan for at least one product (rmail_plan, rsign_plan or rdocs_plan)."
+            exit 1
+          fi
+          json="[$(IFS=,; echo "${combos[*]}")]"
+          echo "E2E_SELECTED_PLAN_COMBINATIONS=$json" >> "$GITHUB_ENV"
+          echo "E2E_STOP_AT_BUCKET=$STOP_AT_BUCKET" >> "$GITHUB_ENV"
+          # Choosing purchased or cancellation is the explicit opt-in for that portal action.
+          if [ "$STOP_AT_BUCKET" = purchased ]; then echo "PORTAL_ALLOW_PAID_CONVERSION=true" >> "$GITHUB_ENV"; fi
+          if [ "$STOP_AT_BUCKET" = cancellation ]; then echo "PORTAL_ALLOW_CANCELLATION=true" >> "$GITHUB_ENV"; fi
+          # Rows already in the checked-out CSV, so the summary lists only this run's accounts.
+          echo "CSV_ROWS_BEFORE=$( [ -f created-accounts.csv ] && wc -l < created-accounts.csv || echo 0 )" >> "$GITHUB_ENV"
+          echo "Plans: $json | Billing: $E2E_BILLING_PERIOD | Stop at bucket: $STOP_AT_BUCKET | Accounts: $ACCOUNT_COUNT"
+
+      - name: Full workflow
+        env:
+          E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}
+        run: |
+          if [ -z "$E2E_PASSWORD" ]; then
+            echo "::error::Repository secret E2E_PASSWORD is not set (see docs/github-actions.md)."
+            exit 1
+          fi
+          npx playwright test tests/full-lifecycle.spec.ts --project=chromium --repeat-each="$ACCOUNT_COUNT"
+
+      - name: List the accounts this run created
+        if: always()
+        run: |
+          {
+            echo "### Accounts created"
+            echo
+            echo "Plans: \`${E2E_SELECTED_PLAN_COMBINATIONS:-n/a}\` | Billing: $E2E_BILLING_PERIOD | Stop at bucket: $STOP_AT_BUCKET"
+            echo
+            if [ -f created-accounts.csv ] && [ "$(wc -l < created-accounts.csv)" -gt "${CSV_ROWS_BEFORE:-0}" ]; then
+              echo '```'
+              head -n 1 created-accounts.csv
+              tail -n +"$(( ${CSV_ROWS_BEFORE:-0} + 1 ))" created-accounts.csv
+              echo '```'
+            else
+              echo "No accounts were recorded."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload report and results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-workflow-${{ github.run_number }}
+          path: |
+            playwright-report/
+            test-results/
+            created-accounts*.csv
+          retention-days: 30
+          if-no-files-found: ignore

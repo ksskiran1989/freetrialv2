@@ -44,7 +44,7 @@ Set `E2E_STOP_AFTER_ACTIVATION=true` to stop the full-lifecycle test after email
 
 `email-verified` needs only `RUN_LIVE_WORKFLOW=true` and the plan and billing variables. `billing` also needs `ACCEPT_RECURRING_TERMS=true`, because submitting the billing details accepts the recurring terms; it never enters a card, so `QA_PAYMENT_TEST_MODE` and `E2E_PASSWORD` aren't needed. A signup that the app resumes on the Add Card page is already in Billing, so `billing` stops there without running any step. An unknown value fails before any account is created. `payment-failed` is rejected until a declining test card is available. Each stopped run records the bucket and entry time in `created-accounts.csv` (`pardot_bucket`, `bucket_entered_at`) and in the run summary.
 
-To run the full workflow on a schedule without your PC (Jenkins on an always-on Linux machine), see [docs/jenkins.md](docs/jenkins.md).
+The full workflow also runs daily at 06:00 IST on GitHub Actions, so it doesn't need your PC: see [docs/github-actions.md](docs/github-actions.md). For on-demand runs from the local Jenkins (Windows, Edge), see [docs/jenkins.md](docs/jenkins.md).
 
 ### Email providers and delivery metrics
 
