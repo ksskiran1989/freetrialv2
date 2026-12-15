@@ -178,23 +178,30 @@ test(`Full workflow: signup, activation, sign-in, and Billing verification${stop
     return;
   }
 
-  // An unfinished signup (no card saved yet) is resumed on the payment page with its earlier plan
-  // and billing details, so the OTP, plan and billing steps are skipped.
-  const resumedAtPayment = signupOutcome === 'resume-payment';
-  if (resumedAtPayment) {
-    testInfo.annotations.push({ type: 'workflow-resumed', description: 'Unfinished signup resumed at the payment page; OTP, plans and billing skipped.' });
-    console.info('The app resumed this unfinished signup at the payment page; skipping OTP, plan selection and billing details.');
-    if (stopBucket === 'email-verified' || stopBucket === 'billing') {
+  // An unfinished signup is resumed where it stopped, without an OTP: on the Billing details page
+  // (plans saved, billing not submitted) or on the payment page (billing submitted, no card saved).
+  // The steps before that page are skipped.
+  const resumeAt = signupOutcome === 'resume-payment' ? 'payment' : signupOutcome === 'resume-billing' ? 'billing' : undefined;
+  if (resumeAt) {
+    const skipped = resumeAt === 'payment' ? 'OTP, plans and billing' : 'OTP and plans';
+    testInfo.annotations.push({ type: 'workflow-resumed', description: `Unfinished signup resumed at the ${resumeAt} page; ${skipped} skipped.` });
+    console.info(`The app resumed this unfinished signup at the ${resumeAt} page; skipping ${skipped}.`);
+    if (resumeAt === 'payment' && stopBucket === 'billing') {
+      // Billing details are already submitted and no card is saved: the contact is in Billing.
+      await stopHere('billing', () => pages.payment.expectVisible());
+      return;
+    }
+    if (stopBucket === 'email-verified') {
       testInfo.annotations.push({
         type: 'workflow-outcome',
-        description: `Resumed at payment; contact is already past the ${SLUG_TO_BUCKET[stopBucket]} bucket. No steps were run.`,
+        description: `Resumed at ${resumeAt}; contact is already past the ${SLUG_TO_BUCKET[stopBucket]} bucket. No steps were run.`,
       });
       console.info(`This contact is already past the ${SLUG_TO_BUCKET[stopBucket]} bucket; nothing to do for E2E_STOP_AT_BUCKET=${stopBucket}.`);
       return;
     }
   }
 
-  if (!resumedAtPayment) {
+  if (!resumeAt) {
     await test.step('Verify OTP before any configured Pardot browser request', async () => {
       await pages.emailVerification.expectVisible();
       const submittedAt = Number(testInfo.annotations.find(({ type }) => type === 'email-submit-time')?.description);
@@ -242,12 +249,19 @@ test(`Full workflow: signup, activation, sign-in, and Billing verification${stop
       await pages.productsAndPlans.continue();
       await pages.billingDetails.expectVisible();
     });
+  }
+
+  if (resumeAt !== 'payment') {
+    await pages.billingDetails.expectVisible();
 
     if (stopBucket === 'billing') {
-      await test.step('Fill company and billing details without proceeding to payment', async () => {
+      await test.step('Submit company and billing details, then stop on Add Card without a card', async () => {
         await pages.billingDetails.fillCompanyDetails(details);
+        await pages.billingDetails.acceptRecurringBillingTerms();
+        await pages.billingDetails.proceedToPayment();
+        await pages.payment.expectVisible();
       });
-      await stopHere('billing', () => pages.billingDetails.expectVisible());
+      await stopHere('billing', () => pages.payment.expectVisible());
       return;
     }
 

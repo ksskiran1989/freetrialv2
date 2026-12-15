@@ -258,9 +258,10 @@ test.describe('Workflow stop bucket selector (E2E_STOP_AT_BUCKET)', () => {
     expect(() => parseStopBucket({ E2E_STOP_AT_BUCKET: 'payment-failed' })).toThrow('needs a declining test card');
   });
 
-  test('email-verified and billing need no payment, consent or password flags', async () => {
+  test('email-verified needs no flags; billing needs only recurring-terms consent', async () => {
     expect(missingFlags('email-verified', {})).toEqual([]);
-    expect(missingFlags('billing', {})).toEqual([]);
+    expect(missingFlags('billing', {})).toEqual(['ACCEPT_RECURRING_TERMS']);
+    expect(missingFlags('billing', { ACCEPT_RECURRING_TERMS: 'true' })).toEqual([]);
   });
 
   test('later buckets add payment, password and portal opt-ins', async () => {

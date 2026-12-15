@@ -192,8 +192,11 @@ export function stopOrder(slug: StopBucketSlug): number {
 export function requiredFlags(slug: StopBucketSlug): string[] {
   const order = stopOrder(slug);
   const flags: string[] = [];
+  // Billing submits the billing details, which accepts the recurring-billing terms; no card is entered.
   if (order >= stopOrder('password-pending')) {
     flags.push('QA_PAYMENT_TEST_MODE', 'ACCEPT_RECURRING_TERMS');
+  } else if (slug === 'billing') {
+    flags.push('ACCEPT_RECURRING_TERMS');
   }
   if (order >= stopOrder('pending-activation')) {
     flags.push('E2E_PASSWORD');

@@ -34,7 +34,7 @@ Set `E2E_STOP_AFTER_ACTIVATION=true` to stop the full-lifecycle test after email
 | `E2E_STOP_AT_BUCKET` | Runs through | Stops before |
 |---|---|---|
 | `email-verified` | Email capture, OTP; Products & Plans page shown | Choosing any plan |
-| `billing` | Plans saved; Billing page with company details filled in | Recurring terms, Proceed to Payment, any card |
+| `billing` | Plans saved; billing details filled in, recurring terms accepted and submitted; Add Card page shown (needs `ACCEPT_RECURRING_TERMS=true`) | Adding any card |
 | `password-pending` | Card added; password page shown | Creating the password |
 | `pending-activation` | Password created; activation pending | Opening the activation email |
 | `post-activation` | Account activated | Signing in |
@@ -42,7 +42,7 @@ Set `E2E_STOP_AFTER_ACTIVATION=true` to stop the full-lifecycle test after email
 | `purchased` | Full run, then **Activate Now** (charges the test card; needs `PORTAL_ALLOW_PAID_CONVERSION=true`) | — |
 | `cancellation` | Full run, then **Cancel** (needs `PORTAL_ALLOW_CANCELLATION=true`) | — |
 
-`email-verified` and `billing` need only `RUN_LIVE_WORKFLOW=true` and the plan and billing variables. They never enter a card or accept recurring terms, so `QA_PAYMENT_TEST_MODE`, `ACCEPT_RECURRING_TERMS` and `E2E_PASSWORD` aren't needed. An unknown value fails before any account is created. `payment-failed` is rejected until a declining test card is available. Each stopped run records the bucket and entry time in `created-accounts.csv` (`pardot_bucket`, `bucket_entered_at`) and in the run summary.
+`email-verified` needs only `RUN_LIVE_WORKFLOW=true` and the plan and billing variables. `billing` also needs `ACCEPT_RECURRING_TERMS=true`, because submitting the billing details accepts the recurring terms; it never enters a card, so `QA_PAYMENT_TEST_MODE` and `E2E_PASSWORD` aren't needed. A signup that the app resumes on the Add Card page is already in Billing, so `billing` stops there without running any step. An unknown value fails before any account is created. `payment-failed` is rejected until a declining test card is available. Each stopped run records the bucket and entry time in `created-accounts.csv` (`pardot_bucket`, `bucket_entered_at`) and in the run summary.
 
 To run the full workflow on a schedule without your PC (Jenkins on an always-on Linux machine), see [docs/jenkins.md](docs/jenkins.md).
 

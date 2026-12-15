@@ -18,7 +18,7 @@ export function signupUrl(env: NodeJS.ProcessEnv = process.env): string {
   return url.toString();
 }
 
-export type SignupRoute = 'new-account' | 'existing-account' | 'resume-payment';
+export type SignupRoute = 'new-account' | 'existing-account' | 'resume-billing' | 'resume-payment';
 
 export class EmailCapturePage {
   readonly emailInput: Locator;
@@ -55,6 +55,8 @@ export class EmailCapturePage {
    * Where the app sends an email after submit:
    * - new-account: OTP verification page.
    * - existing-account: login route or an "already registered" message.
+   * - resume-billing: a signup with plans saved but billing details not submitted is resumed on
+   *   the Billing details page, without an OTP.
    * - resume-payment: a signup that stopped before a card was saved is resumed directly on the
    *   payment (Add Card) page with its earlier plan and billing details, without an OTP.
    */
@@ -74,6 +76,10 @@ export class EmailCapturePage {
           outcome = 'resume-payment';
           return true;
         }
+        if (/\/free-trial\/billing(?:[/?#]|$)/i.test(this.page.url())) {
+          outcome = 'resume-billing';
+          return true;
+        }
         if (
           /\/login(?:[/?#]|$)/i.test(this.page.url())
           || await existingAccountMessage.isVisible()
@@ -91,7 +97,7 @@ export class EmailCapturePage {
       { timeout: 90_000, intervals: [250, 500, 1_000] },
     ).toBe(true).catch((error: Error) => {
       throw new Error(
-        `Email submit did not reach OTP verification, an existing-account route, or a resumed payment page (last path: ${lastPath}). ${error.message}`,
+        `Email submit did not reach OTP verification, an existing-account route, or a resumed billing or payment page (last path: ${lastPath}). ${error.message}`,
       );
     });
 

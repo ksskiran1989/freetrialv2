@@ -16,7 +16,7 @@ const selections = products.flatMap((product) =>
 // (payment-failed is left out: it needs a declining test card).
 const stopBuckets = [
   { slug: 'email-verified', label: 'Email Verified - stop after OTP, before choosing plans' },
-  { slug: 'billing', label: 'Billing - stop on the Billing page, no card' },
+  { slug: 'billing', label: 'Billing - submit billing details, stop on Add Card, no card' },
   { slug: 'password-pending', label: 'Password Pending - card added, stop before creating the password' },
   { slug: 'pending-activation', label: 'Pending Activation - password created, activation email not opened' },
   { slug: 'post-activation', label: 'Post Activation - activated, never signed in' },
@@ -198,6 +198,8 @@ async function main() {
       RUN_LIVE_WORKFLOW: 'true',
       E2E_STOP_AT_BUCKET: stopBucket,
       ...(needsPayment ? { QA_PAYMENT_TEST_MODE: 'true', ACCEPT_RECURRING_TERMS: 'true' } : {}),
+      // Billing submits the billing details (accepting the recurring terms) and stops on Add Card.
+      ...(stopBucket === 'billing' ? { ACCEPT_RECURRING_TERMS: 'true' } : {}),
       ...portalFlags,
     },
   });
