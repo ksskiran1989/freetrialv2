@@ -179,11 +179,14 @@ test(`Full workflow: signup, activation, sign-in, and Billing verification${stop
   }
 
   // An unfinished signup is resumed where it stopped, without an OTP: on the Billing details page
-  // (plans saved, billing not submitted) or on the payment page (billing submitted, no card saved).
-  // The steps before that page are skipped.
-  const resumeAt = signupOutcome === 'resume-payment' ? 'payment' : signupOutcome === 'resume-billing' ? 'billing' : undefined;
+  // (plans saved, billing not submitted), on the payment page (billing submitted, no card saved) or on
+  // the password page (card saved, no password). The steps before that page are skipped.
+  const resumeAt = signupOutcome === 'resume-password' ? 'password'
+    : signupOutcome === 'resume-payment' ? 'payment'
+      : signupOutcome === 'resume-billing' ? 'billing' : undefined;
   if (resumeAt) {
-    const skipped = resumeAt === 'payment' ? 'OTP, plans and billing' : 'OTP and plans';
+    const skipped = resumeAt === 'password' ? 'OTP, plans, billing and card'
+      : resumeAt === 'payment' ? 'OTP, plans and billing' : 'OTP and plans';
     testInfo.annotations.push({ type: 'workflow-resumed', description: `Unfinished signup resumed at the ${resumeAt} page; ${skipped} skipped.` });
     console.info(`The app resumed this unfinished signup at the ${resumeAt} page; skipping ${skipped}.`);
     if (resumeAt === 'payment' && stopBucket === 'billing') {
@@ -191,7 +194,12 @@ test(`Full workflow: signup, activation, sign-in, and Billing verification${stop
       await stopHere('billing', () => pages.payment.expectVisible());
       return;
     }
-    if (stopBucket === 'email-verified') {
+    if (resumeAt === 'password' && stopBucket === 'password-pending') {
+      // A card is saved and no password exists: the contact is in Password Pending.
+      await stopHere('password-pending', () => expect(page).toHaveURL(/\/free-trial\/password/));
+      return;
+    }
+    if (stopBucket === 'email-verified' || (resumeAt === 'password' && stopBucket === 'billing')) {
       testInfo.annotations.push({
         type: 'workflow-outcome',
         description: `Resumed at ${resumeAt}; contact is already past the ${SLUG_TO_BUCKET[stopBucket]} bucket. No steps were run.`,
@@ -251,7 +259,7 @@ test(`Full workflow: signup, activation, sign-in, and Billing verification${stop
     });
   }
 
-  if (resumeAt !== 'payment') {
+  if (resumeAt !== 'payment' && resumeAt !== 'password') {
     await pages.billingDetails.expectVisible();
 
     if (stopBucket === 'billing') {
@@ -277,81 +285,84 @@ test(`Full workflow: signup, activation, sign-in, and Billing verification${stop
     });
   }
 
-  await test.step('Generate a new test card and add it', async () => {
-    await pages.payment.expectVisible();
-    if (process.env.E2E_MANUAL_CARD === 'true') {
-      await page.bringToFront();
-      testInfo.annotations.push({ type: 'workflow-card', description: 'Card entered manually.' });
-      console.info('Paused at Add Card: enter the card details, click Add Card, then click "Start Using" yourself. The workflow continues on the password page (waits up to 30 minutes).');
-      await expect(page).toHaveURL(/\/free-trial\/password/, { timeout: 30 * 60 * 1000 });
-      return;
-    }
-    // Every Add Card error drops the failed card and uses a newly generated NEAPay card; the old card's
-    // details are never re-entered. "Too many submissions" also waits and reloads the form first
-    // (see addCardWithRetry). A session that still fails (reCAPTCHA block, rate limit, decline) is
-    // abandoned: after a back-off the payment page is reloaded and a new session starts with a new
-    // card, up to cardSessions.maxSessions.
-    const maxAttempts = Number(process.env.CARD_ENTRY_MAX_ATTEMPTS ?? 3);
-    let cardsGenerated = 0;
-    const generateCard = async (): Promise<GeneratedTestCard> => {
-      const generator = await NeaPayCardGeneratorPage.open(page.context());
-      const card = await generator.generateFreshCard().finally(() => generator.close());
-      await page.bringToFront();
-      cardsGenerated += 1;
-      console.info(`Generated new ${card.brand} test card #${cardsGenerated} ending ${card.cardNumber.slice(-4)} for payment.`);
-      return card;
-    };
-    let lastError: unknown;
-    let cardAdded = false;
-    for (let session = 1; session <= cardSessions.maxSessions && !cardAdded; session += 1) {
-      if (session > 1) {
-        console.warn(
-          `Card session ${session - 1} of ${cardSessions.maxSessions} failed (${(lastError as Error).message}); `
-          + `waiting ${Math.round(cardSessions.waitMs / 1000)} s, then retrying with a new card.`,
-        );
-        await waitOutRateLimit(cardSessions.waitMs);
-        await pages.payment.restartSession();
+  // A signup resumed on the password page already has a saved card.
+  if (resumeAt !== 'password') {
+    await test.step('Generate a new test card and add it', async () => {
+      await pages.payment.expectVisible();
+      if (process.env.E2E_MANUAL_CARD === 'true') {
+        await page.bringToFront();
+        testInfo.annotations.push({ type: 'workflow-card', description: 'Card entered manually.' });
+        console.info('Paused at Add Card: enter the card details, click Add Card, then click "Start Using" yourself. The workflow continues on the password page (waits up to 30 minutes).');
+        await expect(page).toHaveURL(/\/free-trial\/password/, { timeout: 30 * 60 * 1000 });
+        return;
       }
-      await pages.payment.fillCard(await generateCard());
-      try {
-        const { attempts, rateLimitWaits } = await pages.payment.addCardWithRetry(generateCard, maxAttempts, undefined, rateLimit);
-        testInfo.annotations.push({ type: 'card-entry-attempts', description: String(attempts) });
-        testInfo.annotations.push({ type: 'cards-generated', description: String(cardsGenerated) });
-        if (rateLimitWaits > 0) {
-          testInfo.annotations.push({ type: 'card-rate-limit-waits', description: String(rateLimitWaits) });
+      // Every Add Card error drops the failed card and uses a newly generated NEAPay card; the old card's
+      // details are never re-entered. "Too many submissions" also waits and reloads the form first
+      // (see addCardWithRetry). A session that still fails (reCAPTCHA block, rate limit, decline) is
+      // abandoned: after a back-off the payment page is reloaded and a new session starts with a new
+      // card, up to cardSessions.maxSessions.
+      const maxAttempts = Number(process.env.CARD_ENTRY_MAX_ATTEMPTS ?? 3);
+      let cardsGenerated = 0;
+      const generateCard = async (): Promise<GeneratedTestCard> => {
+        const generator = await NeaPayCardGeneratorPage.open(page.context());
+        const card = await generator.generateFreshCard().finally(() => generator.close());
+        await page.bringToFront();
+        cardsGenerated += 1;
+        console.info(`Generated new ${card.brand} test card #${cardsGenerated} ending ${card.cardNumber.slice(-4)} for payment.`);
+        return card;
+      };
+      let lastError: unknown;
+      let cardAdded = false;
+      for (let session = 1; session <= cardSessions.maxSessions && !cardAdded; session += 1) {
+        if (session > 1) {
+          console.warn(
+            `Card session ${session - 1} of ${cardSessions.maxSessions} failed (${(lastError as Error).message}); `
+            + `waiting ${Math.round(cardSessions.waitMs / 1000)} s, then retrying with a new card.`,
+          );
+          await waitOutRateLimit(cardSessions.waitMs);
+          await pages.payment.restartSession();
         }
-        testInfo.annotations.push({ type: 'card-sessions', description: String(session) });
-        cardAdded = true;
-      } catch (error) {
-        // Only card-form failures start a new session; anything else (closed browser, page error) fails now.
-        if (!(error instanceof CardEntryError)) {
+        await pages.payment.fillCard(await generateCard());
+        try {
+          const { attempts, rateLimitWaits } = await pages.payment.addCardWithRetry(generateCard, maxAttempts, undefined, rateLimit);
+          testInfo.annotations.push({ type: 'card-entry-attempts', description: String(attempts) });
+          testInfo.annotations.push({ type: 'cards-generated', description: String(cardsGenerated) });
+          if (rateLimitWaits > 0) {
+            testInfo.annotations.push({ type: 'card-rate-limit-waits', description: String(rateLimitWaits) });
+          }
+          testInfo.annotations.push({ type: 'card-sessions', description: String(session) });
+          cardAdded = true;
+        } catch (error) {
+          // Only card-form failures start a new session; anything else (closed browser, page error) fails now.
+          if (!(error instanceof CardEntryError)) {
+            throw error;
+          }
+          lastError = error;
+        }
+      }
+      if (!cardAdded) {
+        const error = lastError as CardEntryError;
+        testInfo.annotations.push({ type: 'card-sessions', description: String(cardSessions.maxSessions) });
+        // Every session failed. A reCAPTCHA block or rate limit hands over to the person at a headed run.
+        // Headless runs (Jenkins) have no one to hand over to, and other card errors aren't the page's
+        // protection, so those fail with the error.
+        if (!error.blockedByPaymentPage || headless) {
           throw error;
         }
-        lastError = error;
+        testInfo.annotations.push({ type: 'card-entry-attempts', description: String(maxAttempts) });
+        testInfo.annotations.push({ type: 'cards-generated', description: String(cardsGenerated) });
+        testInfo.annotations.push({ type: 'workflow-card', description: 'Payment page blocked automated card entry (reCAPTCHA or rate limit); card finished manually.' });
+        await page.bringToFront();
+        console.warn(`${error.message}`);
+        console.info('Paused at Add Card: the payment page blocked automated entry. Finish the card yourself (click Add Card, then "Start Using"). The workflow continues on the password page (waits up to 30 minutes).');
+        await expect(page).toHaveURL(/\/free-trial\/password/, { timeout: 30 * 60 * 1000 });
+        return;
       }
-    }
-    if (!cardAdded) {
-      const error = lastError as CardEntryError;
-      testInfo.annotations.push({ type: 'card-sessions', description: String(cardSessions.maxSessions) });
-      // Every session failed. A reCAPTCHA block or rate limit hands over to the person at a headed run.
-      // Headless runs (Jenkins) have no one to hand over to, and other card errors aren't the page's
-      // protection, so those fail with the error.
-      if (!error.blockedByPaymentPage || headless) {
-        throw error;
-      }
-      testInfo.annotations.push({ type: 'card-entry-attempts', description: String(maxAttempts) });
-      testInfo.annotations.push({ type: 'cards-generated', description: String(cardsGenerated) });
-      testInfo.annotations.push({ type: 'workflow-card', description: 'Payment page blocked automated card entry (reCAPTCHA or rate limit); card finished manually.' });
-      await page.bringToFront();
-      console.warn(`${error.message}`);
-      console.info('Paused at Add Card: the payment page blocked automated entry. Finish the card yourself (click Add Card, then "Start Using"). The workflow continues on the password page (waits up to 30 minutes).');
-      await expect(page).toHaveURL(/\/free-trial\/password/, { timeout: 30 * 60 * 1000 });
-      return;
-    }
-    await expect(pages.payment.startUsingButton).toBeEnabled();
-    await pages.payment.startUsing();
-    await expect(page).toHaveURL(/\/free-trial\/password/, { timeout: 12 * 60 * 1000 });
-  });
+      await expect(pages.payment.startUsingButton).toBeEnabled();
+      await pages.payment.startUsing();
+      await expect(page).toHaveURL(/\/free-trial\/password/, { timeout: 12 * 60 * 1000 });
+    });
+  }
 
   if (stopBucket === 'password-pending') {
     await stopHere('password-pending', () => expect(page).toHaveURL(/\/free-trial\/password/));

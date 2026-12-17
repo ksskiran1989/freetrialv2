@@ -18,7 +18,7 @@ export function signupUrl(env: NodeJS.ProcessEnv = process.env): string {
   return url.toString();
 }
 
-export type SignupRoute = 'new-account' | 'existing-account' | 'resume-billing' | 'resume-payment';
+export type SignupRoute = 'new-account' | 'existing-account' | 'resume-billing' | 'resume-payment' | 'resume-password';
 
 export class EmailCapturePage {
   readonly emailInput: Locator;
@@ -59,6 +59,8 @@ export class EmailCapturePage {
    *   the Billing details page, without an OTP.
    * - resume-payment: a signup that stopped before a card was saved is resumed directly on the
    *   payment (Add Card) page with its earlier plan and billing details, without an OTP.
+   * - resume-password: a signup that saved a card but never created a password is resumed on the
+   *   password page, without an OTP.
    */
   async detectExistingAccountAfterSubmit(): Promise<SignupRoute> {
     const existingAccountMessage = this.page.getByText(
@@ -72,6 +74,11 @@ export class EmailCapturePage {
     await expect.poll(
       async () => {
         lastPath = new URL(this.page.url()).pathname;
+        // Checked before the login-password field below, which also matches this page's two password fields.
+        if (/\/free-trial\/password(?:[/?#]|$)/i.test(this.page.url())) {
+          outcome = 'resume-password';
+          return true;
+        }
         if (/\/free-trial\/addCard(?:[/?#]|$)/i.test(this.page.url())) {
           outcome = 'resume-payment';
           return true;
@@ -97,7 +104,7 @@ export class EmailCapturePage {
       { timeout: 90_000, intervals: [250, 500, 1_000] },
     ).toBe(true).catch((error: Error) => {
       throw new Error(
-        `Email submit did not reach OTP verification, an existing-account route, or a resumed billing or payment page (last path: ${lastPath}). ${error.message}`,
+        `Email submit did not reach OTP verification, an existing-account route, or a resumed billing, payment or password page (last path: ${lastPath}). ${error.message}`,
       );
     });
 

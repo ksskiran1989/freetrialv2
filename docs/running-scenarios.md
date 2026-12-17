@@ -243,7 +243,7 @@ The run summary and `created-accounts.csv` record the bucket and the time the ac
 
 ### 4.4 Variants
 
-- **Reuse an email or finish an unfinished signup.** Set `$env:E2E_SIGNUP_EMAIL = 'kiran1512144721@setumail.com'`. The app picks up where that signup stopped: the Billing page, the card page or the plans page. The run carries on from there.
+- **Reuse an email or finish an unfinished signup.** Set `$env:E2E_SIGNUP_EMAIL = 'kiran1512144721@setumail.com'`. The app picks up where that signup stopped: the Billing page, the card page or the password page (card saved, no password yet). The run carries on from there. If you finished a blocked card step yourself and the run then failed, rerun with that email to continue from the password page.
 - **Stop on the card page and leave it open, with no card entered.** Set `$env:E2E_MANUAL_CARD = 'true'`.
   - The window waits 30 minutes. You can enter a card and click **Start Using** yourself, and the run carries on.
   - If you don't, the run ends as FAILED (timed out) and the window closes.
