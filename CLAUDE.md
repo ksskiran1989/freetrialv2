@@ -16,7 +16,7 @@
 - One test = one scenario; tests must not depend on each other.
 
 ## Never
-- Never use `page.waitForTimeout()` or fixed sleeps.
+- Never use `page.waitForTimeout()` or fixed sleeps. Exception: backing off from a server-side rate limit that gives no UI signal when it lifts (Add Card's `[Submit_Too_Quick]`, `waitOutRateLimit` in `pages/paymentPage.ts`). Keep such waits in one named helper, configurable by env, and never use them to synchronise with the UI.
 - Never use `force: true`, `test.skip`, `test.only` or retries to hide a failure. `test.skip` is allowed only for the env-flag opt-in gating of live tests (see below).
 - Never weaken or delete an assertion to make a test pass.
 - Never put passwords or tokens in code; use environment variables.
@@ -30,7 +30,7 @@
 - Exception: ask the user before running anything that mutates a real QA account — `tests/full-lifecycle.spec.ts` (creates an account, saves a card, accepts recurring billing) and the dashboard `@dashboard-activate` (may charge the card) / `@dashboard-cancel` tests. Run `npm run typecheck` instead and say the live run is pending.
 
 ## This repo
-RPost Free Trial V2 signup (`https://beta.registeredemail.com`) and RPortal dashboard, QA environment. README.md has the full env-variable reference.
+RPost Free Trial V2 signup (`https://beta.registeredemail.com`) and RPortal dashboard, QA environment. README.md has the full env-variable reference; `docs/running-scenarios.md` is the QA team's terminal run guide: keep it in step when commands, tags or settings change.
 
 - **Browser:** use `--project=chromium`; on Windows it runs installed Edge (`PLAYWRIGHT_CHROMIUM_CHANNEL`, default `msedge`) because Windows Application Control may block bundled Chromium. Don't bypass that.
 - **Env:** config and scripts load `.env.qa.local` then `.env.local`; dotenv doesn't override, so `.env.qa.local` wins. Full workflow needs `E2E_PASSWORD` and `E2E_BILLING_PERIOD` (`Monthly`|`Annually`).

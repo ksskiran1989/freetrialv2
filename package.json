@@ -8,6 +8,8 @@
     "test:ui": "playwright test --ui",
     "test:dashboard": "node scripts/dashboard-qa.js",
     "test:workflow": "node scripts/full-workflow.js",
+    "test:workflow:bucket": "node scripts/full-workflow.js --bucket",
+    "auth:save": "playwright test tests/save-portal-state.spec.ts --project=chromium --headed",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [],
