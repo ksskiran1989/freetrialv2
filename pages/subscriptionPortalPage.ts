@@ -105,7 +105,8 @@ export class SubscriptionPortalPage {
   }
 
   async expectPaidActivationResult(expectedPlan: string): Promise<void> {
-    await expect(this.purchasedStatus).toBeVisible();
+    // After Activate Now the portal takes several seconds to process the payment before the badge changes.
+    await expect(this.purchasedStatus).toBeVisible({ timeout: 60_000 });
     await expect(this.freeTrialStatus).toBeHidden();
     await this.expectSubscriptionState(expectedPlan, 'Active', 'Active');
     await this.expectInvoiceUpdated();
