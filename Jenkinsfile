@@ -113,7 +113,7 @@ pipeline {
 
   post {
     always {
-      archiveArtifacts artifacts: 'playwright-report/**, test-results/**, created-accounts*.csv',
+      archiveArtifacts artifacts: 'playwright-report/**, test-results/**, created-accounts*.csv, test-logs/**',
         allowEmptyArchive: true
     }
   }

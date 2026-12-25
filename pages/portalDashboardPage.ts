@@ -55,6 +55,14 @@ export class PortalDashboardPage {
       await scope.getByText(selectedType, { exact: true }).first().click();
       await this.selectRandomDropdownValues(scope);
 
+      // The app pre-fills Phone Number with a truncated value it then rejects as "Phone number is required".
+      const phoneInput = scope.getByRole('textbox', { name: 'Phone Number', exact: true });
+      if (await phoneInput.isVisible()) {
+        const phone = String(Math.floor(2_000_000_000 + Math.random() * 7_999_999_999));
+        await phoneInput.fill(phone);
+        await expect(phoneInput).not.toHaveValue('');
+      }
+
       const nextButton = scope.getByRole('button', { name: /next/i }).first();
       await expect(nextButton).toBeEnabled();
       await nextButton.click();
@@ -108,7 +116,7 @@ export class PortalDashboardPage {
 
         const selectedLabel = await dropdown.locator('option:checked').textContent() ?? '';
         const selectedLabelText = selectedLabel.trim();
-        const isPlaceholder = /^(select|choose)\b/i.test(selectedLabelText);
+        const isPlaceholder = isPlaceholderLabel(selectedLabelText);
         const selectedIsOther = /^other\b/i.test(selectedLabelText);
         if (selectedLabelText && !isPlaceholder && !selectedIsOther) {
           continue;
@@ -127,7 +135,7 @@ export class PortalDashboardPage {
         const availableChoices = options.filter((option) =>
           !option.disabled
           && option.value.trim().length > 0
-          && !/^(select|choose)\b/i.test(option.label.trim()),
+          && !isPlaceholderLabel(option.label.trim()),
         );
         const standardChoices = availableChoices.filter((option) => !/^other\b/i.test(option.label.trim()));
         if (selectedIsOther && standardChoices.length === 0) {
@@ -156,7 +164,7 @@ export class PortalDashboardPage {
         continue;
       }
       const selectedLabel = (await dropdown.locator('option:checked').textContent() ?? '').trim();
-      if (!selectedLabel || /^(select|choose)\b/i.test(selectedLabel)) {
+      if (!selectedLabel || isPlaceholderLabel(selectedLabel)) {
         incompleteFields.push(index + 1);
       }
     }
@@ -164,4 +172,9 @@ export class PortalDashboardPage {
       throw new Error(`Could not select values for visible dashboard fields: ${incompleteFields.join(', ')}.`);
     }
   }
+}
+
+/** Prompt rows such as "Select Industry" or "Where are you primarily located?" are not real choices. */
+function isPlaceholderLabel(label: string): boolean {
+  return /^(select|choose)\b/i.test(label) || label.endsWith('?');
 }

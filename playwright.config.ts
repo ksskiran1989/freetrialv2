@@ -35,6 +35,8 @@ export default defineConfig({
     ['list'],
     ['html', { open: 'never' }],
     ['./reporters/workflowSummaryReporter.ts'],
+    // One log file per day in test-logs/, plus copies of failure artifacts; survives later runs.
+    ['./reporters/dailyTestLogReporter.ts'],
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {

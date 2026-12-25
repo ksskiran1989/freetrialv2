@@ -44,7 +44,8 @@ export class SubscriptionPortalPage {
 
   async expectVisible(): Promise<void> {
     await expect(this.heading).toBeVisible();
-    await expect(this.subscriptionStatusHeading).toBeVisible();
+    // The status section renders only after the portal's subscription data loads (spinner meanwhile).
+    await expect(this.subscriptionStatusHeading).toBeVisible({ timeout: 60_000 });
   }
 
   async expectFreeTrialSummary(expectedPlan: string): Promise<void> {
